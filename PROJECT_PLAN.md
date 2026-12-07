@@ -5,6 +5,8 @@
 **Team:** Partner A: ______ · Partner B: ______
 **Start date:** ______ · **Length:** 6 weeks (+2 optional weeks for a paper)
 
+**Where to start:** follow "Exact order of steps" in §10, step by step.
+
 ---
 
 ## 1. The idea
@@ -185,6 +187,68 @@ The timeout needs a subprocess or sqlite3's progress handler, because sqlite3 ha
 | 5 | Hinglish translations (fresh set + Spider subset) | Hinglish-augmented run; ablations | RQ3 numbers |
 | 6 | Final evals on every set; error analysis | Hugging Face release; demo | Results table, demo link, write-up draft |
 | 7–8 (optional) | Paper: data and evaluation sections | Paper: method and results; second seed | arXiv submission |
+
+### Exact order of steps
+
+Do these in order. **A** = Partner A, **B** = Partner B. Steps marked ⟂ run at the same time as the step before them. Don't start a step until the steps it depends on are done.
+
+**Week 0: get set up**
+
+1. **Both:** fill in names and start date at the top of this plan; Partner B accepts the GitHub invite.
+2. **Both:** create Kaggle accounts and verify phone numbers; create Hugging Face accounts; create one shared W&B project.
+3. **A:** prior-work search for Hinglish text-to-SQL (§4). Write findings in `docs/prior-work.md`.
+4. ⟂ **B:** run Unsloth's GRPO example notebook on Kaggle (GPU T4 x2) without changes. Done when it trains for a few steps without errors.
+5. **Both:** 30-minute kickoff: settle the open decisions (§16), agree on the interfaces (§6), and confirm or sharpen RQ3 based on step 3.
+
+**Week 1: baselines**
+
+6. **B:** set up the repo: folders from §14, `.gitignore` (`data/`, `checkpoints/`), and `requirements.txt` with the exact library versions from the notebook that worked in step 4.
+7. **A:** download Spider and BIRD dev into `data/`.
+8. **A:** write `src/prompts.py` (schema + question → prompt).
+9. **A:** zero-shot baselines with vLLM for 0.5B, 1.5B and 7B on Spider dev, scored with the official test-suite script. Save to `results/baselines.json`.
+10. ⟂ **B:** read the RL section of DeepSeekMath, then Arctic-Text2SQL-R1 and DAPO; build the GRPO notebook skeleton on 0.5B with a placeholder reward.
+11. **Both:** pick the base model from the baseline table.
+
+**Week 2: scoring and first training**
+
+12. **A:** `src/sql_runner.py` + tests (timeout, read-only, `SELECT` only).
+13. **A:** `src/rewards.py` + tests (matching rows, row order, wrong rows → 0.1, errors → 0, no SQL → 0).
+14. **A:** `src/evaluate.py`. Done when it gives the same numbers as the official script on the step 9 outputs.
+15. ⟂ **B:** SFT baseline: LoRA fine-tune of the 1.5B model on Spider train, scored with `evaluate.py` once step 14 is done.
+16. **B:** plug `rewards.py` into the GRPO notebook; do a ~30-minute 0.5B run end to end and check the reward appears in W&B.
+17. ⟂ **Both:** build the 2–3 fresh SQLite databases in `fresh_eval/`.
+
+**Week 3: full training run**
+
+18. **A:** training-set filters: drop questions with empty answers; sample 8 answers per question from the base 1.5B; drop always-right and always-wrong questions. Save the filtered training file.
+19. **B:** first full 1.5B GRPO run on the filtered file. Test that stopping and resuming from a checkpoint works.
+20. ⟂ **Both:** write fresh test questions (A writes for one database, B for another), then check each other's.
+21. **B:** every ~50 steps, read a few model outputs to catch reward hacking; fix and restart if needed.
+
+**Week 4: main results (checkpoint)**
+
+22. **Both:** finish and cross-check the fresh test set, then freeze it with the git tag `fresh-eval-v1`.
+23. **B:** main GRPO run and the SFT → GRPO run at the same time, one per Kaggle account.
+24. **A:** score every run on Spider dev, BIRD dev and fresh EN; fill in `results/table.md`.
+25. **Both:** ✅ checkpoint: does GRPO beat the base model on Spider dev? If not, debug before moving on.
+
+**Week 5: Hinglish**
+
+26. **A:** Hinglish versions of the fresh test set (every item fixed by a human) and of a 500-question Spider dev subset; freeze with the tag `hinglish-eval-v1`.
+27. **A:** 1–2k Hinglish training questions; spot-check 10%.
+28. **B:** Hinglish-augmented GRPO run.
+29. **B:** ablations, in the order listed in §6.
+30. **A:** score every run on the Hinglish sets.
+
+**Week 6: wrap up**
+
+31. **A:** final scoring of every run on every set; **B** re-runs the headline numbers to confirm them.
+32. **A:** error analysis on 100 failures.
+33. ⟂ **B:** publish the model and test set on Hugging Face with cards.
+34. **B:** Gradio demo on HF Spaces.
+35. **Both:** write-up; results in the README; fill in the resume line.
+
+**Weeks 7–8 (optional):** second training seed, then write and submit the arXiv preprint.
 
 ## 11. Time budget
 

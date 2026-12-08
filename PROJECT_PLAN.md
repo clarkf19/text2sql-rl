@@ -204,12 +204,12 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 - [ ] **1.** **Both:** fill in names and start date at the top of this plan; Partner B accepts the GitHub invite.
 - [ ] **2.** **Both:** create Kaggle accounts and verify phone numbers; create Hugging Face accounts; create one shared W&B project.
 - [x] **3.** **A:** prior-work search for Hinglish text-to-SQL (§4). Write findings in `docs/prior-work.md`.
-- [ ] **4.** ⟂ **B:** run Unsloth's GRPO example notebook on Kaggle (GPU T4 x2) without changes. Done when it trains for a few steps without errors.
+- [x] **4.** ⟂ **B:** run Unsloth's GRPO example notebook on Kaggle (GPU T4 x2) without changes. Done when it trains for a few steps without errors.
 - [ ] **5.** **Both:** 30-minute kickoff: settle the open decisions (§16), agree on the interfaces (§6), and confirm or sharpen RQ3 based on step 3.
 
 **Week 1: baselines**
 
-- [ ] **6.** **B:** set up the repo: folders from §14, `.gitignore` (`data/`, `checkpoints/`), and `requirements.txt` with the exact library versions from the notebook that worked in step 4.
+- [x] **6.** **B:** set up the repo: folders from §14, `.gitignore` (`data/`, `checkpoints/`), and `requirements.txt` with the exact library versions from the notebook that worked in step 4.
 - [ ] **7.** **A:** download Spider and BIRD dev into `data/`.
 - [ ] **8.** **A:** write `src/prompts.py` (schema + question → prompt).
 - [ ] **9.** **A:** zero-shot baselines with vLLM for 0.5B, 1.5B and 7B on Spider dev, scored with the official test-suite script. Save to `results/baselines.json`.

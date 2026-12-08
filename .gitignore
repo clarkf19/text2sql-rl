@@ -1,0 +1,24 @@
+# Datasets, databases and model files: never commit (see PROJECT_PLAN.md §13)
+data/
+checkpoints/
+outputs/
+wandb/
+*.safetensors
+*.bin
+*.gguf
+*.zip
+
+# Our own small test databases in fresh_eval/ ARE committed
+!fresh_eval/**
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.token

@@ -1,0 +1,22 @@
+# Versions that ran Unsloth's GRPO example end to end on Kaggle (GPU T4 x2), 8 Dec 2026.
+# On Kaggle, install with the setup cell in docs/kaggle-setup.md, not with
+# `pip install -r requirements.txt`: the order and --no-deps flags matter there.
+
+# Training stack (pinned)
+torch==2.9.0
+torchvision==0.24.0
+torchao==0.17.0
+vllm==0.11.2
+unsloth==2026.12.4
+unsloth_zoo==2026.12.3
+transformers==4.57.6
+trl==0.22.2
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.50.2
+datasets==4.3.0
+
+# Project tools
+sqlglot
+wandb
+pytest

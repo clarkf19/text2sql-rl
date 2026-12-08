@@ -4,8 +4,9 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 
 ## Who's who
 
-- Clark Fernandes is Partner **__** (fill in A or B). Partner **__**: ______ (GitHub: ______).
-- Work on the steps for your partner letter, in order. Steps marked ⟂ run in parallel with the step before them.
+- **Partner A: Yashvi**, environment & evaluation (data, SQL runner, rewards, scoring, test sets, error analysis). GitHub: ______.
+- **Partner B: Clark Fernandes**, training (SFT, GRPO runs, checkpoints, ablations, Hugging Face release, demo).
+- Work on the steps for your letter, in order. When Clark is using Claude, focus on the B steps. Steps marked ⟂ run in parallel with the step before them.
 
 ## Rules
 

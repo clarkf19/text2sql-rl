@@ -2,7 +2,7 @@
 
 **Goal:** train a small open LLM (~1.5B parameters) to turn questions, in English and Hinglish, into correct SQL. We use reinforcement learning (GRPO) with rewards computed by actually running the queries, and we measure honestly whether RL beats plain fine-tuning, especially on databases the model has never seen.
 
-**Team:** Partner A: ______ · Partner B: ______
+**Team:** Partner A: Yashvi (environment & evaluation) · Partner B: Clark Fernandes (training)
 **Start date:** ______ · **Length:** 6 weeks (+2 optional weeks for a paper)
 
 **Where to start:** follow "Exact order of steps" in §10, step by step.
@@ -163,7 +163,7 @@ The timeout needs a subprocess or sqlite3's progress handler, because sqlite3 ha
 
 ## 9. Who does what
 
-| Partner A: environment & evaluation | Partner B: training |
+| Partner A (Yashvi): environment & evaluation | Partner B (Clark): training |
 |---|---|
 | Download data; schema → prompt formatting | SFT baseline (LoRA) |
 | Safe SQL runner (read-only, 5 s timeout, `SELECT` only) | GRPO notebooks (Unsloth/TRL + vLLM) |
@@ -177,7 +177,7 @@ The timeout needs a subprocess or sqlite3's progress handler, because sqlite3 ha
 
 ## 10. Timeline
 
-| Week | Partner A | Partner B | Check at end of week |
+| Week | Partner A (Yashvi) | Partner B (Clark) | Check at end of week |
 |---|---|---|---|
 | 0 (2–3 days) | Prior-work search for Hinglish text-to-SQL | Kaggle phone verification; HF + W&B accounts; run Unsloth's GRPO example notebook unchanged | Both accounts can run a GPU notebook |
 | 1 | Download Spider + BIRD dev; prompt formatter; zero-shot baselines | Read the RL papers; repo setup (`.gitignore` for `data/` and `checkpoints/`, `requirements.txt`); training notebook skeleton | Baseline table for 0.5B / 1.5B / 7B; interfaces agreed |
@@ -190,7 +190,7 @@ The timeout needs a subprocess or sqlite3's progress handler, because sqlite3 ha
 
 ### Exact order of steps
 
-Do these in order and tick each box when it is done. **A** = Partner A, **B** = Partner B. Steps marked ⟂ run at the same time as the step before them. Don't start a step until the steps it depends on are done.
+Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Clark. Steps marked ⟂ run at the same time as the step before them. Don't start a step until the steps it depends on are done.
 
 **Week 0: get set up**
 

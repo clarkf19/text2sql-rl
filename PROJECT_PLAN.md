@@ -205,7 +205,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 - [ ] **2.** **Both:** create Kaggle accounts and verify phone numbers; create Hugging Face accounts; create one shared W&B project.
 - [x] **3.** **A:** prior-work search for Hinglish text-to-SQL (§4). Write findings in `docs/prior-work.md`.
 - [x] **4.** ⟂ **B:** run Unsloth's GRPO example notebook on Kaggle (GPU T4 x2) without changes. Done when it trains for a few steps without errors.
-- [ ] **5.** **Both:** 30-minute kickoff: settle the open decisions (§16), agree on the interfaces (§6), and confirm or sharpen RQ3 based on step 3.
+- [x] **5.** **Both:** 30-minute kickoff: settle the open decisions (§16), agree on the interfaces (§6), and confirm or sharpen RQ3 based on step 3.
 
 **Week 1: baselines**
 
@@ -323,9 +323,13 @@ text2sql-rl/
 
 > Trained a 1.5B LLM to write SQL using GRPO with execution-based rewards; raised execution accuracy from X% to Y% on BIRD dev and beat SFT by Z points on unseen databases, including Hinglish questions; released the model, a new Hinglish text-to-SQL test set and a live demo.
 
-## 16. Open decisions (settle in Week 1)
+## 16. Decisions (kickoff, 8 Dec 2026)
 
-- [ ] Hinglish script: Romanized only, or Devanagari too?
-- [ ] Base model: Qwen2.5-Coder-1.5B or a newer small model?
-- [ ] Add a paid API model as a reference point? (costs money)
-- [ ] Aim for an arXiv preprint (adds Weeks 7–8)?
+- [x] Hinglish script: **Romanized only.** It's how people type, and it halves the test-set work.
+- [x] Base model: **Qwen2.5-Coder-1.5B**, final once the step 9 zero-shot scores are in.
+- [x] Paid API model as a reference: **not for now**; maybe one cheap run at the end.
+- [ ] Aim for an arXiv preprint? **Decide at the Week 4 checkpoint**, once we see the results.
+- [x] Interfaces in §6 accepted as written (`run_sql`, `extract_sql`, `execution_reward`, `execution_accuracy`).
+- [x] RQ3 (Hinglish) stays: the prior-work check found no RL work on Hinglish text-to-SQL.
+- [x] Weekly sync: **Sunday evening, 30 minutes.**
+- [x] Pull requests: each partner reviews the other's; nobody merges their own without the other looking.

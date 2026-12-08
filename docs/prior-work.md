@@ -21,10 +21,19 @@ Last checked: 8 December 2026
 
 Caveats on the GRPO paper: it evaluates on only 50 examples per language, and its "execution accuracy" is defined as queries that run without errors, not queries that return the right answer.
 
-## Seen but not verified
+## Follow-up checks (8 December 2026)
 
-- [YaarSQL](https://github.com/Rishi1228/YaarSQL): a GitHub repository that came up in search. **Not read** (the page could not be fetched), so its languages and method are unknown.
-- [azharumo/indic-text-to-sql](https://huggingface.co/datasets/azharumo/indic-text-to-sql/tree/a64fa5f2537289f2bf9e674215cff7dcdb315118): a Hugging Face dataset. Its language list was not visible.
+- **[YaarSQL](https://github.com/Rishi1228/YaarSQL): read, not a threat.** It is a college NLP coursework project (October 2026) that answers English, Hindi and Hinglish questions on one college database using classical NLP: n-gram models and HMM tagging. No neural training, no RL.
+- **arXiv search done** with its own query API: abstracts mentioning text-to-SQL together with Hindi, Hinglish, Indic, code-mixed, code-switched or Marathi (38 results, all checked), plus text-to-SQL together with multilingual/cross-lingual and RL/GRPO (2 results). Two new relevant papers, both prompting-only:
+  - [XRICL](https://arxiv.org/abs/2210.13693) (2022): cross-lingual prompting with retrieved English examples. Built XSpider and XKaggle-dbqa, with Hindi among the test languages.
+  - [MoL-SQL](https://arxiv.org/abs/2611.22333) (November 2026): a benchmark that switches the language of the question, schema and stored values independently. Stored values in another language cost up to 23 points. The abstract does not name Hindi; prompting only.
+- **Semantic Scholar:** its API refused unauthenticated searches (rate limit), so it is still not searched. **Google Scholar:** not searched (it blocks automated search).
+- **[azharumo/indic-text-to-sql](https://huggingface.co/datasets/azharumo/indic-text-to-sql):** 213,044 rows in instruction format with a `language` column, but no dataset card. Check its languages and source before using it.
+
+### What the two main datasets actually contain
+
+- **[Makadi](https://github.com/neg-loss/Makadi)** has the same files as Spider (7,000 train, 1,034 dev), but it translates the **table and column names too**, e.g. `SELECT naam, country, aayu FROM singer ORDER BY aayu DESC`. Its SQL runs only on Makadi's own translated databases (stored with Git LFS), not on the original Spider databases. The questions are formal Hindi written in Roman script ("aayu ke avarohee kram mein…"), not casual Hinglish. The repo has **no license**, so we can use it for research but should not redistribute it. **Conclusion:** not a drop-in Hinglish version of Spider for our English-schema setting; at most an extra test set.
+- **[HinglishDB](https://huggingface.co/datasets/Alex-24816/HinglishDB)** is MIT-licensed, with train/dev/test splits built from BIRD. It fine-tuned Qwen2.5-Coder-3B with QLoRA and reported BLEU, SQAM and TSED but **no execution accuracy**. This is our closest prior work: we should run our model on its test split and report execution accuracy.
 - [Hindi Language Interface to Database using Semantic Matching](https://www.researchgate.net/publication/247159219_Hindi_Language_Interface_to_Database_using_Semantic_Matching): older work, title only.
 - HinglishDB's README cites a paper in *Language Resources and Evaluation* (Singh and Bhagat, 2026). A title search did not turn up the paper itself.
 
@@ -38,6 +47,7 @@ IndicDBBench's method was read in full from the first version; only parts of the
 
 **Hinglish datasets exist but nobody used RL** (as far as this search found).
 
-- Datasets to use or compare against: HinglishDB, Makadi, and the Hinglish part of IndicDBBench.
+- Datasets to use or compare against: HinglishDB (closest prior work, compare directly), the Hinglish part of IndicDBBench (extra test set), and Makadi (extra test set only, see above).
 - RL has been used for multilingual text-to-SQL, but the paper found does not include Hindi or Hinglish. We should not claim to be first at multilingual RL for text-to-SQL.
-- Before treating this as final: open YaarSQL, and run the six queries on Google Scholar and Semantic Scholar.
+- Our claim stays narrow: **first RL (GRPO) training for Hinglish text-to-SQL, measured by execution accuracy.**
+- Still open: Semantic Scholar and Google Scholar searches (by hand, before writing the paper).

@@ -58,7 +58,11 @@ GRPO with execution rewards for text-to-SQL was published several times in 2025,
 | [Spider](https://arxiv.org/abs/1809.08887), [BIRD](https://arxiv.org/abs/2305.03111) | The benchmarks |
 | [Test-suite evaluation](https://arxiv.org/abs/2010.02840) | The right way to score Spider |
 
-**Week 0 check:** search arXiv, Semantic Scholar and the ACL Anthology for "Hindi text-to-SQL", "Hinglish SQL", "code-mixed semantic parsing" and "multilingual text-to-SQL". If RL + Hinglish text-to-SQL already exists, sharpen RQ3 (e.g. Marathi, or English→Hinglish transfer only) rather than dropping the project.
+**Week 0 check (done 8 Dec 2026, see [`docs/prior-work.md`](docs/prior-work.md)):** Hinglish text-to-SQL datasets exist, but nobody has trained with RL on Hinglish, so **RQ3 stays as planned.** What it changed:
+- **[HinglishDB](https://huggingface.co/datasets/Alex-24816/HinglishDB)** (2026, MIT) is our closest prior work: QLoRA fine-tuning of Qwen2.5-Coder-3B on Hinglish questions from BIRD, with no execution accuracy reported. We compare against it on its test split.
+- **[IndicDBBench](https://arxiv.org/abs/2604.13686)** (2026) has a Hinglish split we can use as an extra test set (prompting-only paper).
+- **Makadi** (2022) is *not* a ready-made Hinglish Spider for us: it translates table and column names too, so its SQL doesn't run on the original Spider databases.
+- **[Contrastive Rewards … with GRPO](https://arxiv.org/abs/2510.13827)** (2025) already did GRPO for multilingual text-to-SQL (no Hindi). So our claim is narrow: first RL training for *Hinglish* text-to-SQL, measured by execution accuracy.
 
 ## 5. Data
 
@@ -68,6 +72,8 @@ GRPO with execution rewards for text-to-SQL was published several times in 2025,
 | [BIRD](https://bird-bench.github.io/) dev | Harder eval (1,534 questions) | Full BIRD is ~33 GB: use dev (or the 500-question mini-dev) only |
 | Fresh test set (ours) | RQ2 + RQ3, our honest number | 100–150 questions on 2–3 databases no model has seen |
 | Hinglish versions (ours) | RQ3 | Fresh test set, ~500-question Spider dev subset, and a 1–2k Hinglish training subset if needed |
+| [HinglishDB](https://huggingface.co/datasets/Alex-24816/HinglishDB) test split | RQ3 + comparison with prior work | 6,141 BIRD questions machine-translated to Hinglish (all splits), MIT license. Its train split is a candidate source of Hinglish training data. Check which BIRD databases it needs first: BIRD's train databases are part of the ~33 GB |
+| [IndicDBBench](https://arxiv.org/abs/2604.13686) Hinglish split | Extra RQ3 test set | Real Indian open-data schemas |
 
 **Fresh databases (pick 2–3, ~50 questions each):**
 - IPL cricket stats built from Cricsheet's open ball-by-ball data (check its licence before publishing). Hinglish questions are natural here.
@@ -109,6 +115,7 @@ GRPO with execution rewards for text-to-SQL was published several times in 2025,
 3. GRPO from the base model (main result)
 4. SFT, then GRPO
 5. GRPO with 1–2k Hinglish training questions added (RQ3)
+6. Comparison with prior work: our best model vs HinglishDB's QLoRA 3B approach on HinglishDB's test split, by execution accuracy
 
 **Starting hyperparameters** (Unsloth's GRPO notebook defaults; tune from there): LoRA rank 32–64, learning rate ≈ 5e-6, 8 samples per question, completions capped at 512 tokens, temperature ≈ 1.0, 250–500 steps. Log every run to Weights & Biases.
 
@@ -196,7 +203,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 
 - [ ] **1.** **Both:** fill in names and start date at the top of this plan; Partner B accepts the GitHub invite.
 - [ ] **2.** **Both:** create Kaggle accounts and verify phone numbers; create Hugging Face accounts; create one shared W&B project.
-- [ ] **3.** **A:** prior-work search for Hinglish text-to-SQL (§4). Write findings in `docs/prior-work.md`.
+- [x] **3.** **A:** prior-work search for Hinglish text-to-SQL (§4). Write findings in `docs/prior-work.md`.
 - [ ] **4.** ⟂ **B:** run Unsloth's GRPO example notebook on Kaggle (GPU T4 x2) without changes. Done when it trains for a few steps without errors.
 - [ ] **5.** **Both:** 30-minute kickoff: settle the open decisions (§16), agree on the interfaces (§6), and confirm or sharpen RQ3 based on step 3.
 
@@ -235,7 +242,8 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 **Week 5: Hinglish**
 
 - [ ] **26.** **A:** Hinglish versions of the fresh test set (every item fixed by a human) and of a 500-question Spider dev subset; freeze with the tag `hinglish-eval-v1`.
-- [ ] **27.** **A:** 1–2k Hinglish training questions; spot-check 10%.
+- [ ] **27.** **A:** 1–2k Hinglish training questions; spot-check 10%. First check whether HinglishDB's train split can supply them (check that it keeps BIRD's English schemas); translate Spider questions ourselves only if it can't.
+- [ ] **27b.** **A:** download HinglishDB's test split and IndicDBBench's Hinglish split as extra test sets (§5).
 - [ ] **28.** **B:** Hinglish-augmented GRPO run.
 - [ ] **29.** **B:** ablations, in the order listed in §6.
 - [ ] **30.** **A:** score every run on the Hinglish sets.

@@ -1,0 +1,8 @@
+{
+  "spider_dev": {
+    "Qwen2.5-Coder-0.5B-Instruct":   {"exec_acc": 0.345, "n": 1034, "not_fit": 0, "no_sql": 3},
+    "Qwen2.5-Coder-1.5B-Instruct":   {"exec_acc": 0.528, "n": 1034, "not_fit": 0, "no_sql": 0},
+    "Qwen2.5-Coder-7B-Instruct-AWQ": {"exec_acc": 0.808, "n": 1034, "not_fit": 0, "no_sql": 0}
+  },
+  "notes": "greedy decoding, max 512 new tokens, prompts from src/prompts.py, plain execution accuracy on Spider's own dev databases"
+}

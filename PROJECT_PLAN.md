@@ -212,7 +212,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 - [x] **6.** **B:** set up the repo: folders from §14, `.gitignore` (`data/`, `checkpoints/`), and `requirements.txt` with the exact library versions from the notebook that worked in step 4.
 - [x] **7.** **A:** download Spider and BIRD dev into `data/`.
 - [x] **8.** **A:** write `src/prompts.py` (schema + question → prompt).
-- [ ] **9.** **A:** zero-shot baselines with vLLM for 0.5B, 1.5B and 7B on Spider dev, scored with the official test-suite script. Save to `results/baselines.json`.
+- [x] **9.** **A:** zero-shot baselines with vLLM for 0.5B, 1.5B and 7B on Spider dev, scored with the official test-suite script. Save to `results/baselines.json`.
 - [ ] **10.** ⟂ **B:** read the RL section of DeepSeekMath, then Arctic-Text2SQL-R1 and DAPO; build the GRPO notebook skeleton on 0.5B with a placeholder reward.
 - [ ] **11.** **Both:** pick the base model from the baseline table.
 

@@ -53,3 +53,17 @@ A real error ends in a line like `ImportError: …`, `RuntimeError: …` or `Val
 - 3B model, 8 samples per question, answers capped at 200 tokens: **about 22 seconds per step**. Our 1.5B model should be faster.
 - The reward stays near 0 for the first ~100 steps, then rises. This is normal for GRPO.
 - Sessions stop after 12 hours. For long runs, use **Save Version → Save & Run All (Commit)** and save checkpoints to `/kaggle/working`.
+
+- ## T4 GPUs: use the Triton attention backend
+
+On T4 GPUs (Kaggle), vLLM's default FlashInfer backend fails to compile
+(error: `/usr/bin/ld: cannot find -lcuda`). Run this **before importing vllm**:
+
+```python
+import os
+os.environ["VLLM_ATTENTION_BACKEND"] = "TRITON_ATTN"
+os.environ["VLLM_USE_FLASHINFER_SAMPLER"] = "0"
+```
+
+Check the log: it should say `Using AttentionBackendEnum.TRITON_ATTN backend`.
+If vLLM already crashed, restart the session first.

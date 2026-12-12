@@ -4,7 +4,7 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 
 ## Who's who
 
-- **Partner A: Yashvi**, environment & evaluation (data, SQL runner, rewards, scoring, test sets, error analysis). GitHub: ______.
+- **Partner A: Yashvi**, environment & evaluation (data, SQL runner, rewards, scoring, test sets, error analysis). GitHub: `yashvid876`.
 - **Partner B: Clark Fernandes**, training (SFT, GRPO runs, checkpoints, ablations, Hugging Face release, demo).
 - Work on the steps for your letter, in order. When Clark is using Claude, focus on the B steps. Steps marked ⟂ run in parallel with the step before them.
 
@@ -12,9 +12,36 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 
 - **Commits and PRs:** no `Co-Authored-By` lines or any AI attribution.
 - **Docs and commits:** keep personal background and past projects out of everything in this repo. Write only about this project.
-- **Git:** work on a branch, open a pull request, and the other partner reviews it before merging to `main`.
+- **Git:** work on a branch and open a pull request. The other partner normally reviews it, but when Clark says "merge it", merge his PR into `main` straight away.
 - **Never commit** datasets, large databases or checkpoints. They go in `data/` and `checkpoints/` (git-ignored) or on Hugging Face.
 - **Frozen test sets:** never edit or tune on anything tagged `fresh-eval-v1` or `hinglish-eval-v1`.
+
+## Current status (updated 12 December 2026)
+
+Steps 1–10 are done, except step 2 (W&B isn't set up yet). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
+
+**Next steps:**
+- **Step 11 (both):** confirm **Qwen2.5-Coder-1.5B-Instruct** as the base model. It's the recommended choice and is waiting on Yashvi's yes. Then tick step 11 and note it in §16.
+- **Steps 12–14 (Yashvi):** `src/sql_runner.py`, `src/rewards.py`, `src/evaluate.py`, following the interfaces in §6.
+- **Step 15 (Clark):** SFT baseline, a LoRA fine-tune of 1.5B on Spider train. It can start now.
+- **Before step 16:** set up W&B (a `WANDB_API_KEY` Kaggle secret; the notebook picks it up automatically).
+
+**Where things are:**
+- `src/prompts.py` + `tests/test_prompts.py`: prompt builder (step 8). Run the tests with `python -m pytest` from the repo root.
+- `results/baselines.json`, `results/predictions/`, `results/error_analysis_1.5B.md`: zero-shot baselines (step 9). Spider dev: 0.5B 34.5%, 1.5B 52.8%, 7B-AWQ 80.8%.
+- `notebooks/01_baselines.ipynb`: the baseline run.
+- `notebooks/02_grpo_skeleton.ipynb`: the GRPO pipeline (Unsloth + vLLM + TRL 0.22.2) with a placeholder reward, run on Kaggle with outputs. Step 16 swaps in `rewards.execution_reward`.
+- `docs/reading-notes.md`: GRPO / Arctic-Text2SQL-R1 / DAPO notes and the chosen GRPO settings.
+- `results/grpo_skeleton_run.md`: what the skeleton run showed.
+- `docs/kaggle-setup.md`: the install cell, the `packaging` fix and the T4 `TRITON_ATTN` fix. All three are required.
+
+**Lessons that change the next runs** (details in `results/grpo_skeleton_run.md`):
+- The 0.5B model ignores `<think>` tags, so **don't reward the format**; reward execution only (`extract_sql` just needs the sql block).
+- Answers hit 512 tokens 6–31% of the time, so use `max_completion_length=768` for real runs.
+- Many groups had identical rewards, giving zero gradient. Step 18's difficulty filter addresses this.
+- 0.5B ran at about 10 s/step with 11.8 of 15 GB used. Expect 1.5B to be 3–4× slower.
+- Kaggle loads the private repo through a `GITHUB_TOKEN` secret (a read-only fine-grained token).
+- Kaggle mounts the data at `/kaggle/input/datasets/yashviiidalal/spider-text-2-sql/spider_data`; the notebooks find it with `glob`. Kaggle datasets: `yashviiidalal/spider-text-2-sql` and `yashviiidalal/bird-dev`.
 
 ## Environment
 

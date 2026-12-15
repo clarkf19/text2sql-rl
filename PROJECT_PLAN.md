@@ -214,7 +214,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 - [x] **8.** **A:** write `src/prompts.py` (schema + question → prompt).
 - [x] **9.** **A:** zero-shot baselines with vLLM for 0.5B, 1.5B and 7B on Spider dev, scored with the official test-suite script. Save to `results/baselines.json`.
 - [x] **10.** ⟂ **B:** read the RL section of DeepSeekMath, then Arctic-Text2SQL-R1 and DAPO; build the GRPO notebook skeleton on 0.5B with a placeholder reward.
-- [ ] **11.** **Both:** pick the base model from the baseline table.
+- [x] **11.** **Both:** pick the base model from the baseline table.
 
 **Week 2: scoring and first training**
 
@@ -326,7 +326,7 @@ text2sql-rl/
 ## 16. Decisions (kickoff, 8 Dec 2026)
 
 - [x] Hinglish script: **Romanized only.** It's how people type, and it halves the test-set work.
-- [x] Base model: **Qwen2.5-Coder-1.5B**, final once the step 9 zero-shot scores are in.
+- [x] Base model: **Qwen2.5-Coder-1.5B-Instruct**, final (step 11, 15 Dec 2026). Zero-shot on Spider dev: 0.5B 34.5%, 1.5B 52.8%, 7B-AWQ 80.8%. 0.5B stays for debugging, 7B as a reference only.
 - [x] Paid API model as a reference: **not for now**; maybe one cheap run at the end.
 - [ ] Aim for an arXiv preprint? **Decide at the Week 4 checkpoint**, once we see the results.
 - [x] Interfaces in §6 accepted as written (`run_sql`, `extract_sql`, `execution_reward`, `execution_accuracy`).

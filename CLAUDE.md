@@ -16,13 +16,13 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 - **Never commit** datasets, large databases or checkpoints. They go in `data/` and `checkpoints/` (git-ignored) or on Hugging Face.
 - **Frozen test sets:** never edit or tune on anything tagged `fresh-eval-v1` or `hinglish-eval-v1`.
 
-## Current status (updated 12 December 2026)
+## Current status (updated 15 December 2026)
 
-Steps 1–10 are done, except step 2 (W&B isn't set up yet). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
+Steps 1–11 are done, except step 2 (W&B isn't set up yet). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
 
 **Next steps:**
-- **Step 11 (both):** confirm **Qwen2.5-Coder-1.5B-Instruct** as the base model. It's the recommended choice and is waiting on Yashvi's yes. Then tick step 11 and note it in §16.
-- **Steps 12–14 (Yashvi):** `src/sql_runner.py`, `src/rewards.py`, `src/evaluate.py`, following the interfaces in §6.
+- **Base model (step 11, decided):** **Qwen2.5-Coder-1.5B-Instruct**. See §16 of the plan.
+- **Steps 12–14 (Yashvi):** `src/sql_runner.py`, `src/rewards.py` and `src/evaluate.py` are written and their tests pass. Left to do: run `notebooks/03_scoring_check.ipynb` on Kaggle (no GPU). Tick the steps once it prints `STEP 14 CHECK PASSED`.
 - **Step 15 (Clark):** SFT baseline, a LoRA fine-tune of 1.5B on Spider train. It can start now.
 - **Before step 16:** set up W&B (a `WANDB_API_KEY` Kaggle secret; the notebook picks it up automatically).
 

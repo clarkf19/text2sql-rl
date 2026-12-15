@@ -22,7 +22,7 @@ Steps 1–11 are done, except step 2 (W&B isn't set up yet). The ticks in `PROJE
 
 **Next steps:**
 - **Base model (step 11, decided):** **Qwen2.5-Coder-1.5B-Instruct**. See §16 of the plan.
-- **Steps 12–14 (Yashvi):** `src/sql_runner.py`, `src/rewards.py`, `src/evaluate.py`, following the interfaces in §6.
+- **Steps 12–14 (Yashvi):** `src/sql_runner.py`, `src/rewards.py` and `src/evaluate.py` are written and their tests pass. Left to do: run `notebooks/03_scoring_check.ipynb` on Kaggle (no GPU). Tick the steps once it prints `STEP 14 CHECK PASSED`.
 - **Step 15 (Clark):** SFT baseline, a LoRA fine-tune of 1.5B on Spider train. It can start now.
 - **Before step 16:** set up W&B (a `WANDB_API_KEY` Kaggle secret; the notebook picks it up automatically).
 

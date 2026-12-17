@@ -223,7 +223,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 - [x] **14.** **A:** `src/evaluate.py`. Done when it gives the same numbers as the official script on the step 9 outputs.
 - [x] **15.** ⟂ **B:** SFT baseline: LoRA fine-tune of the 1.5B model on Spider train, scored with `evaluate.py` once step 14 is done.
 - [x] **16.** **B:** plug `rewards.py` into the GRPO notebook; do a ~30-minute 0.5B run end to end and check the reward appears in W&B.
-- [ ] **17.** ⟂ **Both:** build the 2–3 fresh SQLite databases in `fresh_eval/`.
+- [x] **17.** ⟂ **Both:** build the 2–3 fresh SQLite databases in `fresh_eval/`.
 
 **Week 3: full training run**
 

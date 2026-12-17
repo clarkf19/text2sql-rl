@@ -18,12 +18,13 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 
 ## Current status (updated 17 December 2026)
 
-Steps 1–16 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
+Steps 1–17 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
 
 **Next steps:**
 - **Base model (step 11, decided):** **Qwen2.5-Coder-1.5B-Instruct**. See §16 of the plan.
 - **Step 15 (done):** the SFT baseline scores **78.3%** on Spider dev (zero-shot: 52.8%). GRPO has to beat this. See `results/sft_run.md`. The adapter is in the output of the private Kaggle notebook `clarkfernandes/04-sft`, version 2; step 23 needs it.
 - **Step 16 (done):** GRPO runs end to end on 0.5B with the execution reward and logs to W&B. See `results/grpo_test_run.md`.
+- **Step 17 (done):** two fresh databases, `ipl_cricket` and `train_bookings`, in `fresh_eval/database/`. Read `fresh_eval/README.md` before writing questions for step 20.
 - **Step 18 (Yashvi):** the filtered training file, which step 19 needs. `src/train_grpo.py` takes it with `--train-file`, in the same format as `train_spider.json`.
 - **Step 19 (Clark):** the first full 1.5B GRPO run, with `notebooks/05_grpo.ipynb`. Do a short memory test first, and test stopping and resuming.
 

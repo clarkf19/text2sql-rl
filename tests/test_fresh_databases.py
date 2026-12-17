@@ -92,3 +92,19 @@ def test_ipl_build_joins_renamed_teams_and_skips_super_overs(tmp_path):
     assert con.execute("SELECT count(*) FROM innings").fetchone() == (4,)
     assert con.execute("SELECT venue_name, city FROM venues").fetchall() == [("Ground", "Delhi")]
     con.close()
+
+
+# Well-known records, to check the committed database against the real world
+@pytest.mark.parametrize("query, expected", [
+    ("SELECT player_name, runs, balls_faced, sixes FROM batting JOIN players USING (player_id) ORDER BY runs DESC LIMIT 1",
+     ("CH Gayle", 175, 66, 17)),
+    ("SELECT player_name, season, sum(runs) AS total FROM batting JOIN matches USING (match_id) JOIN players USING (player_id) "
+     "GROUP BY player_id, season ORDER BY total DESC LIMIT 1", ("V Kohli", 2016, 973)),
+    ("SELECT total_runs FROM innings WHERE wickets_lost = 10 ORDER BY total_runs LIMIT 1", (49,)),
+    ("SELECT team_name FROM matches JOIN teams ON team_id = winner_id WHERE season = 2008 AND stage = 'Final'",
+     ("Rajasthan Royals",)),
+])
+def test_ipl_database_matches_known_records(query, expected):
+    con = sqlite3.connect(build_ipl_cricket.OUT)
+    assert con.execute(query).fetchone() == expected
+    con.close()

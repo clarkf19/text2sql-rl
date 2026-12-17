@@ -26,7 +26,7 @@ Steps 1–17 are done, except step 2 (both accounts and the shared W&B project s
 - **Step 16 (done):** GRPO runs end to end on 0.5B with the execution reward and logs to W&B. See `results/grpo_test_run.md`.
 - **Step 17 (done):** two fresh databases, `ipl_cricket` and `train_bookings`, in `fresh_eval/database/`. Read `fresh_eval/README.md` before writing questions for step 20.
 - **Step 18 (Yashvi):** the filtered training file, which step 19 needs. `src/train_grpo.py` takes it with `--train-file`, in the same format as `train_spider.json`.
-- **Step 19 (Clark):** the first full 1.5B GRPO run, with `notebooks/05_grpo.ipynb`. Do a short memory test first, and test stopping and resuming.
+- **Step 19 (Clark):** the first full 1.5B GRPO run, with `notebooks/05_grpo.ipynb` (`MODE = "full"`). The memory and resume test passed: 26 s per step, see `results/grpo_memory_test.md`. It waits for step 18: `train_filtered.json` in a Kaggle dataset.
 
 **Where things are:**
 - `src/prompts.py` + `tests/test_prompts.py`: prompt builder (step 8). Run the tests with `python -m pytest` from the repo root.

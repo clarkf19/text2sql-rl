@@ -3,7 +3,7 @@ import os
 
 import pytest
 
-from src.train_grpo import build_rows, make_reward_functions
+from src.train_grpo import build_rows, longest_prompts, make_reward_functions
 
 GOLD = "SELECT name FROM singer WHERE country = 'France'"
 
@@ -60,3 +60,8 @@ def test_rows_keep_what_the_reward_needs(db_root):
     assert rows[0]["gold_sql"] == GOLD and rows[0]["db_id"] == "singer"
     assert "Who is French?" in rows[0]["prompt"][1]["content"]
     assert build_rows(examples, db_root, count_tokens=len, max_prompt_tokens=10) == []
+
+
+def test_longest_prompts():
+    rows = [{"prompt": [{"role": "user", "content": "x" * n}]} for n in (3, 9, 1, 7)]
+    assert [len(row["prompt"][0]["content"]) for row in longest_prompts(rows, 2)] == [9, 7]

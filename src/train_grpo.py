@@ -79,6 +79,10 @@ def build_rows(examples: list[dict], db_root: str, count_tokens, max_prompt_toke
     return rows
 
 
+def longest_prompts(rows: list[dict], n: int) -> list[dict]:
+    return sorted(rows, key=lambda row: -sum(len(m["content"]) for m in row["prompt"]))[:n]
+
+
 def main():
     parser = argparse.ArgumentParser(description="GRPO on Spider train")
     parser.add_argument("--spider", required=True, help="folder with train_spider.json and database/")
@@ -87,6 +91,8 @@ def main():
     parser.add_argument("--model", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
     parser.add_argument("--max-steps", type=int, default=250)
     parser.add_argument("--limit", type=int, help="use only this many questions")
+    parser.add_argument("--longest", type=int, help="use only the N longest prompts; to test the memory use")
+    parser.add_argument("--gpu-memory", type=float, default=0.6, help="vLLM's share; lower it if training runs out of memory")
     parser.add_argument("--lr", type=float, default=5e-6)
     parser.add_argument("--rank", type=int, default=32)
     parser.add_argument("--num-generations", type=int, default=8)
@@ -113,7 +119,7 @@ def main():
         load_in_4bit=False,
         fast_inference=True,  # vLLM writes the answers during training
         max_lora_rank=args.rank,
-        gpu_memory_utilization=0.6,  # lower this if it runs out of memory
+        gpu_memory_utilization=args.gpu_memory,
     )
     model = FastLanguageModel.get_peft_model(
         model,
@@ -133,6 +139,8 @@ def main():
     db_root = f"{args.spider}/database"
     rows = build_rows(examples, db_root, lambda s: len(tokenizer.encode(s)))
     print(f"train: {len(rows)} questions, {len(examples) - len(rows)} too long", flush=True)
+    if args.longest:
+        rows = longest_prompts(rows, args.longest)
 
     os.makedirs(args.out, exist_ok=True)
     reward_funcs, reward_weights = make_reward_functions(db_root, args.num_generations, f"{args.out}/samples.jsonl")

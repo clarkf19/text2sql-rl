@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "commit": "b5f7c04",
+  "steps": 100,
+  "lr": 5e-06,
+  "rank": 32,
+  "seconds_per_step": 12.6,
+  "peak_gpu_gb": 12.8,
+  "execution": {"first_fifth": 0.381, "last_fifth": 0.367, "all": 0.316},
+  "correct": {"first_fifth": 0.366, "last_fifth": 0.353, "all": 0.296},
+  "runs": {"first_fifth": 0.522, "last_fifth": 0.487, "all": 0.493},
+  "no_signal": {"first_fifth": 0.15, "last_fifth": 0.225, "all": 0.16},
+  "clipped_ratio": 0.003,
+  "dev100_exec_acc": {"base": 0.33, "grpo": 0.32},
+  "reward_points_in_wandb": 100
+}

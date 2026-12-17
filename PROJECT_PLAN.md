@@ -227,7 +227,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 
 **Week 3: full training run**
 
-- [ ] **18.** **A:** training-set filters: drop questions with empty answers; sample 8 answers per question from the base 1.5B; drop always-right and always-wrong questions. Save the filtered training file.
+- [x] **18.** **A:** training-set filters: drop questions with empty answers; sample 8 answers per question from the base 1.5B; drop always-right and always-wrong questions. Save the filtered training file.
 - [ ] **19.** **B:** first full 1.5B GRPO run on the filtered file. Test that stopping and resuming from a checkpoint works.
 - [ ] **20.** ⟂ **Both:** write fresh test questions (A writes for one database, B for another), then check each other's.
 - [ ] **21.** **B:** every ~50 steps, read a few model outputs to catch reward hacking; fix and restart if needed.

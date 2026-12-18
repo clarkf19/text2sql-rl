@@ -1,7 +1,7 @@
 # Fresh databases
 
 Two databases made for this project. They are laid out like Spider's (`database/<db_id>/<db_id>.sqlite`), so our scripts
-work on them with `--db-root fresh_eval/database`. The questions are added in step 20.
+work on them with `--db-root fresh_eval/database`. The test questions are in `questions.json` (Spider format plus `id` and `difficulty`): 103 questions, drafted by an LLM and checked by both partners before they are frozen. See `REVIEW.md` for how to check them, and run `python -m fresh_eval.check_questions` after any change.
 
 **Never train or tune on these databases.**
 

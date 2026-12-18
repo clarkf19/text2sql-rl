@@ -27,6 +27,7 @@ Steps 1–19 are done, except step 2 (both accounts and the shared W&B project s
 - **Step 17 (done):** two fresh databases, `ipl_cricket` and `train_bookings`, in `fresh_eval/database/`. Read `fresh_eval/README.md` before writing questions for step 20.
 - **Step 18 (done):** `train_filtered.json` keeps 4,508 of 6,557 training questions. It is in the private Kaggle dataset `yashviiidalal/spider-train-filtered`. See `results/filter_run.md`.
 - **Step 19 (done):** the first full 1.5B GRPO run (from the base model, 250 steps) scores **58.1%** on Spider dev: above zero-shot 52.8%, far below SFT 78.3%. The reward was still rising. See `results/grpo_full_run.md`. Step 23 should run longer and also start from the SFT adapter.
+- **Step 20 (in progress):** 103 draft questions are in `fresh_eval/questions.json` (52 cricket, 51 trains), drafted by Claude, every query passing `fresh_eval/check_questions.py`. Each partner now checks one database and adds 5–10 questions of their own; see `fresh_eval/REVIEW.md`. Tick step 20 only after both checks.
 
 **Where things are:**
 - `src/prompts.py` + `tests/test_prompts.py`: prompt builder (step 8). Run the tests with `python -m pytest` from the repo root.

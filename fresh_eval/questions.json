@@ -364,6 +364,76 @@
     "query": "SELECT p.player_name FROM bowling AS b JOIN players AS p ON b.player_id = p.player_id JOIN teams AS t ON b.team_id = t.team_id WHERE t.team_name = 'Mumbai Indians' GROUP BY b.player_id ORDER BY sum(b.wickets) DESC LIMIT 1"
   },
   {
+    "id": 201,
+    "db_id": "ipl_cricket",
+    "difficulty": "hard",
+    "question": "What is KL Rahul's batting average (total runs divided by number of dismissals), rounded to 2 decimal places? 'not out' and 'retired hurt' do not count as dismissals.",
+    "query": "SELECT round(sum(b.runs) * 1.0 / sum(CASE WHEN b.how_out NOT IN ('not out', 'retired hurt') THEN 1 ELSE 0 END), 2) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'KL Rahul'"
+  },
+  {
+    "id": 202,
+    "db_id": "ipl_cricket",
+    "difficulty": "medium",
+    "question": "Who is the third highest run scorer of all time, by total runs?",
+    "query": "SELECT p.player_name FROM batting AS b JOIN players AS p ON b.player_id = p.player_id GROUP BY b.player_id ORDER BY sum(b.runs) DESC LIMIT 1 OFFSET 2"
+  },
+  {
+    "id": 203,
+    "db_id": "ipl_cricket",
+    "difficulty": "medium",
+    "question": "In which season did RG Sharma score the most runs?",
+    "query": "SELECT m.season FROM batting AS b JOIN players AS p ON b.player_id = p.player_id JOIN matches AS m ON b.match_id = m.match_id WHERE p.player_name = 'RG Sharma' GROUP BY m.season ORDER BY sum(b.runs) DESC LIMIT 1"
+  },
+  {
+    "id": 204,
+    "db_id": "ipl_cricket",
+    "difficulty": "medium",
+    "question": "What are JJ Bumrah's best bowling figures in a single match: the most wickets, and the fewest runs conceded among those? Give the wickets and the runs conceded.",
+    "query": "SELECT b.wickets, b.runs_conceded FROM bowling AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'JJ Bumrah' ORDER BY b.wickets DESC, b.runs_conceded LIMIT 1"
+  },
+  {
+    "id": 205,
+    "db_id": "ipl_cricket",
+    "difficulty": "medium",
+    "question": "How many times was GJ Maxwell named player of the match?",
+    "query": "SELECT count(*) FROM matches AS m JOIN players AS p ON m.player_of_match_id = p.player_id WHERE p.player_name = 'GJ Maxwell'"
+  },
+  {
+    "id": 206,
+    "db_id": "ipl_cricket",
+    "difficulty": "medium",
+    "question": "Who scored the most runs in the 2010 season (the Orange Cap holder)?",
+    "query": "SELECT p.player_name FROM batting AS b JOIN players AS p ON b.player_id = p.player_id JOIN matches AS m ON b.match_id = m.match_id WHERE m.season = 2010 GROUP BY b.player_id ORDER BY sum(b.runs) DESC LIMIT 1"
+  },
+  {
+    "id": 207,
+    "db_id": "ipl_cricket",
+    "difficulty": "medium",
+    "question": "What is MS Dhoni's highest score in a single innings?",
+    "query": "SELECT max(b.runs) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'MS Dhoni'"
+  },
+  {
+    "id": 208,
+    "db_id": "ipl_cricket",
+    "difficulty": "medium",
+    "question": "What is R Dravid's batting strike rate (runs times 100 divided by balls faced), rounded to 2 decimal places?",
+    "query": "SELECT round(sum(b.runs) * 100.0 / sum(b.balls_faced), 2) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'R Dravid'"
+  },
+  {
+    "id": 209,
+    "db_id": "ipl_cricket",
+    "difficulty": "hard",
+    "question": "What is the lowest first-innings total that a team has successfully defended? Count only innings that lasted the full 20 overs (120 balls) or ended with the team all out, so that rain-shortened matches are left out.",
+    "query": "SELECT min(i.total_runs) FROM innings AS i JOIN matches AS m ON i.match_id = m.match_id WHERE m.result = 'win' AND i.innings_number = 1 AND i.batting_team_id = m.winner_id AND (i.wickets_lost = 10 OR i.balls_bowled = 120)"
+  },
+  {
+    "id": 210,
+    "db_id": "ipl_cricket",
+    "difficulty": "medium",
+    "question": "How many times was V Kohli named player of the match?",
+    "query": "SELECT count(*) FROM matches AS m JOIN players AS p ON m.player_of_match_id = p.player_id WHERE p.player_name = 'V Kohli'"
+  },
+  {
     "id": 53,
     "db_id": "train_bookings",
     "difficulty": "easy",

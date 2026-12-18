@@ -18,15 +18,15 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 
 ## Current status (updated 17 December 2026)
 
-Steps 1–17 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
+Steps 1–18 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
 
 **Next steps:**
 - **Base model (step 11, decided):** **Qwen2.5-Coder-1.5B-Instruct**. See §16 of the plan.
 - **Step 15 (done):** the SFT baseline scores **78.3%** on Spider dev (zero-shot: 52.8%). GRPO has to beat this. See `results/sft_run.md`. The adapter is in the output of the private Kaggle notebook `clarkfernandes/04-sft`, version 2; step 23 needs it.
 - **Step 16 (done):** GRPO runs end to end on 0.5B with the execution reward and logs to W&B. See `results/grpo_test_run.md`.
 - **Step 17 (done):** two fresh databases, `ipl_cricket` and `train_bookings`, in `fresh_eval/database/`. Read `fresh_eval/README.md` before writing questions for step 20.
-- **Step 18 (Yashvi):** run `notebooks/06_filter_train.ipynb` on Kaggle (a 200-question trial passed and kept 154). It writes `train_filtered.json`, which step 19 needs as a Kaggle dataset shared with Clark. Tick step 18 when that file exists.
-- **Step 19 (Clark):** the first full 1.5B GRPO run, with `notebooks/05_grpo.ipynb` (`MODE = "full"`). The memory and resume test passed: 26 s per step, see `results/grpo_memory_test.md`. It waits for step 18: `train_filtered.json` in a Kaggle dataset.
+- **Step 18 (done):** `train_filtered.json` keeps 4,508 of 6,557 training questions. It is in the private Kaggle dataset `yashviiidalal/spider-train-filtered`. See `results/filter_run.md`.
+- **Step 19 (Clark):** the first full 1.5B GRPO run, with `notebooks/05_grpo.ipynb` (`MODE = "full"`). The memory and resume test passed: 26 s per step, see `results/grpo_memory_test.md`. Add the dataset `yashviiidalal/spider-train-filtered` as an input.
 
 **Where things are:**
 - `src/prompts.py` + `tests/test_prompts.py`: prompt builder (step 8). Run the tests with `python -m pytest` from the repo root.

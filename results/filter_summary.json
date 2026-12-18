@@ -1,0 +1,19 @@
+{
+  "questions": 6557,
+  "kept": 4508,
+  "groups": {
+    "kept": 4508,
+    "never right": 1082,
+    "always right": 704,
+    "correct query returns no rows": 233,
+    "prompt too long": 27,
+    "correct query fails": 3
+  },
+  "answers_per_question": 8,
+  "accuracy_of_one_answer": 0.4708,
+  "at_least_one_right": 0.8281,
+  "questions_by_number_right": {"0": 1082, "1": 632, "2": 623, "3": 656, "4": 661, "5": 665, "6": 638, "7": 633, "8": 704},
+  "databases_kept": 132,
+  "minutes": 74,
+  "commit": "abb4dc2"
+}

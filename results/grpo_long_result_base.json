@@ -1,0 +1,23 @@
+{
+  "mode": "full",
+  "start": "base",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "commit": "d17e7d9",
+  "kaggle": "clarkfernandes/05-grpo version 4",
+  "wandb": "https://wandb.ai/dalalyashvi8706-personal-use/text2sql-rl/runs/ljxqq7hz",
+  "train_questions": 4508,
+  "steps": 1200,
+  "lr": 5e-06,
+  "rank": 32,
+  "gpu_memory": 0.5,
+  "peak_gpu_gb": 14.7,
+  "seconds_per_step": 10.1,
+  "steps_logged": 1200,
+  "execution": {"first_fifth": 0.579, "last_fifth": 0.821, "all": 0.741},
+  "correct": {"first_fifth": 0.561, "last_fifth": 0.809, "all": 0.727},
+  "runs": {"first_fifth": 0.741, "last_fifth": 0.93, "all": 0.868},
+  "no_signal": {"first_fifth": 0.146, "last_fifth": 0.585, "all": 0.437},
+  "clipped_ratio": 0.0,
+  "longest_answer": 674.0,
+  "dev": {"n": 1034, "exec_acc": 0.7631, "wrong_rows": 175, "failed": 70}
+}

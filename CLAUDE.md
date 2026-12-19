@@ -16,9 +16,9 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 - **Never commit** datasets, large databases or checkpoints. They go in `data/` and `checkpoints/` (git-ignored) or on Hugging Face.
 - **Frozen test sets:** never edit or tune on anything tagged `fresh-eval-v1` or `hinglish-eval-v1`.
 
-## Current status (updated 17 December 2026)
+## Current status (updated 19 December 2026)
 
-Steps 1–19 and 21 are done (step 20 is in progress), except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
+Steps 1–21 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
 
 **Next steps:**
 - **Base model (step 11, decided):** **Qwen2.5-Coder-1.5B-Instruct**. See §16 of the plan.
@@ -27,7 +27,7 @@ Steps 1–19 and 21 are done (step 20 is in progress), except step 2 (both accou
 - **Step 17 (done):** two fresh databases, `ipl_cricket` and `train_bookings`, in `fresh_eval/database/`. Read `fresh_eval/README.md` before writing questions for step 20.
 - **Step 18 (done):** `train_filtered.json` keeps 4,508 of 6,557 training questions. It is in the private Kaggle dataset `yashviiidalal/spider-train-filtered`. See `results/filter_run.md`.
 - **Step 19 (done):** the first full 1.5B GRPO run (from the base model, 250 steps) scores **58.1%** on Spider dev: above zero-shot 52.8%, far below SFT 78.3%. The reward was still rising. See `results/grpo_full_run.md`. Step 23 should run longer and also start from the SFT adapter.
-- **Step 20 (in progress):** 103 draft questions are in `fresh_eval/questions.json` (52 cricket, 51 trains), drafted by Claude, every query passing `fresh_eval/check_questions.py`. Each partner checks one database and adds 5–10 questions of their own; see `fresh_eval/REVIEW.md`. **Cricket is done** (Clark): all 52 answers checked against published records or a second query, none needed changes, and 10 own questions were added (ids 201–210). **Trains (ids 53–103) is Yashvi’s.** Tick step 20 only after both checks.
+- **Step 20 (done):** 119 questions are in `fresh_eval/questions.json` (62 cricket, 57 trains), and all pass `fresh_eval/check_questions.py`. Claude drafted 103; cricket was checked by Claude against published records or second queries and reviewed by Clark, trains was checked by Yashvi, and no SQL needed changing. They added 16 more (ids 201–210 and 301–306). Next is step 22: cross-check the set, then freeze it with the tag `fresh-eval-v1`. Score nothing on it before then.
 - **Step 21 (done):** no reward hacking in step 19’s 4,000 training answers; see `results/reward_hacking_check_1.md`. `notebooks/05_grpo.ipynb` now ends with `src/check_samples.py`, so every step 23 run prints the same check.
 
 **Where things are:**

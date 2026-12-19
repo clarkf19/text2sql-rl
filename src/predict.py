@@ -4,6 +4,8 @@
         --adapter <folder>/lora --out pred.txt
 
 Same settings as the step 9 baselines: same prompt, greedy decoding, at most 512 new tokens.
+BIRD needs ``--max-prompt-tokens 6000 --max-model-len 8192``, because its schemas are much larger. Its hints ("evidence")
+go into the prompt.
 Score the file with ``python -m src.evaluate``.
 """
 
@@ -28,6 +30,8 @@ def main():
     parser.add_argument("--model", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
     parser.add_argument("--adapter", help="LoRA folder; leave out for the base model")
     parser.add_argument("--limit", type=int, help="only the first questions; for test runs")
+    parser.add_argument("--max-prompt-tokens", type=int, default=1500, help="shrink the schema above this length")
+    parser.add_argument("--max-model-len", type=int, default=4096, help="prompt + answer")
     args = parser.parse_args()
 
     # T4 fix, see docs/kaggle-setup.md. Must be set before vllm is imported.
@@ -39,13 +43,15 @@ def main():
     with open(args.examples, encoding="utf-8") as f:
         examples = json.load(f)[: args.limit]
     lora_settings = {"enable_lora": True, "max_lora_rank": 64} if args.adapter else {}
-    llm = LLM(model=args.model, dtype="float16", max_model_len=4096, gpu_memory_utilization=0.85, **lora_settings)
+    llm = LLM(model=args.model, dtype="float16", max_model_len=args.max_model_len, gpu_memory_utilization=0.85,
+              **lora_settings)
     tokenizer = llm.get_tokenizer()
 
     texts, not_fit = [], 0
     for ex in examples:
         prompt = build_prompt(
-            spider_db_path(args.db_root, ex["db_id"]), ex["question"], count_tokens=lambda s: len(tokenizer.encode(s))
+            spider_db_path(args.db_root, ex["db_id"]), ex["question"], count_tokens=lambda s: len(tokenizer.encode(s)),
+            max_tokens=args.max_prompt_tokens, evidence=ex.get("evidence"),
         )
         not_fit += not prompt.fits
         texts.append(tokenizer.apply_chat_template(prompt.messages, tokenize=False, add_generation_prompt=True))

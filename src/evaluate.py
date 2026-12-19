@@ -5,19 +5,21 @@ From the repo root, for a predictions file with one query per line:
     python -m src.evaluate --examples <spider>/dev.json --db-root <spider>/database \\
         --pred results/predictions/pred_Qwen2.5-Coder-1.5B-Instruct.txt
 
-This gives Spider's metric. BIRD's official script compares results differently
-(it ignores duplicate rows and does not allow reordered columns), so use that
-script for BIRD numbers.
+This gives Spider's metric. For BIRD add ``--metric bird``: it follows BIRD's official
+script, which ignores duplicate rows and row order but does not allow reordered columns.
 """
 
 import argparse
 import json
+import multiprocessing
 from collections import Counter
 
 from src.prompts import spider_db_path
-from src.rewards import CORRECT, compare_sql
+from src.rewards import CORRECT, FAILED, WRONG_ROWS, compare_sql
+from src.sql_runner import run_sql
 
 EVAL_TIMEOUT_S = 30.0  # more patient than the 5 s training reward, so slow but correct queries count
+BIRD_MAX_ROWS = 2_000_000  # the official script has no limit
 
 
 def score_predictions(
@@ -44,6 +46,28 @@ def score_predictions(
     return outcomes
 
 
+def compare_bird(pred_sql: str, gold_sql: str, db_path: str, timeout_s: float = EVAL_TIMEOUT_S) -> str:
+    """BIRD's rule: the two sets of rows must be equal. As in the official script, a question whose
+    correct query fails or times out counts as not answered."""
+    pred_rows, error = run_sql(db_path, pred_sql, timeout_s, BIRD_MAX_ROWS) if pred_sql else (None, "no SQL")
+    if error:
+        return FAILED
+    gold_rows, error = run_sql(db_path, gold_sql, timeout_s, BIRD_MAX_ROWS)
+    if error:
+        return FAILED
+    return CORRECT if set(pred_rows) == set(gold_rows) else WRONG_ROWS
+
+
+def score_bird(predictions: list[str], examples: list[dict], db_root: str, workers: int = 4) -> list[str]:
+    """One outcome per question, with BIRD's rule. Several processes, because some BIRD queries are slow."""
+    if len(predictions) != len(examples):
+        raise ValueError(f"{len(predictions)} predictions for {len(examples)} examples")
+    jobs = [(p, ex["SQL"], spider_db_path(db_root, ex["db_id"])) for p, ex in zip(predictions, examples)]
+    # "spawn": forking a process that has threads (a notebook) can hang
+    with multiprocessing.get_context("spawn").Pool(workers) as pool:
+        return pool.starmap(compare_bird, jobs, chunksize=8)
+
+
 def execution_accuracy(predictions: list[str], examples: list[dict], db_root: str | None = None) -> float:
     """Share of questions whose predicted query returns the correct rows."""
     if not examples:
@@ -62,11 +86,17 @@ def main():
     parser.add_argument("--examples", required=True, help="JSON list of questions, e.g. Spider's dev.json")
     parser.add_argument("--db-root", required=True, help="folder with <db_id>/<db_id>.sqlite")
     parser.add_argument("--pred", required=True, help="text file with one SQL query per line")
+    parser.add_argument("--metric", choices=("spider", "bird"), default="spider")
+    parser.add_argument("--out", help="also save the outcomes, one per question, as JSON")
     args = parser.parse_args()
 
     with open(args.examples, encoding="utf-8") as f:
         examples = json.load(f)
-    outcomes = score_predictions(read_predictions(args.pred), examples, args.db_root)
+    score = score_bird if args.metric == "bird" else score_predictions
+    outcomes = score(read_predictions(args.pred), examples, args.db_root)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump(outcomes, f)
     print(f"execution accuracy: {outcomes.count(CORRECT) / len(outcomes):.3f}  (n={len(outcomes)})")
     print(dict(Counter(outcomes)))
 

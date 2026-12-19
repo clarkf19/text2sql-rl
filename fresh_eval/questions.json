@@ -465,14 +465,14 @@
     "id": 57,
     "db_id": "train_bookings",
     "difficulty": "easy",
-    "question": "How many bookings were paid for with UPI?",
+    "question": "How many bookings, including cancelled ones, were paid for with UPI?",
     "query": "SELECT count(*) FROM bookings WHERE payment_mode = 'UPI'"
   },
   {
     "id": 58,
     "db_id": "train_bookings",
     "difficulty": "easy",
-    "question": "How many bookings are in travel class SL?",
+    "question": "How many bookings, including cancelled ones, are in travel class SL?",
     "query": "SELECT count(*) FROM bookings WHERE travel_class = 'SL'"
   },
   {
@@ -486,7 +486,7 @@
     "id": 60,
     "db_id": "train_bookings",
     "difficulty": "easy",
-    "question": "How many tickets are waitlisted?",
+    "question": "How many tickets are waitlisted, counting tickets on cancelled bookings too?",
     "query": "SELECT count(*) FROM tickets WHERE status = 'Waitlisted'"
   },
   {
@@ -521,21 +521,21 @@
     "id": 65,
     "db_id": "train_bookings",
     "difficulty": "easy",
-    "question": "How many bookings are for journeys in March 2026?",
+    "question": "How many bookings, including cancelled ones, have a journey date in March 2026?",
     "query": "SELECT count(*) FROM bookings WHERE journey_date LIKE '2026-03%'"
   },
   {
     "id": 66,
     "db_id": "train_bookings",
     "difficulty": "easy",
-    "question": "How many bookings are there in each travel class? Give the class and the number of bookings.",
+    "question": "How many bookings, including cancelled ones, are there in each travel class? Give the class and the number of bookings.",
     "query": "SELECT travel_class, count(*) FROM bookings GROUP BY travel_class"
   },
   {
     "id": 67,
     "db_id": "train_bookings",
     "difficulty": "easy",
-    "question": "Which payment mode was used for the fewest bookings?",
+    "question": "Which payment mode was used for the fewest bookings, counting cancelled ones too?",
     "query": "SELECT payment_mode FROM bookings GROUP BY payment_mode ORDER BY count(*) LIMIT 1"
   },
   {
@@ -570,7 +570,7 @@
     "id": 72,
     "db_id": "train_bookings",
     "difficulty": "easy",
-    "question": "How many tickets have a fare above 3000?",
+    "question": "How many tickets have a fare above 3000, counting tickets on cancelled bookings too?",
     "query": "SELECT count(*) FROM tickets WHERE fare > 3000"
   },
   {
@@ -584,7 +584,7 @@
     "id": 74,
     "db_id": "train_bookings",
     "difficulty": "medium",
-    "question": "How many bookings were made on Rajdhani trains?",
+    "question": "How many bookings, including cancelled ones, are for Rajdhani trains?",
     "query": "SELECT count(*) FROM bookings AS b JOIN trains AS t ON b.train_number = t.train_number WHERE t.train_type = 'Rajdhani'"
   },
   {
@@ -612,7 +612,7 @@
     "id": 78,
     "db_id": "train_bookings",
     "difficulty": "medium",
-    "question": "How many tickets in travel class 1A belong to female passengers?",
+    "question": "How many tickets in travel class 1A belong to female passengers, counting tickets on cancelled bookings too?",
     "query": "SELECT count(*) FROM tickets AS t JOIN bookings AS b ON t.pnr = b.pnr JOIN passengers AS p ON t.passenger_id = p.passenger_id WHERE b.travel_class = '1A' AND p.gender = 'Female'"
   },
   {
@@ -640,7 +640,7 @@
     "id": 82,
     "db_id": "train_bookings",
     "difficulty": "medium",
-    "question": "How many bookings are to Howrah Junction?",
+    "question": "How many bookings, including cancelled ones, are to Howrah Junction?",
     "query": "SELECT count(*) FROM bookings AS b JOIN stations AS s ON b.to_station = s.station_code WHERE s.station_name = 'Howrah Junction'"
   },
   {
@@ -682,14 +682,14 @@
     "id": 88,
     "db_id": "train_bookings",
     "difficulty": "medium",
-    "question": "How many tickets belong to passengers whose home city is Mumbai?",
+    "question": "How many tickets, including those on cancelled bookings, belong to passengers whose home city is Mumbai?",
     "query": "SELECT count(*) FROM tickets AS t JOIN passengers AS p ON t.passenger_id = p.passenger_id WHERE p.home_city = 'Mumbai'"
   },
   {
     "id": 89,
     "db_id": "train_bookings",
     "difficulty": "medium",
-    "question": "How many bookings start from a station in Maharashtra?",
+    "question": "How many bookings, including cancelled ones, start from a station in Maharashtra?",
     "query": "SELECT count(*) FROM bookings AS b JOIN stations AS s ON b.from_station = s.station_code WHERE s.state = 'Maharashtra'"
   },
   {
@@ -710,7 +710,7 @@
     "id": 92,
     "db_id": "train_bookings",
     "difficulty": "medium",
-    "question": "How many bookings have more than 4 passengers?",
+    "question": "How many bookings, including cancelled ones, have more than 4 passengers?",
     "query": "SELECT count(*) FROM (SELECT pnr FROM tickets GROUP BY pnr HAVING count(*) > 4)"
   },
   {
@@ -738,7 +738,7 @@
     "id": 96,
     "db_id": "train_bookings",
     "difficulty": "hard",
-    "question": "On average, how many days before the journey date were bookings made? Round to 2 decimal places.",
+    "question": "Across all bookings, including cancelled ones, on average how many days before the journey date were bookings made? Round to 2 decimal places.",
     "query": "SELECT round(avg(julianday(journey_date) - julianday(booking_date)), 2) FROM bookings"
   },
   {
@@ -773,7 +773,7 @@
     "id": 101,
     "db_id": "train_bookings",
     "difficulty": "hard",
-    "question": "How many tickets belong to a passenger whose home city is the same city as the booking's departure station?",
+    "question": "How many tickets, counting cancelled bookings too, belong to a passenger whose home city is the same city as the booking's departure station?",
     "query": "SELECT count(*) FROM tickets AS t JOIN passengers AS p ON t.passenger_id = p.passenger_id JOIN bookings AS b ON t.pnr = b.pnr JOIN stations AS s ON b.from_station = s.station_code WHERE p.home_city = s.city"
   },
   {
@@ -789,5 +789,47 @@
     "difficulty": "hard",
     "question": "Which passengers have had bookings cancelled for at least 3 different reasons? Give their names.",
     "query": "SELECT p.full_name FROM passengers AS p WHERE p.passenger_id IN (SELECT passenger_id FROM (SELECT t.passenger_id, c.reason FROM tickets AS t JOIN cancellations AS c ON t.pnr = c.pnr GROUP BY t.passenger_id, c.reason) GROUP BY passenger_id HAVING count(*) >= 3)"
+  },
+  {
+    "id":301,
+    "db_id":"train_bookings",
+    "difficulty":"easy",
+    "question":"What is the total refund paid for bookings cancelled because the train was rescheduled?",
+    "query":"SELECT sum(refund_amount) FROM cancellations WHERE reason = 'Train rescheduled'"
+  },
+  {
+    "id":302,
+    "db_id":"train_bookings",
+    "difficulty":"medium",
+    "question":"How many waitlisted tickets, counting those on cancelled bookings too, are on bookings in travel class 3A?",
+    "query":"SELECT count(*) FROM tickets AS t JOIN bookings AS b ON t.pnr = b.pnr WHERE t.status = 'Waitlisted' AND b.travel_class = '3A'"
+  },
+  {
+    "id":303,
+    "db_id":"train_bookings",
+    "difficulty":"medium",
+    "question":"What is the total fare of the bookings paid with UPI that were not cancelled?",
+    "query":"SELECT sum(total_fare) FROM bookings WHERE payment_mode = 'UPI' AND pnr NOT IN (SELECT pnr FROM cancellations)"
+  },
+  {
+    "id": 304,
+    "db_id": "train_bookings",
+    "difficulty": "medium",
+    "question": "How many bookings on the Konkan Express (both directions) have a journey date in April 2026, not counting cancelled ones?",
+    "query": "SELECT count(*) FROM bookings AS b JOIN trains AS t ON b.train_number = t.train_number WHERE t.train_name = 'Konkan Express' AND b.journey_date LIKE '2026-04%' AND b.pnr NOT IN (SELECT pnr FROM cancellations)"
+  },
+  {
+    "id":305,
+    "db_id":"train_bookings",
+    "difficulty":"medium",
+    "question":"How many passengers aged 60 or older have a waitlisted ticket, counting cancelled bookings too?",
+    "query":"SELECT count(*) FROM passengers WHERE age >= 60 AND passenger_id IN (SELECT passenger_id FROM tickets WHERE status = 'Waitlisted')"
+  },
+  {
+    "id":306,
+    "db_id":"train_bookings",
+    "difficulty":"hard",
+    "question":"Not counting cancelled bookings, which train has the highest average total fare per booking? Give its number and name.",
+    "query":"SELECT t.train_number, t.train_name FROM bookings AS b JOIN trains AS t ON b.train_number = t.train_number WHERE b.pnr NOT IN (SELECT pnr FROM cancellations) GROUP BY t.train_number ORDER BY avg(b.total_fare) DESC LIMIT 1"
   }
 ]

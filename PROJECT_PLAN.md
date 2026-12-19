@@ -235,7 +235,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 **Week 4: main results (checkpoint)**
 
 - [ ] **22.** **Both:** finish and cross-check the fresh test set, then freeze it with the git tag `fresh-eval-v1`.
-- [ ] **23.** **B:** main GRPO run and the SFT → GRPO run at the same time, one per Kaggle account.
+- [x] **23.** **B:** main GRPO run and the SFT → GRPO run at the same time, one per Kaggle account.
 - [ ] **24.** **A:** score every run on Spider dev, BIRD dev and fresh EN; fill in `results/table.md`.
 - [ ] **25.** **Both:** ✅ checkpoint: does GRPO beat the base model on Spider dev? If not, debug before moving on.
 

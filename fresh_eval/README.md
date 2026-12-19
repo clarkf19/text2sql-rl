@@ -3,7 +3,7 @@
 Two databases made for this project. They are laid out like Spider's (`database/<db_id>/<db_id>.sqlite`), so our scripts
 work on them with `--db-root fresh_eval/database`. The test questions are in `questions.json` (Spider format plus `id` and `difficulty`): 119 questions (62 cricket, 57 trains). 103 were drafted by an LLM. The cricket answers were checked by an LLM against published records or second queries and reviewed by Clark; the trains answers were checked by Yashvi. The partners added the other 16 (ids 201–210 and 301–306). See `REVIEW.md` for how to check them, and run `python -m fresh_eval.check_questions` after any change.
 
-**Never train or tune on these databases.**
+**Frozen since 19 December 2026** (tag `fresh-eval-v1`): never edit the questions or the databases, and never train or tune on them.
 
 ## `ipl_cricket` (1.6 MB)
 

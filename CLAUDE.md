@@ -18,7 +18,7 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 
 ## Current status (updated 19 December 2026)
 
-Steps 1–21 and 23 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
+Steps 1–23 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
 
 **Next steps:**
 - **Base model (step 11, decided):** **Qwen2.5-Coder-1.5B-Instruct**. See §16 of the plan.
@@ -27,8 +27,9 @@ Steps 1–21 and 23 are done, except step 2 (both accounts and the shared W&B pr
 - **Step 17 (done):** two fresh databases, `ipl_cricket` and `train_bookings`, in `fresh_eval/database/`. Read `fresh_eval/README.md` before writing questions for step 20.
 - **Step 18 (done):** `train_filtered.json` keeps 4,508 of 6,557 training questions. It is in the private Kaggle dataset `yashviiidalal/spider-train-filtered`. See `results/filter_run.md`.
 - **Step 19 (done):** the first full 1.5B GRPO run (from the base model, 250 steps) scores **58.1%** on Spider dev: above zero-shot 52.8%, far below SFT 78.3%. The reward was still rising. See `results/grpo_full_run.md`. Step 23 should run longer and also start from the SFT adapter.
-- **Step 20 (done):** 119 questions are in `fresh_eval/questions.json` (62 cricket, 57 trains), and all pass `fresh_eval/check_questions.py`. Claude drafted 103; cricket was checked by Claude against published records or second queries and reviewed by Clark, trains was checked by Yashvi, and no SQL needed changing. They added 16 more (ids 201–210 and 301–306). Next is step 22: cross-check the set, then freeze it with the tag `fresh-eval-v1`. Score nothing on it before then.
+- **Step 20 (done):** 119 questions are in `fresh_eval/questions.json` (62 cricket, 57 trains), and all pass `fresh_eval/check_questions.py`. Claude drafted 103; cricket was checked by Claude against published records or second queries and reviewed by Clark, trains was checked by Yashvi, and no SQL needed changing. They added 16 more (ids 201–210 and 301–306).
 - **Step 21 (done):** no reward hacking in step 19’s 4,000 training answers; see `results/reward_hacking_check_1.md`. `notebooks/05_grpo.ipynb` now ends with `src/check_samples.py`, so every step 23 run prints the same check.
+- **Step 22 (done):** the fresh test set was cross-checked by both partners and frozen on 19 December 2026 with the tag `fresh-eval-v1` (commit `9baacc8`). **Never edit `fresh_eval/questions.json` or the two databases again.** To check that nothing changed, run `git diff fresh-eval-v1 -- fresh_eval/questions.json fresh_eval/database`; it should print nothing. Step 24 can now score on it.
 - **Step 23 (done):** with 1,200 steps, GRPO from the base model scores **76.3%** on Spider dev and SFT → GRPO scores **78.7%** (SFT alone: 78.3%, so the gain is within noise). No reward hacking. See `results/grpo_long_runs.md`. SFT → GRPO had little to learn from: 84% of its groups gave no signal. Both adapters are in the outputs of the private Kaggle notebooks `clarkfernandes/05-grpo` version 4 and `clarkfernandes/05-grpo-sft` version 1; step 24 needs them.
 
 **Where things are:**

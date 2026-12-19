@@ -675,7 +675,7 @@
     "id": 87,
     "db_id": "train_bookings",
     "difficulty": "medium",
-    "question": "Which station is the destination of the most bookings? Give the station name.",
+    "question": "Which station is the destination of the most bookings, counting cancelled ones too? Give the station name.",
     "query": "SELECT s.station_name FROM bookings AS b JOIN stations AS s ON b.to_station = s.station_code GROUP BY b.to_station ORDER BY count(*) DESC LIMIT 1"
   },
   {

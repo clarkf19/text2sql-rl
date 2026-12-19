@@ -22,8 +22,10 @@ from src.rewards import normalize_sql
 
 HERE = Path(__file__).parent
 MAX_ROWS = 50
-# SELECT <columns> FROM <rest> ORDER BY <one key> [ASC|DESC] [LIMIT k]
-_ORDERED = re.compile(r"^SELECT (.+?) FROM (.+) ORDER BY ([^,]+?)( ASC| DESC)?( LIMIT (\d+))?$", re.S | re.I)
+# SELECT <columns> FROM <rest> ORDER BY <one key> [ASC|DESC] [LIMIT k [OFFSET o]]
+_ORDERED = re.compile(
+    r"^SELECT (.+?) FROM (.+) ORDER BY ([^,]+?)( ASC| DESC)?( LIMIT (\d+)( OFFSET (\d+))?)?$", re.S | re.I
+)
 
 
 def run(db_path: Path, sql: str) -> list[tuple]:
@@ -39,15 +41,17 @@ def tie_problem(db_path: Path, sql: str) -> str | None:
     m = _ORDERED.match(sql.strip())
     if not m:
         return "cannot check this ORDER BY for ties; check it by hand"
-    columns, rest, key, direction, _, limit = m.groups()
+    columns, rest, key, direction, _, limit, _, offset = m.groups()
     probe = f"SELECT {columns}, {key} FROM {rest} ORDER BY {key}{direction or ''}"
+    o = int(offset or 0)
     if limit:
-        probe += f" LIMIT {int(limit) + 1}"
+        probe += f" LIMIT {o + int(limit) + 1}"
     rows = run(db_path, probe)
     if limit:
-        k = int(limit)
-        if len(rows) > k and rows[k - 1][-1] == rows[k][-1]:
-            return f"rows {k} and {k + 1} tie on {key.strip()} ({rows[k][-1]}), so the LIMIT cuts a tie"
+        # a tie across either edge of the kept rows changes which rows are returned
+        for edge in (o, o + int(limit)):
+            if 0 < edge < len(rows) and rows[edge - 1][-1] == rows[edge][-1]:
+                return f"rows {edge} and {edge + 1} tie on {key.strip()} ({rows[edge][-1]}), so the LIMIT cuts a tie"
     elif any(a[-1] == b[-1] and a != b for a, b in zip(rows, rows[1:])):
         return f"different rows tie on {key.strip()}, so their order is not fixed"
     return None

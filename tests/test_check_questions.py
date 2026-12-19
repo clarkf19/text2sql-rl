@@ -57,3 +57,12 @@ def test_limit_without_order_fails(db_root):
 def test_unrounded_decimal_warns(db_root):
     warnings = check({"db_id": "toy", "query": "SELECT avg(runs) * 1.0 / 3 FROM scores"}, db_root)[1]
     assert "unrounded" in warnings[0]
+
+
+def test_offset_with_tie_fails(db_root):
+    # third highest: b and c tie on 40 across the edge of the skipped rows
+    assert "tie" in problems(db_root, "SELECT name FROM scores ORDER BY runs DESC LIMIT 1 OFFSET 2")[0]
+
+
+def test_offset_without_tie_passes(db_root):
+    assert problems(db_root, "SELECT name FROM scores ORDER BY runs DESC LIMIT 1 OFFSET 3") == []

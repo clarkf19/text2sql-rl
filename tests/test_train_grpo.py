@@ -65,3 +65,16 @@ def test_rows_keep_what_the_reward_needs(db_root):
 def test_longest_prompts():
     rows = [{"prompt": [{"role": "user", "content": "x" * n}]} for n in (3, 9, 1, 7)]
     assert [len(row["prompt"][0]["content"]) for row in longest_prompts(rows, 2)] == [9, 7]
+
+
+def test_without_the_runs_bonus(singer_db, tmp_path):
+    root, path = os.path.dirname(os.path.dirname(singer_db)), tmp_path / "samples.jsonl"
+    (execution, correct, runs, no_signal), _ = make_reward_functions(root, 2, str(path), runs_bonus=False)
+    sqls = ["SELECT count(*) FROM singer", "SELECT 99", "SELECT 99", "SELECT nope FROM singer"]
+    batch = {"completions": [[{"role": "assistant", "content": f"```sql\n{s}\n```"}] for s in sqls],
+             "gold_sql": ["SELECT count(*) FROM singer"] * 4, "db_id": ["singer"] * 4}
+    assert execution(**batch) == [1.0, 0.0, 0.0, 0.0]
+    assert runs(**batch) == [1.0, 1.0, 1.0, 0.0]  # still measured
+    assert no_signal(**batch) == [0.0, 0.0, 1.0, 1.0]  # wrong rows and failed now score the same
+    saved = [json.loads(line)["reward"] for line in path.read_text(encoding="utf-8").splitlines()]
+    assert saved == [1.0, 0.1, 0.1, 0.0]  # check_samples needs the normal scores

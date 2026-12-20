@@ -16,9 +16,9 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 - **Never commit** datasets, large databases or checkpoints. They go in `data/` and `checkpoints/` (git-ignored) or on Hugging Face.
 - **Frozen test sets:** never edit or tune on anything tagged `fresh-eval-v1` or `hinglish-eval-v1`.
 
-## Current status (updated 19 December 2026)
+## Current status (updated 20 December 2026)
 
-Steps 1–23 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
+Steps 1–24 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth.
 
 **Next steps:**
 - **Base model (step 11, decided):** **Qwen2.5-Coder-1.5B-Instruct**. See §16 of the plan.
@@ -31,7 +31,7 @@ Steps 1–23 are done, except step 2 (both accounts and the shared W&B project s
 - **Step 21 (done):** no reward hacking in step 19’s 4,000 training answers; see `results/reward_hacking_check_1.md`. `notebooks/05_grpo.ipynb` now ends with `src/check_samples.py`, so every step 23 run prints the same check.
 - **Step 22 (done):** the fresh test set was cross-checked by both partners and frozen on 19 December 2026 with the tag `fresh-eval-v1` (commit `9baacc8`). **Never edit `fresh_eval/questions.json` or the two databases again.** To check that nothing changed, run `git diff fresh-eval-v1 -- fresh_eval/questions.json fresh_eval/database`; it should print nothing. Step 24 can now score on it.
 - **Step 23 (done):** with 1,200 steps, GRPO from the base model scores **76.3%** on Spider dev and SFT → GRPO scores **78.7%** (SFT alone: 78.3%, so the gain is within noise). No reward hacking. See `results/grpo_long_runs.md`. SFT → GRPO had little to learn from: 84% of its groups gave no signal. Both adapters are in the outputs of the private Kaggle notebooks `clarkfernandes/05-grpo` version 4 and `clarkfernandes/05-grpo-sft` version 1; step 24 needs them.
-- **Step 24 (notebook ready, not run yet):** Yashvi runs `notebooks/07_score_all.ipynb` on Kaggle. It scores four models (zero-shot, SFT, the long GRPO run, SFT → GRPO) on Spider dev, BIRD dev and the fresh set, and writes `results/table.md`. She needs access to Clark’s private Kaggle notebooks `04-sft`, `05-grpo` and `05-grpo-sft`. The 250-step run from step 19 is left out, because the long run replaces it.
+- **Step 24 (done):** four models scored on three sets; see `results/table.md`. GRPO from the base model gets 76.5% on Spider dev, 33.8% on BIRD dev and 56.3% on the fresh set; SFT gets 78.3%, 32.1% and 55.5%; zero-shot gets 53.1%, 25.2% and 34.5%. GRPO clearly beats zero-shot on all three, but no gap between GRPO and SFT, or between SFT → GRPO and SFT, is significant. **Don’t claim that RL beats SFT.** Run with `notebooks/07_score_all.ipynb`; predictions are in `results/predictions/step24/`.
 
 **Where things are:**
 - `src/prompts.py` + `tests/test_prompts.py`: prompt builder (step 8). Run the tests with `python -m pytest` from the repo root.

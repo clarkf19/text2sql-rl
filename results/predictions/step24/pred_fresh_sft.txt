@@ -1,0 +1,119 @@
+SELECT count(*) FROM teams
+SELECT count(*) FROM matches WHERE season = 2016
+SELECT venue_name FROM venues WHERE city = 'Mumbai'
+SELECT count(*) FROM matches WHERE result = 'tie'
+SELECT count(*) FROM matches WHERE toss_decision = 'bat'
+SELECT max(total_runs) FROM innings
+SELECT count(*) FROM batting AS T1 JOIN bowling AS T2 ON T1.match_id = T2.match_id WHERE T1.team_id = 1 AND T2.wickets = 10
+SELECT max(T1.runs) FROM batting AS T1 JOIN innings AS T2 ON T1.match_id = T2.match_id
+SELECT count(*) FROM batting WHERE runs >= 100
+SELECT count(*) FROM batting WHERE how_out = 'stumped'
+SELECT season , count(*) FROM matches GROUP BY season ORDER BY season
+SELECT count(*) FROM matches WHERE stage = 'Final'
+SELECT max(wickets) FROM bowling
+SELECT count(*) FROM bowling WHERE runs_conceded >= 50
+SELECT count(*) FROM matches WHERE win_by_wickets = 10
+SELECT max(win_by_runs) FROM matches
+SELECT count(DISTINCT city) FROM venues
+SELECT match_date FROM matches ORDER BY match_date ASC LIMIT 1
+SELECT count(*) FROM innings WHERE total_runs >= 200
+SELECT count(*) FROM matches WHERE toss_winner_id = winner_id
+SELECT venue_name FROM venues WHERE city = 'Dubai' OR city = 'Abu Dhabi' OR city = 'Sharjah'
+SELECT T1.team_name FROM teams AS T1 JOIN matches AS T2 ON T1.team_id = T2.winner_id WHERE T2.season = 2023
+SELECT count(*) FROM matches AS T1 JOIN teams AS T2 ON T1.winner_id = T2.team_id WHERE T2.team_name = 'Mumbai Indians'
+SELECT sum(T1.runs) FROM batting AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = 'V Kohli'
+SELECT sum(sixes) FROM batting AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = 'CH Gayle'
+SELECT count(*) FROM matches AS T1 JOIN players AS T2 ON T1.player_of_match_id = T2.player_id WHERE T2.player_name = 'MS Dhoni'
+SELECT T1.venue_name FROM venues AS T1 JOIN matches AS T2 ON T1.venue_id = T2.venue_id GROUP BY T1.venue_name ORDER BY count(*) DESC LIMIT 1
+SELECT count(*) FROM venues AS T1 JOIN matches AS T2 ON T1.venue_id = T2.venue_id WHERE T1.venue_name = 'Eden Gardens'
+SELECT player_of_match_id FROM matches WHERE season = 2016 AND stage = 'Final'
+SELECT sum(wickets) FROM bowling AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = "JJ Bumrah"
+SELECT player_name , sum(total_runs) FROM batting AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id ORDER BY sum(total_runs) DESC LIMIT 5
+SELECT avg(T1.total_runs) FROM innings AS T1 JOIN venues AS T2 ON T1.venue_id = T2.venue_id WHERE T2.venue_name = 'Wankhede Stadium' AND T1.innings_number = 1
+SELECT count(*) FROM matches AS T1 JOIN venues AS T2 ON T1.venue_id = T2.venue_id WHERE T2.city = 'Chennai'
+SELECT player_of_match_id FROM matches GROUP BY player_of_match_id ORDER BY count(*) DESC LIMIT 1
+SELECT count(*) FROM batting AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = 'RG Sharma' AND T1.how_out = 'not out' OR T1.how_out = 'retired hurt'
+SELECT T1.team_name , count(*) FROM teams AS T1 JOIN matches AS T2 ON T1.team_id = T2.winner_id WHERE T2.season = 2024 GROUP BY T1.team_name
+SELECT T1.player_name , T2.total_runs FROM players AS T1 JOIN batting AS T2 ON T1.player_id = T2.player_id GROUP BY T2.player_id ORDER BY T2.total_runs DESC LIMIT 1
+SELECT player_id , runs_conceded FROM bowling ORDER BY runs_conceded DESC LIMIT 1
+SELECT count(*) FROM matches AS T1 JOIN teams AS T2 ON T1.team1_id = T2.team_id WHERE T2.team_name = 'Gujarat Titans'
+SELECT sum(fours) , sum(sixes) FROM batting WHERE player_name = 'AB de Villiers'
+SELECT round(sum(CASE WHEN how_out != 'not out' AND how_out != 'retired hurt' THEN runs ELSE 0 END) / count(*) , 2) FROM batting WHERE player_name = 'V Kohli'
+SELECT T1.player_name , T1.player_id , T2.balls_conceded * 6 / T2.balls_bowled FROM players AS T1 JOIN bowling AS T2 ON T1.player_id = T2.player_id WHERE T2.balls_bowled >= 1200 ORDER BY T2.balls_conceded * 6 / T2.balls_bowled LIMIT 1
+SELECT T1.team_name , (count(*) * 100 / (SELECT count(*) FROM matches AS T2 WHERE T1.team_id = T2.winner_id)) FROM teams AS T1 JOIN matches AS T2 ON T1.team_id = T2.winner_id GROUP BY T1.team_name HAVING count(*) >= 100 ORDER BY (count(*) * 100 / (SELECT count(*) FROM matches AS T2 WHERE T1.team_id = T2.winner_id)) DESC LIMIT 1
+SELECT T1.player_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.player_of_match_id GROUP BY T1.player_name HAVING count(*) >= 8
+SELECT season FROM batting WHERE sixes = (SELECT max(sixes) FROM batting)
+SELECT team_name FROM teams EXCEPT SELECT T1.team_name FROM teams AS T1 JOIN matches AS T2 ON T1.team_id = T2.winner_id WHERE T2.stage = 'Final'
+SELECT count(*) FROM (SELECT * FROM innings WHERE batting_team_id = team1_id AND result != 'tie' AND result != 'no result')
+SELECT max(T1.total_runs) FROM batting AS T1 JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.batting_position = 2 AND T2.result = 'win'
+SELECT T1.player_name , T2.season , T1.runs FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.player_of_match_id GROUP BY T1.player_name HAVING sum(T1.runs) > 700
+SELECT T1.venue_name FROM venues AS T1 JOIN matches AS T2 ON T1.venue_id = T2.venue_id WHERE count(*) >= 20 AND avg(T2.total_runs) > (SELECT avg(total_runs) FROM innings)
+SELECT T1.team_name , count(*) FROM teams AS T1 JOIN matches AS T2 ON T1.team_id = T2.winner_id WHERE T2.stage = 'Final' GROUP BY T1.team_name ORDER BY count(*) DESC LIMIT 1
+SELECT T1.player_name FROM players AS T1 JOIN bowling AS T2 ON T1.player_id = T2.player_id JOIN teams AS T3 ON T2.team_id = T3.team_id WHERE T3.team_name = 'Mumbai Indians' ORDER BY T2.wickets DESC LIMIT 1
+SELECT round(sum(CASE WHEN how_out != 'not out' AND how_out != 'retired hurt' THEN runs ELSE 0 END) / count(*) , 2) FROM batting WHERE player_name = 'KL Rahul'
+SELECT player_name FROM players ORDER BY total_runs DESC LIMIT 3
+SELECT T1.season FROM matches AS T1 JOIN batting AS T2 ON T1.match_id = T2.match_id JOIN players AS T3 ON T2.player_id = T3.player_id WHERE T3.player_name = 'RG Sharma' GROUP BY T1.season ORDER BY sum(T2.runs) DESC LIMIT 1
+SELECT max(wickets) , min(runs_conceded) FROM bowling AS T1 JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 6
+SELECT count(*) FROM matches AS T1 JOIN players AS T2 ON T1.player_of_match_id = T2.player_id WHERE T2.player_name = "GJ Maxwell"
+SELECT T1.player_name FROM players AS T1 JOIN batting AS T2 ON T1.player_id = T2.player_id JOIN matches AS T3 ON T2.match_id = T3.match_id WHERE T3.season = 2010 ORDER BY T2.runs DESC LIMIT 1
+SELECT max(T1.runs) FROM batting AS T1 JOIN innings AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 11
+SELECT round(runs * 100 / balls_faced, 2) FROM batting WHERE player_name = "R. Dravid"
+SELECT min(T1.total_runs) FROM innings AS T1 JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.total_runs >= 100 AND T1.balls_bowled = 120
+SELECT count(*) FROM matches AS T1 JOIN players AS T2 ON T1.player_of_match_id = T2.player_id WHERE T2.player_name = 'V Kohli'
+SELECT count(*) FROM stations WHERE state = "Uttar Pradesh"
+SELECT station_name FROM stations WHERE state = "Gujarat"
+SELECT count(*) FROM trains WHERE train_type = "Shatabdi"
+SELECT count(*) FROM passengers WHERE age > 60
+SELECT count(*) FROM bookings WHERE payment_mode = "UPI"
+SELECT count(*) FROM bookings WHERE travel_class = "SL"
+SELECT max(total_fare) FROM bookings
+SELECT count(*) FROM tickets AS T1 JOIN bookings AS T2 ON T1.pnr = T2.pnr WHERE T2.status = "Waitlisted"
+SELECT count(*) FROM cancellations WHERE reason = "Medical emergency"
+SELECT sum(refund_amount) FROM cancellations
+SELECT avg(age) FROM passengers WHERE gender = 'Female' AND age != "null" GROUP BY age
+SELECT count(*) FROM passengers WHERE home_city = "Pune"
+SELECT count(*) FROM bookings WHERE journey_date LIKE "2026-03-%"
+SELECT travel_class , count(*) FROM bookings GROUP BY travel_class
+SELECT payment_mode FROM bookings GROUP BY payment_mode ORDER BY count(*) ASC LIMIT 1
+SELECT train_name FROM trains WHERE train_number = 90231
+SELECT count(*) FROM train_stops WHERE train_number = 90101 AND stop_number = (SELECT min(stop_number) FROM train_stops WHERE train_number = 90101) AND stop_number = (SELECT max(stop_number) FROM train_stops WHERE train_number = 90101)
+SELECT sum(distance_km) FROM train_stops WHERE train_number = 90121
+SELECT home_city FROM passengers GROUP BY home_city ORDER BY count(*) DESC LIMIT 1
+SELECT count(*) FROM tickets WHERE fare > 3000
+SELECT count(*) FROM passengers WHERE gender = 'Male' AND age < 18
+SELECT count(*) FROM bookings AS T1 JOIN trains AS T2 ON T1.train_number = T2.train_number WHERE T2.train_name = "Rajdhani"
+SELECT T1.train_name FROM trains AS T1 JOIN stations AS T2 ON T1.source_station = T2.station_code WHERE T2.station_name = "New Delhi"
+SELECT count(*) FROM trains AS T1 JOIN stations AS T2 ON T1.source_station = T2.station_code WHERE T2.city = "Mumbai"
+SELECT sum(total_fare) FROM bookings WHERE pnr NOT IN (SELECT pnr FROM cancellations)
+SELECT count(*) FROM tickets AS T1 JOIN passengers AS T2 ON T1.passenger_id = T2.passenger_id WHERE T2.gender = 'Female' AND T1.travel_class = "1A"
+SELECT T1.train_number , T1.train_name FROM trains AS T1 JOIN bookings AS T2 ON T1.train_number = T2.train_number GROUP BY T1.train_number ORDER BY count(*) DESC LIMIT 1
+SELECT T1.full_name FROM passengers AS T1 JOIN tickets AS T2 ON T1.passenger_id = T2.passenger_id GROUP BY T1.full_name ORDER BY count(*) DESC LIMIT 1
+SELECT T1.station_name FROM stations AS T1 JOIN train_stops AS T2 ON T1.station_code = T2.station_code WHERE T2.train_number = 90181 ORDER BY T2.stop_number
+SELECT count(*) FROM bookings AS T1 JOIN stations AS T2 ON T1.to_station = T2.station_code WHERE T2.station_name = "Howrah Junction"
+SELECT sum(T1.refund_amount) FROM cancellations AS T1 JOIN bookings AS T2 ON T1.pnr = T2.pnr WHERE T2.train_number = 90102
+SELECT travel_class , avg(total_fare) FROM bookings GROUP BY travel_class
+SELECT count(DISTINCT passenger_id) FROM tickets
+SELECT reason , count(*) FROM cancellations WHERE payment_mode = "UPI" GROUP BY reason
+SELECT T1.station_name FROM stations AS T1 JOIN bookings AS T2 ON T1.station_code = T2.to_station GROUP BY T2.to_station ORDER BY count(*) DESC LIMIT 1
+SELECT count(*) FROM tickets AS T1 JOIN passengers AS T2 ON T1.passenger_id = T2.passenger_id WHERE T2.home_city = "Mumbai"
+SELECT count(*) FROM bookings AS T1 JOIN stations AS T2 ON T1.from_station = T2.station_code WHERE T2.state = "Maharashtra"
+SELECT train_number FROM train_stops WHERE station_code = "KOTA"
+SELECT DATE_FORMAT(journey_date, "%Y-%m") , count(*) FROM bookings WHERE pnr NOT IN (SELECT pnr FROM cancellations) GROUP BY DATE_FORMAT(journey_date, "%Y-%m") ORDER BY DATE_FORMAT(journey_date, "%Y-%m")
+SELECT count(*) FROM bookings AS T1 JOIN passengers AS T2 ON T1.pnr = T2.pnr GROUP BY T1.pnr HAVING count(*) > 4
+SELECT count(*) FROM passengers WHERE passenger_id NOT IN (SELECT passenger_id FROM tickets)
+SELECT T1.train_number , T1.train_name FROM trains AS T1 JOIN bookings AS T2 ON T1.train_number = T2.train_number GROUP BY T1.train_number HAVING count(*) >= 40 ORDER BY sum(T2.is_cancelled) / count(*) DESC LIMIT 1
+SELECT count(*) FROM (SELECT T1.passenger_id FROM tickets AS T1 JOIN bookings AS T2 ON T1.pnr = T2.pnr WHERE T2.train_number IN (SELECT train_number FROM trains WHERE train_type = "Rajdhani") INTERSECT SELECT T1.passenger_id FROM tickets AS T1 JOIN bookings AS T2 ON T1.pnr = T2.pnr WHERE T2.train_number IN (SELECT train_number FROM trains WHERE train_type = "Shatabdi"))
+SELECT avg(journey_date - booking_date) FROM bookings
+SELECT train_number FROM train_stops GROUP BY train_number HAVING count(*) > (SELECT avg(count(*)) FROM train_stops)
+SELECT T1.full_name , sum(T2.fare) FROM passengers AS T1 JOIN tickets AS T2 ON T1.passenger_id = T2.passenger_id GROUP BY T1.passenger_id HAVING sum(T2.fare) > 25000
+SELECT T1.station_name FROM stations AS T1 JOIN train_stops AS T2 ON T1.station_code = T2.station_code GROUP BY T2.station_code ORDER BY count(*) DESC LIMIT 1
+SELECT round(count(*) * 100 / (SELECT count(*) FROM tickets AS T1 JOIN bookings AS T2 ON T1.pnr = T2.pnr WHERE T1.status = "Cancelled"), 2)
+SELECT count(*) FROM passengers AS T1 JOIN tickets AS T2 ON T1.passenger_id = T2.passenger_id JOIN bookings AS T3 ON T2.pnr = T3.pnr WHERE T1.home_city = T3.from_station
+SELECT max(T1.distance_km) FROM train_stops AS T1 JOIN bookings AS T2 ON T1.pnr = T2.pnr
+SELECT T1.full_name FROM passengers AS T1 JOIN cancellations AS T2 ON T1.pnr = T2.pnr GROUP BY T1.pnr HAVING count(*) >= 3
+SELECT sum(refund_amount) FROM cancellations WHERE reason = "Train rescheduled"
+SELECT count(*) FROM tickets AS T1 JOIN bookings AS T2 ON T1.pnr = T2.pnr WHERE T2.travel_class = "3A"
+SELECT sum(total_fare) FROM bookings WHERE payment_mode = "UPI" AND pnr NOT IN (SELECT pnr FROM cancellations)
+SELECT count(*) FROM bookings AS T1 JOIN trains AS T2 ON T1.train_number = T2.train_number WHERE T2.train_name = "Konkan Express" AND T1.journey_date LIKE "2026-04-%"
+SELECT count(*) FROM passengers AS T1 JOIN tickets AS T2 ON T1.passenger_id = T2.passenger_id WHERE T1.age >= 60
+SELECT T1.train_number , T1.train_name FROM trains AS T1 JOIN bookings AS T2 ON T1.train_number = T2.train_number GROUP BY T1.train_number ORDER BY avg(T2.total_fare) DESC LIMIT 1

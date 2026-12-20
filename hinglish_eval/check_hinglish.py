@@ -2,6 +2,10 @@
 
     python -m hinglish_eval.check_hinglish                    # checks fresh.json against fresh_eval/questions.json
     python -m hinglish_eval.check_hinglish --show 1 20        # also prints ids 1 to 20, English above Hinglish
+    python -m hinglish_eval.check_hinglish --spider           # checks spider_dev_500.json instead
+
+For the Spider set, an id is the question's position in Spider's dev.json, counted from 0. If you have that file, add
+`--english <spider>/dev.json` to compare with it; without it, only the copies inside spider_dev_500.json are compared.
 
 It fails if an id, database or SQL query differs from the English set, if the text isn't plain English letters, or if
 a number or a value used in the SQL was changed. It can't tell whether a translation means the same: a person must.
@@ -47,13 +51,25 @@ def compare(english: list[dict], hinglish: list[dict]) -> dict:
     return {e["id"]: p for e, h in zip(english, hinglish) if (p := problems(e, h))}
 
 
+def pick(english: list[dict], hinglish: list[dict]) -> list[dict]:
+    """Spider's dev.json has no ids: use each question's position, and keep the ones in the Hinglish set."""
+    if "id" in english[0]:
+        return english
+    return [{**english[q["id"]], "id": q["id"]} for q in hinglish]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--english", default=HERE.parent / "fresh_eval" / "questions.json")
-    parser.add_argument("--hinglish", default=HERE / "fresh.json")
+    parser.add_argument("--spider", action="store_true", help="check the Spider dev subset, not the fresh set")
+    parser.add_argument("--english", help="the English questions; default: the frozen fresh set")
     parser.add_argument("--show", nargs=2, type=int, metavar=("FIRST", "LAST"), help="print these ids")
     args = parser.parse_args()
-    english, hinglish = (json.loads(Path(p).read_text(encoding="utf-8")) for p in (args.english, args.hinglish))
+    hinglish = json.loads((HERE / ("spider_dev_500.json" if args.spider else "fresh.json")).read_text(encoding="utf-8"))
+    if args.spider and not args.english:
+        english = [{**q, "question": q["question_en"]} for q in hinglish]
+    else:
+        path = Path(args.english or HERE.parent / "fresh_eval" / "questions.json")
+        english = pick(json.loads(path.read_text(encoding="utf-8")), hinglish)
 
     if args.show:
         for q in hinglish:

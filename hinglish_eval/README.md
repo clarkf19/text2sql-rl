@@ -1,7 +1,12 @@
 # Hinglish test questions (step 26)
 
-`fresh.json` holds Hinglish versions of the 119 questions in `fresh_eval/questions.json`, with the same ids, databases and
-SQL. An LLM (Claude) drafted them. **No person has checked them yet**, and the set is not frozen.
+| File | Questions | English source |
+|---|---|---|
+| `fresh.json` | 119 | `fresh_eval/questions.json`, same ids |
+| `spider_dev_500.json` | 500 | Spider 1.0 `dev.json`; `id` is the position in that file, counted from 0 |
+
+The databases and SQL are the same as in English. An LLM (Claude) drafted both files. **No person has checked them yet**, and
+they are not frozen. The 500 were picked with `sorted(random.Random(26).sample(range(1034), 500))`.
 
 Each question has `question` (the Hinglish text the models will see), `draft` (the first version, kept to count fixes) and
 `question_en` (the English original).
@@ -13,6 +18,7 @@ Every question needs a person to read it.
 1. Print a batch, English above Hinglish (ids are 1–103, 201–210 and 301–306):
 
        python -m hinglish_eval.check_hinglish --show 1 20
+       python -m hinglish_eval.check_hinglish --spider --show 0 50
 
 2. For each question, ask:
    - **Does it mean exactly the same?** Watch "at least" (kam se kam), "more than" (se zyada), and whether cancelled bookings,
@@ -21,13 +27,16 @@ Every question needs a person to read it.
    - **Would someone really type it this way?** Romanized Hinglish only. Everyday English words (match, booking, total) are fine.
    - **Are names and values unchanged?** Team, player, station and city names stay as they are in the database.
 3. Fix a question by editing `question` only. Leave `draft`, `question_en`, `query` and `id` alone.
-4. Run `python -m hinglish_eval.check_hinglish`. It must end with `ALL CHECKS PASSED`. It also prints how many drafts were
+4. Run `python -m hinglish_eval.check_hinglish`, and again with `--spider`. Both must end with `ALL CHECKS PASSED`. It also prints how many drafts were
    changed, which goes in the write-up.
 5. Say in the pull request who checked which ids.
 
 **Never edit `fresh_eval/questions.json`.** It is frozen. If an English question looks wrong, write it down and tell the other
 partner.
 
-## Still to do before freezing
+**Spider's own English has odd questions**, such as id 642 ("tv channels that have more than 2 TV channels") and id 1032 ("belonging
+to that code"). Keep them odd: fixing the meaning would make the Hinglish score unfair to compare with the English one.
 
-The 500-question Spider dev subset. After both sets are checked and merged, freeze them with the tag `hinglish-eval-v1`.
+## Freezing
+
+After both files are checked and merged, freeze them with the tag `hinglish-eval-v1`. Nobody edits them after that.

@@ -38,6 +38,7 @@ ANSWER_FORMAT = (
     "Think briefly inside <think>...</think>, then write one SQLite query that answers "
     "the question inside a ```sql block."
 )
+ANSWER_FORMAT_NO_THINK = "Write one SQLite query that answers the question inside a ```sql block."  # step 29
 
 
 @dataclass
@@ -206,6 +207,7 @@ def build_prompt(
     tables: list[str] | None = None,
     max_value_chars: int = 50,
     evidence: str | None = None,
+    think: bool = True,
 ) -> PromptResult:
     """Build the chat messages for one question, shrinking the schema if it is too long.
 
@@ -213,6 +215,7 @@ def build_prompt(
     without it a rough estimate of 3.5 characters per token is used.
     tables, if given, limits the prompt to those tables (no further shrinking by relevance).
     evidence is BIRD's per-question hint; it is shown as "Hint: ..." before the question.
+    think=False leaves out the request to think inside <think>...</think> first.
     """
     count = count_tokens or _rough_token_count
     all_tables = [name for name, _ in get_tables(db_path)]
@@ -227,7 +230,7 @@ def build_prompt(
     for use_tables, rows in attempts:
         schema = format_schema(db_path, n_rows=rows, tables=use_tables, max_value_chars=max_value_chars)
         hint = f"Hint: {evidence}\n\n" if evidence else ""
-        user = f"Database schema:\n\n{schema}\n\n{hint}Question: {question}\n\n{ANSWER_FORMAT}"
+        user = f"Database schema:\n\n{schema}\n\n{hint}Question: {question}\n\n{ANSWER_FORMAT if think else ANSWER_FORMAT_NO_THINK}"
         n_tokens = count(SYSTEM_PROMPT + "\n" + user)
         result = PromptResult(
             messages=[{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}],

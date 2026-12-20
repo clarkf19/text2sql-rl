@@ -31,6 +31,7 @@ def main():
     parser.add_argument("--adapter", help="LoRA folder; leave out for the base model")
     parser.add_argument("--limit", type=int, help="only the first questions; for test runs")
     parser.add_argument("--max-prompt-tokens", type=int, default=1500, help="shrink the schema above this length")
+    parser.add_argument("--no-think", action="store_true", help="for a model trained with --no-think")
     parser.add_argument("--max-model-len", type=int, default=4096, help="prompt + answer")
     args = parser.parse_args()
 
@@ -51,7 +52,7 @@ def main():
     for ex in examples:
         prompt = build_prompt(
             spider_db_path(args.db_root, ex["db_id"]), ex["question"], count_tokens=lambda s: len(tokenizer.encode(s)),
-            max_tokens=args.max_prompt_tokens, evidence=ex.get("evidence"),
+            max_tokens=args.max_prompt_tokens, evidence=ex.get("evidence"), think=not args.no_think,
         )
         not_fit += not prompt.fits
         texts.append(tokenizer.apply_chat_template(prompt.messages, tokenize=False, add_generation_prompt=True))

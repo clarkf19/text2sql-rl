@@ -78,3 +78,14 @@ def test_without_the_runs_bonus(singer_db, tmp_path):
     assert no_signal(**batch) == [0.0, 0.0, 1.0, 1.0]  # wrong rows and failed now score the same
     saved = [json.loads(line)["reward"] for line in path.read_text(encoding="utf-8").splitlines()]
     assert saved == [1.0, 0.1, 0.1, 0.0]  # check_samples needs the normal scores
+
+
+def test_rows_without_think_differ_only_in_the_answer_format(singer_db):
+    root = os.path.dirname(os.path.dirname(singer_db))
+    examples = [{"db_id": "singer", "question": "How many singers?", "query": "SELECT count(*) FROM singer"}]
+    normal, short = (build_rows(examples, root, len, 10_000, think=t)[0]["prompt"] for t in (True, False))
+    assert normal == build_rows(examples, root, len, 10_000)[0]["prompt"]  # thinking stays the default
+    assert "<think>" in normal[1]["content"] and "think" not in short[1]["content"].lower()
+    assert normal[0] == short[0]
+    assert normal[1]["content"].rsplit("\n\n", 1)[0] == short[1]["content"].rsplit("\n\n", 1)[0]
+    assert "```sql" in short[1]["content"]

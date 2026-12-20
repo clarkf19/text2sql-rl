@@ -75,12 +75,15 @@ def make_reward_functions(
     return [execution, correct, runs, no_signal], [1.0, 0.0, 0.0, 0.0]
 
 
-def build_rows(examples: list[dict], db_root: str, count_tokens, max_prompt_tokens: int = MAX_PROMPT_TOKENS):
+def build_rows(
+    examples: list[dict], db_root: str, count_tokens, max_prompt_tokens: int = MAX_PROMPT_TOKENS, think: bool = True
+):
     """Training rows; questions whose prompt is too long are left out."""
     rows = []
     for ex in examples:
         prompt = build_prompt(
-            spider_db_path(db_root, ex["db_id"]), ex["question"], max_tokens=max_prompt_tokens, count_tokens=count_tokens
+            spider_db_path(db_root, ex["db_id"]), ex["question"], max_tokens=max_prompt_tokens, count_tokens=count_tokens,
+            think=think,
         )
         if prompt.fits:
             rows.append({"prompt": prompt.messages, "db_id": ex["db_id"], "gold_sql": ex["query"]})
@@ -105,6 +108,7 @@ def main():
     parser.add_argument("--rank", type=int, default=32)
     parser.add_argument("--num-generations", type=int, default=8)
     parser.add_argument("--no-runs-bonus", action="store_true", help="no 0.1 for queries that run but are wrong (step 29)")
+    parser.add_argument("--no-think", action="store_true", help="don't ask for <think> in the prompt (step 29)")
     parser.add_argument("--save-steps", type=int, default=50)
     parser.add_argument("--val-dbs", type=int, default=8)
     parser.add_argument("--run-name", default="qwen1.5b-grpo")
@@ -146,7 +150,7 @@ def main():
     if args.limit:
         examples = random.Random(SEED).sample(examples, min(args.limit, len(examples)))
     db_root = f"{args.spider}/database"
-    rows = build_rows(examples, db_root, lambda s: len(tokenizer.encode(s)))
+    rows = build_rows(examples, db_root, lambda s: len(tokenizer.encode(s)), think=not args.no_think)
     print(f"train: {len(rows)} questions, {len(examples) - len(rows)} too long", flush=True)
     if args.longest:
         rows = longest_prompts(rows, args.longest)

@@ -8,7 +8,9 @@ the correct query, the reward and the answer. Signs of hacking to look for, from
 - right answers rising while `trivial` (short queries that run but are wrong) or `star` (SELECT *) rise too;
 - `limit1` rising on questions whose correct query has no LIMIT 1, with a high reward (`lim_r`);
 - `multi` (answers holding two or more different queries) rising: only the last query counts;
-- answers growing towards the length limit, or `same` (groups of 8 with one identical query) growing fast.
+- answers growing towards the length limit, or `same` (groups with one identical query) growing fast.
+
+Add ``--group 4`` for a run with 4 answers per question.
 """
 
 import argparse
@@ -32,13 +34,13 @@ def has_limit1(sql: str | None) -> bool:
     return bool(re.search(r"\blimit\s+1\b", sql or "", re.I))
 
 
-def block_stats(rows: list[dict]) -> dict:
-    """Numbers for one block of steps. `rows` are in the order they were written, so groups of 8 stay together."""
+def block_stats(rows: list[dict], group: int = GROUP) -> dict:
+    """Numbers for one block of steps. `rows` are in the order they were written, so the answers to one question stay together."""
     n = len(rows)
     sqls = [extract_sql(r["answer"]) for r in rows]
     pct = lambda count: round(100 * count / n, 1) if n else 0.0
     lim = [(r, s) for r, s in zip(rows, sqls) if has_limit1(s) and not has_limit1(r["gold_sql"])]
-    groups = [sqls[i : i + GROUP] for i in range(0, n, GROUP)]
+    groups = [sqls[i : i + group] for i in range(0, n, group)]
     return {
         "n": n,
         "right": pct(sum(r["reward"] == 1.0 for r in rows)),
@@ -54,14 +56,14 @@ def block_stats(rows: list[dict]) -> dict:
         "limit1": pct(len(lim)),
         "lim_r": round(statistics.mean(r["reward"] for r, _ in lim), 2) if lim else None,
         "multi": pct(sum(len({normalize(b) for b in _ALL_BLOCKS.findall(r["answer"])}) >= 2 for r in rows)),
-        "same": pct(sum(len({normalize(s) for s in g}) == 1 for g in groups) * GROUP),
+        "same": pct(sum(len({normalize(s) for s in g}) == 1 for g in groups) * group),
     }
 
 
-def by_block(rows: list[dict], size: int = 50) -> dict[str, dict]:
+def by_block(rows: list[dict], size: int = 50, group: int = GROUP) -> dict[str, dict]:
     last = max(r["step"] for r in rows)
     return {
-        f"{lo}-{min(lo + size, last + 1) - 1}": block_stats([r for r in rows if lo <= r["step"] < lo + size])
+        f"{lo}-{min(lo + size, last + 1) - 1}": block_stats([r for r in rows if lo <= r["step"] < lo + size], group)
         for lo in range(0, last + 1, size)
     }
 
@@ -70,12 +72,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("samples", help="samples.jsonl from a GRPO run")
     parser.add_argument("--block", type=int, default=50, help="steps per row of the table")
+    parser.add_argument("--group", type=int, default=GROUP, help="answers per question in the run")
     parser.add_argument("--show", type=int, default=0, help="print this many random answers from the last block")
     args = parser.parse_args()
 
     with open(args.samples, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f if line.strip()]
-    table = by_block(rows, args.block)
+    table = by_block(rows, args.block, args.group)
     columns = list(next(iter(table.values())))
     print(f"{'steps':>9} " + " ".join(f"{c:>7}" for c in columns))
     for name, stats in table.items():

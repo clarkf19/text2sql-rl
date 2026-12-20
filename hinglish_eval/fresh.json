@@ -1,0 +1,1073 @@
+[
+ {
+  "id": 1,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Database mein kitni teams hain?",
+  "draft": "Database mein kitni teams hain?",
+  "question_en": "How many teams are in the database?",
+  "query": "SELECT count(*) FROM teams"
+ },
+ {
+  "id": 2,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "2016 season mein kitne matches khele gaye?",
+  "draft": "2016 season mein kitne matches khele gaye?",
+  "question_en": "How many matches were played in the 2016 season?",
+  "query": "SELECT count(*) FROM matches WHERE season = 2016"
+ },
+ {
+  "id": 3,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Mumbai ke saare venues ke naam batao.",
+  "draft": "Mumbai ke saare venues ke naam batao.",
+  "question_en": "List the names of all venues in Mumbai.",
+  "query": "SELECT venue_name FROM venues WHERE city = 'Mumbai'"
+ },
+ {
+  "id": 4,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Kitne matches tie hue?",
+  "draft": "Kitne matches tie hue?",
+  "question_en": "How many matches ended in a tie?",
+  "query": "SELECT count(*) FROM matches WHERE result = 'tie'"
+ },
+ {
+  "id": 5,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Kitne matches mein toss jeetne wali team ne pehle bat karna chuna?",
+  "draft": "Kitne matches mein toss jeetne wali team ne pehle bat karna chuna?",
+  "question_en": "In how many matches did the team that won the toss choose to bat?",
+  "query": "SELECT count(*) FROM matches WHERE toss_decision = 'bat'"
+ },
+ {
+  "id": 6,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Ek innings mein kisi team ka sabse bada total kitna hai?",
+  "draft": "Ek innings mein kisi team ka sabse bada total kitna hai?",
+  "question_en": "What is the highest team total in a single innings?",
+  "query": "SELECT max(total_runs) FROM innings"
+ },
+ {
+  "id": 7,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Kitni innings mein batting team all out hui, yaani saare 10 wickets gir gaye?",
+  "draft": "Kitni innings mein batting team all out hui, yaani saare 10 wickets gir gaye?",
+  "question_en": "In how many innings was the batting team bowled out, losing all 10 wickets?",
+  "query": "SELECT count(*) FROM innings WHERE wickets_lost = 10"
+ },
+ {
+  "id": 8,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Ek innings mein kisi batter ka sabse bada score kitna hai?",
+  "draft": "Ek innings mein kisi batter ka sabse bada score kitna hai?",
+  "question_en": "What is the highest score made by a batter in a single innings?",
+  "query": "SELECT max(runs) FROM batting"
+ },
+ {
+  "id": 9,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Kitni baar kisi batter ne ek innings mein 100 ya usse zyada runs banaye?",
+  "draft": "Kitni baar kisi batter ne ek innings mein 100 ya usse zyada runs banaye?",
+  "question_en": "How many times has a batter scored 100 or more runs in an innings?",
+  "query": "SELECT count(*) FROM batting WHERE runs >= 100"
+ },
+ {
+  "id": 10,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Kitni baar koi batter stumped out hua?",
+  "draft": "Kitni baar koi batter stumped out hua?",
+  "question_en": "How many times was a batter out stumped?",
+  "query": "SELECT count(*) FROM batting WHERE how_out = 'stumped'"
+ },
+ {
+  "id": 11,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Har season mein kitne matches khele gaye? Season aur matches ki ginti batao, season ke order mein.",
+  "draft": "Har season mein kitne matches khele gaye? Season aur matches ki ginti batao, season ke order mein.",
+  "question_en": "How many matches were played in each season? Give the season and the number of matches, ordered by season.",
+  "query": "SELECT season, count(*) FROM matches GROUP BY season ORDER BY season"
+ },
+ {
+  "id": 12,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Database mein kitne finals hain?",
+  "draft": "Database mein kitne finals hain?",
+  "question_en": "How many finals are in the database?",
+  "query": "SELECT count(*) FROM matches WHERE stage = 'Final'"
+ },
+ {
+  "id": 13,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Ek match mein kisi bowler ne sabse zyada kitne wickets liye hain?",
+  "draft": "Ek match mein kisi bowler ne sabse zyada kitne wickets liye hain?",
+  "question_en": "What is the most wickets a bowler has taken in a single match?",
+  "query": "SELECT max(wickets) FROM bowling"
+ },
+ {
+  "id": 14,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Kitni baar kisi bowler ne ek match mein 50 ya usse zyada runs diye?",
+  "draft": "Kitni baar kisi bowler ne ek match mein 50 ya usse zyada runs diye?",
+  "question_en": "How many times did a bowler concede 50 or more runs in a match?",
+  "query": "SELECT count(*) FROM bowling WHERE runs_conceded >= 50"
+ },
+ {
+  "id": 15,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Kitne matches 10 wickets se jeete gaye?",
+  "draft": "Kitne matches 10 wickets se jeete gaye?",
+  "question_en": "How many matches were won by 10 wickets?",
+  "query": "SELECT count(*) FROM matches WHERE win_by_wickets = 10"
+ },
+ {
+  "id": 16,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Runs ke hisaab se jeet ka sabse bada margin kitna hai?",
+  "draft": "Runs ke hisaab se jeet ka sabse bada margin kitna hai?",
+  "question_en": "What is the biggest winning margin in runs?",
+  "query": "SELECT max(win_by_runs) FROM matches"
+ },
+ {
+  "id": 17,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Database mein kitne alag-alag shehron mein venue hai?",
+  "draft": "Database mein kitne alag-alag shehron mein venue hai?",
+  "question_en": "How many different cities have a venue in the database?",
+  "query": "SELECT count(*) FROM (SELECT city FROM venues GROUP BY city)"
+ },
+ {
+  "id": 18,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Database ka sabse pehla match kis date ko khela gaya tha?",
+  "draft": "Database ka sabse pehla match kis date ko khela gaya tha?",
+  "question_en": "On what date was the earliest match in the database played?",
+  "query": "SELECT min(match_date) FROM matches"
+ },
+ {
+  "id": 19,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Kitni baar kisi team ne ek innings mein 200 ya usse zyada runs banaye?",
+  "draft": "Kitni baar kisi team ne ek innings mein 200 ya usse zyada runs banaye?",
+  "question_en": "How many times did a team score 200 or more runs in an innings?",
+  "query": "SELECT count(*) FROM innings WHERE total_runs >= 200"
+ },
+ {
+  "id": 20,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Kitne matches mein toss jeetne wali team ne match bhi jeeta?",
+  "draft": "Kitne matches mein toss jeetne wali team ne match bhi jeeta?",
+  "question_en": "In how many matches did the team that won the toss also win the match?",
+  "query": "SELECT count(*) FROM matches WHERE toss_winner_id = winner_id"
+ },
+ {
+  "id": 21,
+  "db_id": "ipl_cricket",
+  "difficulty": "easy",
+  "question": "Dubai, Abu Dhabi aur Sharjah ke venues ke naam batao.",
+  "draft": "Dubai, Abu Dhabi aur Sharjah ke venues ke naam batao.",
+  "question_en": "List the names of the venues in Dubai, Abu Dhabi and Sharjah.",
+  "query": "SELECT venue_name FROM venues WHERE city IN ('Dubai', 'Abu Dhabi', 'Sharjah')"
+ },
+ {
+  "id": 22,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "2023 season ka final kis team ne jeeta?",
+  "draft": "2023 season ka final kis team ne jeeta?",
+  "question_en": "Which team won the final of the 2023 season?",
+  "query": "SELECT t.team_name FROM matches AS m JOIN teams AS t ON m.winner_id = t.team_id WHERE m.season = 2023 AND m.stage = 'Final'"
+ },
+ {
+  "id": 23,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Mumbai Indians ne kitne matches jeete hain?",
+  "draft": "Mumbai Indians ne kitne matches jeete hain?",
+  "question_en": "How many matches have Mumbai Indians won?",
+  "query": "SELECT count(*) FROM matches AS m JOIN teams AS t ON m.winner_id = t.team_id WHERE t.team_name = 'Mumbai Indians'"
+ },
+ {
+  "id": 24,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "V Kohli ne total kitne runs banaye hain?",
+  "draft": "V Kohli ne total kitne runs banaye hain?",
+  "question_en": "How many runs has V Kohli scored in total?",
+  "query": "SELECT sum(b.runs) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'V Kohli'"
+ },
+ {
+  "id": 25,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "CH Gayle ne total kitne sixes maare hain?",
+  "draft": "CH Gayle ne total kitne sixes maare hain?",
+  "question_en": "How many sixes has CH Gayle hit in total?",
+  "query": "SELECT sum(b.sixes) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'CH Gayle'"
+ },
+ {
+  "id": 26,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "MS Dhoni kitni baar player of the match bane?",
+  "draft": "MS Dhoni kitni baar player of the match bane?",
+  "question_en": "How many times was MS Dhoni named player of the match?",
+  "query": "SELECT count(*) FROM matches AS m JOIN players AS p ON m.player_of_match_id = p.player_id WHERE p.player_name = 'MS Dhoni'"
+ },
+ {
+  "id": 27,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Sabse zyada matches kis venue par hue hain?",
+  "draft": "Sabse zyada matches kis venue par hue hain?",
+  "question_en": "Which venue has hosted the most matches?",
+  "query": "SELECT v.venue_name FROM matches AS m JOIN venues AS v ON m.venue_id = v.venue_id GROUP BY v.venue_id ORDER BY count(*) DESC LIMIT 1"
+ },
+ {
+  "id": 28,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Eden Gardens mein kitne matches khele gaye?",
+  "draft": "Eden Gardens mein kitne matches khele gaye?",
+  "question_en": "How many matches were played at Eden Gardens?",
+  "query": "SELECT count(*) FROM matches AS m JOIN venues AS v ON m.venue_id = v.venue_id WHERE v.venue_name = 'Eden Gardens'"
+ },
+ {
+  "id": 29,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "2016 ke final mein player of the match kaun tha?",
+  "draft": "2016 ke final mein player of the match kaun tha?",
+  "question_en": "Who was the player of the match in the 2016 final?",
+  "query": "SELECT p.player_name FROM matches AS m JOIN players AS p ON m.player_of_match_id = p.player_id WHERE m.season = 2016 AND m.stage = 'Final'"
+ },
+ {
+  "id": 30,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "JJ Bumrah ne total kitne wickets liye hain?",
+  "draft": "JJ Bumrah ne total kitne wickets liye hain?",
+  "question_en": "How many wickets has JJ Bumrah taken in total?",
+  "query": "SELECT sum(b.wickets) FROM bowling AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'JJ Bumrah'"
+ },
+ {
+  "id": 31,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Ab tak sabse zyada runs banane wale top 5 players kaun hain? Har player ka naam aur total runs batao, sabse zyada runs wala pehle.",
+  "draft": "Ab tak sabse zyada runs banane wale top 5 players kaun hain? Har player ka naam aur total runs batao, sabse zyada runs wala pehle.",
+  "question_en": "Who are the top 5 run scorers of all time? Give each player's name and total runs, highest first.",
+  "query": "SELECT p.player_name, sum(b.runs) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id GROUP BY b.player_id ORDER BY sum(b.runs) DESC LIMIT 5"
+ },
+ {
+  "id": 32,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Wankhede Stadium mein pehli innings ka average total kitna hai, 2 decimal places tak round karke?",
+  "draft": "Wankhede Stadium mein pehli innings ka average total kitna hai, 2 decimal places tak round karke?",
+  "question_en": "What is the average first-innings total at Wankhede Stadium, rounded to 2 decimal places?",
+  "query": "SELECT round(avg(i.total_runs), 2) FROM innings AS i JOIN matches AS m ON i.match_id = m.match_id JOIN venues AS v ON m.venue_id = v.venue_id WHERE v.venue_name = 'Wankhede Stadium' AND i.innings_number = 1"
+ },
+ {
+  "id": 33,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Chennai shehar mein kitne matches khele gaye?",
+  "draft": "Chennai shehar mein kitne matches khele gaye?",
+  "question_en": "How many matches were played in the city of Chennai?",
+  "query": "SELECT count(*) FROM matches AS m JOIN venues AS v ON m.venue_id = v.venue_id WHERE v.city = 'Chennai'"
+ },
+ {
+  "id": 34,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Kaunsa player sabse zyada baar player of the match bana hai?",
+  "draft": "Kaunsa player sabse zyada baar player of the match bana hai?",
+  "question_en": "Which player has been named player of the match the most times?",
+  "query": "SELECT p.player_name FROM matches AS m JOIN players AS p ON m.player_of_match_id = p.player_id GROUP BY m.player_of_match_id ORDER BY count(*) DESC LIMIT 1"
+ },
+ {
+  "id": 35,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "RG Sharma kitni baar 0 par out hue? 'not out' aur 'retired hurt' ko out mat gino.",
+  "draft": "RG Sharma kitni baar 0 par out hue? 'not out' aur 'retired hurt' ko out mat gino.",
+  "question_en": "How many times was RG Sharma dismissed for 0? Count 'not out' and 'retired hurt' as not dismissed.",
+  "query": "SELECT count(*) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'RG Sharma' AND b.runs = 0 AND b.how_out NOT IN ('not out', 'retired hurt')"
+ },
+ {
+  "id": 36,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "2024 season mein kam se kam ek match jeetne wali har team ka naam aur us season mein uski jeet ki ginti batao.",
+  "draft": "2024 season mein kam se kam ek match jeetne wali har team ka naam aur us season mein uski jeet ki ginti batao.",
+  "question_en": "For each team that won at least one match in the 2024 season, give the team name and its number of wins that season.",
+  "query": "SELECT t.team_name, count(*) FROM matches AS m JOIN teams AS t ON m.winner_id = t.team_id WHERE m.season = 2024 GROUP BY t.team_id"
+ },
+ {
+  "id": 37,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Ek innings mein sabse bada individual score kis batter ne banaya, aur kitne runs ka tha?",
+  "draft": "Ek innings mein sabse bada individual score kis batter ne banaya, aur kitne runs ka tha?",
+  "question_en": "Which batter made the highest individual score in one innings, and how many runs was it?",
+  "query": "SELECT p.player_name, b.runs FROM batting AS b JOIN players AS p ON b.player_id = p.player_id ORDER BY b.runs DESC LIMIT 1"
+ },
+ {
+  "id": 38,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Ek match mein sabse zyada runs kis bowler ne diye, aur kitne runs?",
+  "draft": "Ek match mein sabse zyada runs kis bowler ne diye, aur kitne runs?",
+  "question_en": "Which bowler conceded the most runs in a single match, and how many runs?",
+  "query": "SELECT p.player_name, b.runs_conceded FROM bowling AS b JOIN players AS p ON b.player_id = p.player_id ORDER BY b.runs_conceded DESC LIMIT 1"
+ },
+ {
+  "id": 39,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Gujarat Titans ne kitne matches khele hain?",
+  "draft": "Gujarat Titans ne kitne matches khele hain?",
+  "question_en": "How many matches have Gujarat Titans played?",
+  "query": "SELECT count(*) FROM matches AS m JOIN teams AS t ON t.team_id IN (m.team1_id, m.team2_id) WHERE t.team_name = 'Gujarat Titans'"
+ },
+ {
+  "id": 40,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "AB de Villiers ne total kitne fours aur kitne sixes maare hain?",
+  "draft": "AB de Villiers ne total kitne fours aur kitne sixes maare hain?",
+  "question_en": "How many fours and how many sixes has AB de Villiers hit in total?",
+  "query": "SELECT sum(b.fours), sum(b.sixes) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'AB de Villiers'"
+ },
+ {
+  "id": 41,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "V Kohli ka batting average (total runs divided by out hone ki ginti) kitna hai, 2 decimal places tak round karke? 'not out' aur 'retired hurt' ko out nahi gina jaata.",
+  "draft": "V Kohli ka batting average (total runs divided by out hone ki ginti) kitna hai, 2 decimal places tak round karke? 'not out' aur 'retired hurt' ko out nahi gina jaata.",
+  "question_en": "What is V Kohli's batting average (total runs divided by number of dismissals), rounded to 2 decimal places? 'not out' and 'retired hurt' do not count as dismissals.",
+  "query": "SELECT round(sum(b.runs) * 1.0 / sum(CASE WHEN b.how_out NOT IN ('not out', 'retired hurt') THEN 1 ELSE 0 END), 2) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'V Kohli'"
+ },
+ {
+  "id": 42,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Jin bowlers ne kam se kam 1,200 legal balls daali hain, unmein sabse achha (sabse kam) economy rate kiska hai? Economy rate matlab diye gaye runs times 6 divided by daali gayi balls. Naam aur economy rate batao, 2 decimal places tak round karke.",
+  "draft": "Jin bowlers ne kam se kam 1,200 legal balls daali hain, unmein sabse achha (sabse kam) economy rate kiska hai? Economy rate matlab diye gaye runs times 6 divided by daali gayi balls. Naam aur economy rate batao, 2 decimal places tak round karke.",
+  "question_en": "Among bowlers who have bowled at least 1,200 legal balls, who has the best (lowest) economy rate? Economy rate is runs conceded times 6 divided by balls bowled. Give the name and the economy rate rounded to 2 decimal places.",
+  "query": "SELECT p.player_name, round(sum(b.runs_conceded) * 6.0 / sum(b.balls_bowled), 2) FROM bowling AS b JOIN players AS p ON b.player_id = p.player_id GROUP BY b.player_id HAVING sum(b.balls_bowled) >= 1200 ORDER BY sum(b.runs_conceded) * 6.0 / sum(b.balls_bowled) LIMIT 1"
+ },
+ {
+  "id": 43,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Jin teams ne kam se kam 100 matches khele hain, unmein se kisne sabse zyada percent matches jeete hain? Team ka khela hua har match gino, ties aur no results bhi. Team ka naam aur win percentage batao, 2 decimal places tak round karke.",
+  "draft": "Jin teams ne kam se kam 100 matches khele hain, unmein se kisne sabse zyada percent matches jeete hain? Team ka khela hua har match gino, ties aur no results bhi. Team ka naam aur win percentage batao, 2 decimal places tak round karke.",
+  "question_en": "Among teams that have played at least 100 matches, which has the highest share of matches won? Count every match a team played, including ties and no results. Give the team name and the win percentage rounded to 2 decimal places.",
+  "query": "SELECT t.team_name, round(100.0 * sum(CASE WHEN m.winner_id = t.team_id THEN 1 ELSE 0 END) / count(*), 2) FROM teams AS t JOIN matches AS m ON t.team_id IN (m.team1_id, m.team2_id) GROUP BY t.team_id HAVING count(*) >= 100 ORDER BY 1.0 * sum(CASE WHEN m.winner_id = t.team_id THEN 1 ELSE 0 END) / count(*) DESC LIMIT 1"
+ },
+ {
+  "id": 44,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Kaunse players kam se kam 8 alag-alag seasons mein player of the match bane?",
+  "draft": "Kaunse players kam se kam 8 alag-alag seasons mein player of the match bane?",
+  "question_en": "Which players were named player of the match in at least 8 different seasons?",
+  "query": "SELECT p.player_name FROM players AS p WHERE p.player_id IN (SELECT player_of_match_id FROM (SELECT player_of_match_id, season FROM matches GROUP BY player_of_match_id, season) GROUP BY player_of_match_id HAVING count(*) >= 8)"
+ },
+ {
+  "id": 45,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Kis season mein sabse zyada sixes lage?",
+  "draft": "Kis season mein sabse zyada sixes lage?",
+  "question_en": "In which season were the most sixes hit?",
+  "query": "SELECT m.season FROM batting AS b JOIN matches AS m ON b.match_id = m.match_id GROUP BY m.season ORDER BY sum(b.sixes) DESC LIMIT 1"
+ },
+ {
+  "id": 46,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Kaunsi teams ne kabhi IPL final nahi jeeta?",
+  "draft": "Kaunsi teams ne kabhi IPL final nahi jeeta?",
+  "question_en": "Which teams have never won an IPL final?",
+  "query": "SELECT team_name FROM teams WHERE team_id NOT IN (SELECT winner_id FROM matches WHERE stage = 'Final' AND winner_id IS NOT NULL)"
+ },
+ {
+  "id": 47,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Ties aur no results ko chhodkar, kitne matches mein pehle batting karne wali team jeeti?",
+  "draft": "Ties aur no results ko chhodkar, kitne matches mein pehle batting karne wali team jeeti?",
+  "question_en": "Leaving out ties and no results, in how many matches did the team that batted first win?",
+  "query": "SELECT count(*) FROM matches AS m JOIN innings AS i ON m.match_id = i.match_id WHERE m.result = 'win' AND i.innings_number = 1 AND i.batting_team_id = m.winner_id"
+ },
+ {
+  "id": 48,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Doosri batting karke match jeetne wali kisi team ka sabse bada total kitna hai? Ties ko chhod do.",
+  "draft": "Doosri batting karke match jeetne wali kisi team ka sabse bada total kitna hai? Ties ko chhod do.",
+  "question_en": "What is the highest total ever made by a team batting second that went on to win the match? Leave out ties.",
+  "query": "SELECT max(i.total_runs) FROM innings AS i JOIN matches AS m ON i.match_id = m.match_id WHERE m.result = 'win' AND i.innings_number = 2 AND i.batting_team_id = m.winner_id"
+ },
+ {
+  "id": 49,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Kin players ne ek hi season mein 700 se zyada runs banaye? Player ka naam, season aur runs batao.",
+  "draft": "Kin players ne ek hi season mein 700 se zyada runs banaye? Player ka naam, season aur runs batao.",
+  "question_en": "Which players scored more than 700 runs in a single season? Give the player name, the season and the runs.",
+  "query": "SELECT p.player_name, m.season, sum(b.runs) FROM batting AS b JOIN matches AS m ON b.match_id = m.match_id JOIN players AS p ON b.player_id = p.player_id GROUP BY b.player_id, m.season HAVING sum(b.runs) > 700"
+ },
+ {
+  "id": 50,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Jin venues par kam se kam 20 matches hue hain, unmein se kinka pehli innings ka average total saare matches ke pehli innings ke average total se zyada hai?",
+  "draft": "Jin venues par kam se kam 20 matches hue hain, unmein se kinka pehli innings ka average total saare matches ke pehli innings ke average total se zyada hai?",
+  "question_en": "Among venues that have hosted at least 20 matches, which have a higher average first-innings total than the average first-innings total across all matches?",
+  "query": "SELECT v.venue_name FROM venues AS v JOIN matches AS m ON v.venue_id = m.venue_id JOIN innings AS i ON m.match_id = i.match_id WHERE i.innings_number = 1 GROUP BY v.venue_id HAVING count(*) >= 20 AND avg(i.total_runs) > (SELECT avg(total_runs) FROM innings WHERE innings_number = 1)"
+ },
+ {
+  "id": 51,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Sabse zyada IPL finals kin teams ne jeete hain? Har team ka naam aur jeete hue finals ki ginti batao.",
+  "draft": "Sabse zyada IPL finals kin teams ne jeete hain? Har team ka naam aur jeete hue finals ki ginti batao.",
+  "question_en": "Which teams have won the most IPL finals? Give each team's name and its number of finals won.",
+  "query": "SELECT t.team_name, count(*) FROM matches AS m JOIN teams AS t ON m.winner_id = t.team_id WHERE m.stage = 'Final' GROUP BY t.team_id HAVING count(*) = (SELECT max(n) FROM (SELECT count(*) AS n FROM matches WHERE stage = 'Final' GROUP BY winner_id))"
+ },
+ {
+  "id": 52,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Mumbai Indians ke liye bowling karte hue sabse zyada wickets kisne liye hain?",
+  "draft": "Mumbai Indians ke liye bowling karte hue sabse zyada wickets kisne liye hain?",
+  "question_en": "Who has taken the most wickets while bowling for Mumbai Indians?",
+  "query": "SELECT p.player_name FROM bowling AS b JOIN players AS p ON b.player_id = p.player_id JOIN teams AS t ON b.team_id = t.team_id WHERE t.team_name = 'Mumbai Indians' GROUP BY b.player_id ORDER BY sum(b.wickets) DESC LIMIT 1"
+ },
+ {
+  "id": 201,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "KL Rahul ka batting average (total runs divided by out hone ki ginti) kitna hai, 2 decimal places tak round karke? 'not out' aur 'retired hurt' ko out nahi gina jaata.",
+  "draft": "KL Rahul ka batting average (total runs divided by out hone ki ginti) kitna hai, 2 decimal places tak round karke? 'not out' aur 'retired hurt' ko out nahi gina jaata.",
+  "question_en": "What is KL Rahul's batting average (total runs divided by number of dismissals), rounded to 2 decimal places? 'not out' and 'retired hurt' do not count as dismissals.",
+  "query": "SELECT round(sum(b.runs) * 1.0 / sum(CASE WHEN b.how_out NOT IN ('not out', 'retired hurt') THEN 1 ELSE 0 END), 2) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'KL Rahul'"
+ },
+ {
+  "id": 202,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Total runs ke hisaab se, ab tak sabse zyada runs banane walon mein teesre number par kaun hai?",
+  "draft": "Total runs ke hisaab se, ab tak sabse zyada runs banane walon mein teesre number par kaun hai?",
+  "question_en": "Who is the third highest run scorer of all time, by total runs?",
+  "query": "SELECT p.player_name FROM batting AS b JOIN players AS p ON b.player_id = p.player_id GROUP BY b.player_id ORDER BY sum(b.runs) DESC LIMIT 1 OFFSET 2"
+ },
+ {
+  "id": 203,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "RG Sharma ne kis season mein sabse zyada runs banaye?",
+  "draft": "RG Sharma ne kis season mein sabse zyada runs banaye?",
+  "question_en": "In which season did RG Sharma score the most runs?",
+  "query": "SELECT m.season FROM batting AS b JOIN players AS p ON b.player_id = p.player_id JOIN matches AS m ON b.match_id = m.match_id WHERE p.player_name = 'RG Sharma' GROUP BY m.season ORDER BY sum(b.runs) DESC LIMIT 1"
+ },
+ {
+  "id": 204,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Ek match mein JJ Bumrah ke best bowling figures kya hain: sabse zyada wickets, aur utne wickets wale matches mein sabse kam diye gaye runs? Wickets aur diye gaye runs batao.",
+  "draft": "Ek match mein JJ Bumrah ke best bowling figures kya hain: sabse zyada wickets, aur utne wickets wale matches mein sabse kam diye gaye runs? Wickets aur diye gaye runs batao.",
+  "question_en": "What are JJ Bumrah's best bowling figures in a single match: the most wickets, and the fewest runs conceded among those? Give the wickets and the runs conceded.",
+  "query": "SELECT b.wickets, b.runs_conceded FROM bowling AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'JJ Bumrah' ORDER BY b.wickets DESC, b.runs_conceded LIMIT 1"
+ },
+ {
+  "id": 205,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "GJ Maxwell kitni baar player of the match bane?",
+  "draft": "GJ Maxwell kitni baar player of the match bane?",
+  "question_en": "How many times was GJ Maxwell named player of the match?",
+  "query": "SELECT count(*) FROM matches AS m JOIN players AS p ON m.player_of_match_id = p.player_id WHERE p.player_name = 'GJ Maxwell'"
+ },
+ {
+  "id": 206,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "2010 season mein sabse zyada runs kisne banaye (Orange Cap holder)?",
+  "draft": "2010 season mein sabse zyada runs kisne banaye (Orange Cap holder)?",
+  "question_en": "Who scored the most runs in the 2010 season (the Orange Cap holder)?",
+  "query": "SELECT p.player_name FROM batting AS b JOIN players AS p ON b.player_id = p.player_id JOIN matches AS m ON b.match_id = m.match_id WHERE m.season = 2010 GROUP BY b.player_id ORDER BY sum(b.runs) DESC LIMIT 1"
+ },
+ {
+  "id": 207,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "Ek innings mein MS Dhoni ka sabse bada score kitna hai?",
+  "draft": "Ek innings mein MS Dhoni ka sabse bada score kitna hai?",
+  "question_en": "What is MS Dhoni's highest score in a single innings?",
+  "query": "SELECT max(b.runs) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'MS Dhoni'"
+ },
+ {
+  "id": 208,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "R Dravid ka batting strike rate (runs times 100 divided by kheli gayi balls) kitna hai, 2 decimal places tak round karke?",
+  "draft": "R Dravid ka batting strike rate (runs times 100 divided by kheli gayi balls) kitna hai, 2 decimal places tak round karke?",
+  "question_en": "What is R Dravid's batting strike rate (runs times 100 divided by balls faced), rounded to 2 decimal places?",
+  "query": "SELECT round(sum(b.runs) * 100.0 / sum(b.balls_faced), 2) FROM batting AS b JOIN players AS p ON b.player_id = p.player_id WHERE p.player_name = 'R Dravid'"
+ },
+ {
+  "id": 209,
+  "db_id": "ipl_cricket",
+  "difficulty": "hard",
+  "question": "Pehli innings ka sabse chhota total kaunsa hai jise kisi team ne successfully defend kiya? Sirf wahi innings gino jo poore 20 overs (120 balls) chali ya jismein team all out ho gayi, taaki baarish se chhote hue matches na aayein.",
+  "draft": "Pehli innings ka sabse chhota total kaunsa hai jise kisi team ne successfully defend kiya? Sirf wahi innings gino jo poore 20 overs (120 balls) chali ya jismein team all out ho gayi, taaki baarish se chhote hue matches na aayein.",
+  "question_en": "What is the lowest first-innings total that a team has successfully defended? Count only innings that lasted the full 20 overs (120 balls) or ended with the team all out, so that rain-shortened matches are left out.",
+  "query": "SELECT min(i.total_runs) FROM innings AS i JOIN matches AS m ON i.match_id = m.match_id WHERE m.result = 'win' AND i.innings_number = 1 AND i.batting_team_id = m.winner_id AND (i.wickets_lost = 10 OR i.balls_bowled = 120)"
+ },
+ {
+  "id": 210,
+  "db_id": "ipl_cricket",
+  "difficulty": "medium",
+  "question": "V Kohli kitni baar player of the match bane?",
+  "draft": "V Kohli kitni baar player of the match bane?",
+  "question_en": "How many times was V Kohli named player of the match?",
+  "query": "SELECT count(*) FROM matches AS m JOIN players AS p ON m.player_of_match_id = p.player_id WHERE p.player_name = 'V Kohli'"
+ },
+ {
+  "id": 53,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Uttar Pradesh mein kitne stations hain?",
+  "draft": "Uttar Pradesh mein kitne stations hain?",
+  "question_en": "How many stations are in Uttar Pradesh?",
+  "query": "SELECT count(*) FROM stations WHERE state = 'Uttar Pradesh'"
+ },
+ {
+  "id": 54,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Gujarat ke saare stations ke naam batao.",
+  "draft": "Gujarat ke saare stations ke naam batao.",
+  "question_en": "List the names of all stations in Gujarat.",
+  "query": "SELECT station_name FROM stations WHERE state = 'Gujarat'"
+ },
+ {
+  "id": 55,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Kitni trains Shatabdi trains hain?",
+  "draft": "Kitni trains Shatabdi trains hain?",
+  "question_en": "How many trains are Shatabdi trains?",
+  "query": "SELECT count(*) FROM trains WHERE train_type = 'Shatabdi'"
+ },
+ {
+  "id": 56,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Kitne passengers ki umar 60 se zyada hai?",
+  "draft": "Kitne passengers ki umar 60 se zyada hai?",
+  "question_en": "How many passengers are older than 60?",
+  "query": "SELECT count(*) FROM passengers WHERE age > 60"
+ },
+ {
+  "id": 57,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Kitni bookings ka payment UPI se hua, cancelled bookings ko bhi milakar?",
+  "draft": "Kitni bookings ka payment UPI se hua, cancelled bookings ko bhi milakar?",
+  "question_en": "How many bookings, including cancelled ones, were paid for with UPI?",
+  "query": "SELECT count(*) FROM bookings WHERE payment_mode = 'UPI'"
+ },
+ {
+  "id": 58,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Travel class SL mein kitni bookings hain, cancelled bookings ko bhi milakar?",
+  "draft": "Travel class SL mein kitni bookings hain, cancelled bookings ko bhi milakar?",
+  "question_en": "How many bookings, including cancelled ones, are in travel class SL?",
+  "query": "SELECT count(*) FROM bookings WHERE travel_class = 'SL'"
+ },
+ {
+  "id": 59,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Kisi bhi booking ka sabse zyada total fare kitna hai, cancelled bookings ko bhi milakar?",
+  "draft": "Kisi bhi booking ka sabse zyada total fare kitna hai, cancelled bookings ko bhi milakar?",
+  "question_en": "What is the highest total fare of any booking, including cancelled ones?",
+  "query": "SELECT max(total_fare) FROM bookings"
+ },
+ {
+  "id": 60,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Kitne tickets waitlisted hain, cancelled bookings ke tickets ko bhi ginkar?",
+  "draft": "Kitne tickets waitlisted hain, cancelled bookings ke tickets ko bhi ginkar?",
+  "question_en": "How many tickets are waitlisted, counting tickets on cancelled bookings too?",
+  "query": "SELECT count(*) FROM tickets WHERE status = 'Waitlisted'"
+ },
+ {
+  "id": 61,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Medical emergency ki wajah se kitni bookings cancel hui?",
+  "draft": "Medical emergency ki wajah se kitni bookings cancel hui?",
+  "question_en": "How many bookings were cancelled because of a medical emergency?",
+  "query": "SELECT count(*) FROM cancellations WHERE reason = 'Medical emergency'"
+ },
+ {
+  "id": 62,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Saare cancellations ka total refund amount kitna hai?",
+  "draft": "Saare cancellations ka total refund amount kitna hai?",
+  "question_en": "What is the total amount refunded across all cancellations?",
+  "query": "SELECT sum(refund_amount) FROM cancellations"
+ },
+ {
+  "id": 63,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Female passengers ki average umar kitni hai, 2 decimal places tak round karke?",
+  "draft": "Female passengers ki average umar kitni hai, 2 decimal places tak round karke?",
+  "question_en": "What is the average age of female passengers, rounded to 2 decimal places?",
+  "query": "SELECT round(avg(age), 2) FROM passengers WHERE gender = 'Female'"
+ },
+ {
+  "id": 64,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Kitne passengers Pune mein rehte hain?",
+  "draft": "Kitne passengers Pune mein rehte hain?",
+  "question_en": "How many passengers live in Pune?",
+  "query": "SELECT count(*) FROM passengers WHERE home_city = 'Pune'"
+ },
+ {
+  "id": 65,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Kitni bookings ki journey date March 2026 mein hai, cancelled bookings ko bhi milakar?",
+  "draft": "Kitni bookings ki journey date March 2026 mein hai, cancelled bookings ko bhi milakar?",
+  "question_en": "How many bookings, including cancelled ones, have a journey date in March 2026?",
+  "query": "SELECT count(*) FROM bookings WHERE journey_date LIKE '2026-03%'"
+ },
+ {
+  "id": 66,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Har travel class mein kitni bookings hain, cancelled bookings ko bhi milakar? Class aur bookings ki ginti batao.",
+  "draft": "Har travel class mein kitni bookings hain, cancelled bookings ko bhi milakar? Class aur bookings ki ginti batao.",
+  "question_en": "How many bookings, including cancelled ones, are there in each travel class? Give the class and the number of bookings.",
+  "query": "SELECT travel_class, count(*) FROM bookings GROUP BY travel_class"
+ },
+ {
+  "id": 67,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Sabse kam bookings kis payment mode se hui, cancelled bookings ko bhi ginkar?",
+  "draft": "Sabse kam bookings kis payment mode se hui, cancelled bookings ko bhi ginkar?",
+  "question_en": "Which payment mode was used for the fewest bookings, counting cancelled ones too?",
+  "query": "SELECT payment_mode FROM bookings GROUP BY payment_mode ORDER BY count(*) LIMIT 1"
+ },
+ {
+  "id": 68,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Train number 90231 ka naam kya hai?",
+  "draft": "Train number 90231 ka naam kya hai?",
+  "question_en": "What is the name of train number 90231?",
+  "query": "SELECT train_name FROM trains WHERE train_number = 90231"
+ },
+ {
+  "id": 69,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Train 90101 ke kitne stops hain, pehle aur aakhri station ko bhi ginkar?",
+  "draft": "Train 90101 ke kitne stops hain, pehle aur aakhri station ko bhi ginkar?",
+  "question_en": "How many stops does train 90101 have, counting its first and last stations?",
+  "query": "SELECT count(*) FROM train_stops WHERE train_number = 90101"
+ },
+ {
+  "id": 70,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Train 90121 apne pehle station se aakhri station tak kitne kilometre chalti hai?",
+  "draft": "Train 90121 apne pehle station se aakhri station tak kitne kilometre chalti hai?",
+  "question_en": "How many kilometres does train 90121 travel from its first station to its last?",
+  "query": "SELECT max(distance_km) FROM train_stops WHERE train_number = 90121"
+ },
+ {
+  "id": 71,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Sabse zyada passengers ki home city kaunsi hai?",
+  "draft": "Sabse zyada passengers ki home city kaunsi hai?",
+  "question_en": "Which home city has the most passengers?",
+  "query": "SELECT home_city FROM passengers GROUP BY home_city ORDER BY count(*) DESC LIMIT 1"
+ },
+ {
+  "id": 72,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Kitne tickets ka fare 3000 se zyada hai, cancelled bookings ke tickets ko bhi ginkar?",
+  "draft": "Kitne tickets ka fare 3000 se zyada hai, cancelled bookings ke tickets ko bhi ginkar?",
+  "question_en": "How many tickets have a fare above 3000, counting tickets on cancelled bookings too?",
+  "query": "SELECT count(*) FROM tickets WHERE fare > 3000"
+ },
+ {
+  "id": 73,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "18 saal se kam umar ke kitne male passengers hain?",
+  "draft": "18 saal se kam umar ke kitne male passengers hain?",
+  "question_en": "How many male passengers are under 18?",
+  "query": "SELECT count(*) FROM passengers WHERE gender = 'Male' AND age < 18"
+ },
+ {
+  "id": 74,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Rajdhani trains ki kitni bookings hain, cancelled bookings ko bhi milakar?",
+  "draft": "Rajdhani trains ki kitni bookings hain, cancelled bookings ko bhi milakar?",
+  "question_en": "How many bookings, including cancelled ones, are for Rajdhani trains?",
+  "query": "SELECT count(*) FROM bookings AS b JOIN trains AS t ON b.train_number = t.train_number WHERE t.train_type = 'Rajdhani'"
+ },
+ {
+  "id": 75,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "New Delhi station se shuru hone wali trains ke naam kya hain?",
+  "draft": "New Delhi station se shuru hone wali trains ke naam kya hain?",
+  "question_en": "What are the names of the trains that start at New Delhi station?",
+  "query": "SELECT t.train_name FROM trains AS t JOIN stations AS s ON t.source_station = s.station_code WHERE s.station_name = 'New Delhi'"
+ },
+ {
+  "id": 76,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Mumbai shehar ke kisi station se kitni trains shuru hoti hain?",
+  "draft": "Mumbai shehar ke kisi station se kitni trains shuru hoti hain?",
+  "question_en": "How many trains start at a station in the city of Mumbai?",
+  "query": "SELECT count(*) FROM trains AS t JOIN stations AS s ON t.source_station = s.station_code WHERE s.city = 'Mumbai'"
+ },
+ {
+  "id": 77,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Jo bookings cancel nahi hui, un sabka total fare kitna hai?",
+  "draft": "Jo bookings cancel nahi hui, un sabka total fare kitna hai?",
+  "question_en": "What is the total fare of all bookings that were not cancelled?",
+  "query": "SELECT sum(total_fare) FROM bookings WHERE pnr NOT IN (SELECT pnr FROM cancellations)"
+ },
+ {
+  "id": 78,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Travel class 1A mein female passengers ke kitne tickets hain, cancelled bookings ke tickets ko bhi ginkar?",
+  "draft": "Travel class 1A mein female passengers ke kitne tickets hain, cancelled bookings ke tickets ko bhi ginkar?",
+  "question_en": "How many tickets in travel class 1A belong to female passengers, counting tickets on cancelled bookings too?",
+  "query": "SELECT count(*) FROM tickets AS t JOIN bookings AS b ON t.pnr = b.pnr JOIN passengers AS p ON t.passenger_id = p.passenger_id WHERE b.travel_class = '1A' AND p.gender = 'Female'"
+ },
+ {
+  "id": 79,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Sabse zyada bookings kis train ki hain, cancelled bookings ko bhi ginkar? Uska number aur naam batao.",
+  "draft": "Sabse zyada bookings kis train ki hain, cancelled bookings ko bhi ginkar? Uska number aur naam batao.",
+  "question_en": "Which train has the most bookings, counting cancelled ones too? Give its number and name.",
+  "query": "SELECT t.train_number, t.train_name FROM bookings AS b JOIN trains AS t ON b.train_number = t.train_number GROUP BY t.train_number ORDER BY count(*) DESC LIMIT 1"
+ },
+ {
+  "id": 80,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Sabse zyada tickets kis passenger ke paas hain, cancelled bookings ke tickets ko bhi ginkar?",
+  "draft": "Sabse zyada tickets kis passenger ke paas hain, cancelled bookings ke tickets ko bhi ginkar?",
+  "question_en": "Which passenger has the most tickets, counting tickets on cancelled bookings too?",
+  "query": "SELECT p.full_name FROM tickets AS t JOIN passengers AS p ON t.passenger_id = p.passenger_id GROUP BY t.passenger_id ORDER BY count(*) DESC LIMIT 1"
+ },
+ {
+  "id": 81,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Train 90181 jin stations par rukti hai unke naam batao, usi order mein jismein train wahan pahunchti hai.",
+  "draft": "Train 90181 jin stations par rukti hai unke naam batao, usi order mein jismein train wahan pahunchti hai.",
+  "question_en": "List the names of the stations where train 90181 stops, in the order it reaches them.",
+  "query": "SELECT s.station_name FROM train_stops AS ts JOIN stations AS s ON ts.station_code = s.station_code WHERE ts.train_number = 90181 ORDER BY ts.stop_number"
+ },
+ {
+  "id": 82,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Howrah Junction tak ki kitni bookings hain, cancelled bookings ko bhi milakar?",
+  "draft": "Howrah Junction tak ki kitni bookings hain, cancelled bookings ko bhi milakar?",
+  "question_en": "How many bookings, including cancelled ones, are to Howrah Junction?",
+  "query": "SELECT count(*) FROM bookings AS b JOIN stations AS s ON b.to_station = s.station_code WHERE s.station_name = 'Howrah Junction'"
+ },
+ {
+  "id": 83,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Konkan Express ki cancelled bookings ka total refund kitna hai, dono directions milakar?",
+  "draft": "Konkan Express ki cancelled bookings ka total refund kitna hai, dono directions milakar?",
+  "question_en": "What is the total refund for cancelled bookings on the Konkan Express, in both directions?",
+  "query": "SELECT sum(c.refund_amount) FROM cancellations AS c JOIN bookings AS b ON c.pnr = b.pnr JOIN trains AS t ON b.train_number = t.train_number WHERE t.train_name = 'Konkan Express'"
+ },
+ {
+  "id": 84,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Har travel class mein ek booking ka average total fare kitna hai, cancelled bookings ko bhi milakar? Class aur average batao, 2 decimal places tak round karke.",
+  "draft": "Har travel class mein ek booking ka average total fare kitna hai, cancelled bookings ko bhi milakar? Class aur average batao, 2 decimal places tak round karke.",
+  "question_en": "What is the average total fare of a booking in each travel class, including cancelled bookings? Give the class and the average rounded to 2 decimal places.",
+  "query": "SELECT travel_class, round(avg(total_fare), 2) FROM bookings GROUP BY travel_class"
+ },
+ {
+  "id": 85,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Kitne passengers ke paas kam se kam ek ticket hai, cancelled bookings ke tickets ko bhi ginkar?",
+  "draft": "Kitne passengers ke paas kam se kam ek ticket hai, cancelled bookings ke tickets ko bhi ginkar?",
+  "question_en": "How many passengers have at least one ticket, counting tickets on cancelled bookings?",
+  "query": "SELECT count(*) FROM passengers WHERE passenger_id IN (SELECT passenger_id FROM tickets)"
+ },
+ {
+  "id": 86,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "UPI se pay ki gayi bookings mein se, har reason ki wajah se kitni cancel hui? Reason aur ginti batao.",
+  "draft": "UPI se pay ki gayi bookings mein se, har reason ki wajah se kitni cancel hui? Reason aur ginti batao.",
+  "question_en": "For bookings paid with UPI, how many were cancelled for each reason? Give the reason and the number.",
+  "query": "SELECT c.reason, count(*) FROM cancellations AS c JOIN bookings AS b ON c.pnr = b.pnr WHERE b.payment_mode = 'UPI' GROUP BY c.reason"
+ },
+ {
+  "id": 87,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Sabse zyada bookings ka destination kaunsa station hai, cancelled bookings ko bhi ginkar? Station ka naam batao.",
+  "draft": "Sabse zyada bookings ka destination kaunsa station hai, cancelled bookings ko bhi ginkar? Station ka naam batao.",
+  "question_en": "Which station is the destination of the most bookings, counting cancelled ones too? Give the station name.",
+  "query": "SELECT s.station_name FROM bookings AS b JOIN stations AS s ON b.to_station = s.station_code GROUP BY b.to_station ORDER BY count(*) DESC LIMIT 1"
+ },
+ {
+  "id": 88,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Kitne tickets un passengers ke hain jinki home city Mumbai hai, cancelled bookings ke tickets ko bhi milakar?",
+  "draft": "Kitne tickets un passengers ke hain jinki home city Mumbai hai, cancelled bookings ke tickets ko bhi milakar?",
+  "question_en": "How many tickets, including those on cancelled bookings, belong to passengers whose home city is Mumbai?",
+  "query": "SELECT count(*) FROM tickets AS t JOIN passengers AS p ON t.passenger_id = p.passenger_id WHERE p.home_city = 'Mumbai'"
+ },
+ {
+  "id": 89,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Kitni bookings Maharashtra ke kisi station se shuru hoti hain, cancelled bookings ko bhi milakar?",
+  "draft": "Kitni bookings Maharashtra ke kisi station se shuru hoti hain, cancelled bookings ko bhi milakar?",
+  "question_en": "How many bookings, including cancelled ones, start from a station in Maharashtra?",
+  "query": "SELECT count(*) FROM bookings AS b JOIN stations AS s ON b.from_station = s.station_code WHERE s.state = 'Maharashtra'"
+ },
+ {
+  "id": 90,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Kota Junction par kaunsi trains rukti hain? Unke train numbers batao.",
+  "draft": "Kota Junction par kaunsi trains rukti hain? Unke train numbers batao.",
+  "question_en": "Which trains stop at Kota Junction? Give their train numbers.",
+  "query": "SELECT ts.train_number FROM train_stops AS ts JOIN stations AS s ON ts.station_code = s.station_code WHERE s.station_name = 'Kota Junction'"
+ },
+ {
+  "id": 91,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Journey ke har mahine mein kitni bookings cancel nahi hui? Mahina YYYY-MM format mein aur ginti batao, mahine ke order mein.",
+  "draft": "Journey ke har mahine mein kitni bookings cancel nahi hui? Mahina YYYY-MM format mein aur ginti batao, mahine ke order mein.",
+  "question_en": "For each month of journeys, how many bookings were not cancelled? Give the month as YYYY-MM and the number, in order of month.",
+  "query": "SELECT substr(journey_date, 1, 7), count(*) FROM bookings WHERE pnr NOT IN (SELECT pnr FROM cancellations) GROUP BY substr(journey_date, 1, 7) ORDER BY substr(journey_date, 1, 7)"
+ },
+ {
+  "id": 92,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Kitni bookings mein 4 se zyada passengers hain, cancelled bookings ko bhi milakar?",
+  "draft": "Kitni bookings mein 4 se zyada passengers hain, cancelled bookings ko bhi milakar?",
+  "question_en": "How many bookings, including cancelled ones, have more than 4 passengers?",
+  "query": "SELECT count(*) FROM (SELECT pnr FROM tickets GROUP BY pnr HAVING count(*) > 4)"
+ },
+ {
+  "id": 93,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Kitne passengers ke paas kabhi koi ticket nahi raha, cancelled booking par bhi nahi?",
+  "draft": "Kitne passengers ke paas kabhi koi ticket nahi raha, cancelled booking par bhi nahi?",
+  "question_en": "How many passengers have never had a ticket, not even on a cancelled booking?",
+  "query": "SELECT count(*) FROM passengers WHERE passenger_id NOT IN (SELECT passenger_id FROM tickets)"
+ },
+ {
+  "id": 94,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Jin trains ki kam se kam 40 bookings hain, unmein se kiski sabse zyada percent bookings cancel hui? Train number aur naam batao.",
+  "draft": "Jin trains ki kam se kam 40 bookings hain, unmein se kiski sabse zyada percent bookings cancel hui? Train number aur naam batao.",
+  "question_en": "Among trains with at least 40 bookings, which has the highest share of its bookings cancelled? Give the train number and name.",
+  "query": "SELECT t.train_number, t.train_name FROM trains AS t JOIN bookings AS b ON t.train_number = b.train_number LEFT JOIN cancellations AS c ON b.pnr = c.pnr GROUP BY t.train_number HAVING count(*) >= 40 ORDER BY 1.0 * count(c.pnr) / count(*) DESC LIMIT 1"
+ },
+ {
+  "id": 95,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Kitne passengers ke paas Rajdhani train aur Shatabdi train dono ke tickets hain, cancelled bookings ko bhi ginkar?",
+  "draft": "Kitne passengers ke paas Rajdhani train aur Shatabdi train dono ke tickets hain, cancelled bookings ko bhi ginkar?",
+  "question_en": "How many passengers have tickets on both a Rajdhani train and a Shatabdi train, counting cancelled bookings too?",
+  "query": "SELECT count(*) FROM (SELECT tk.passenger_id FROM tickets AS tk JOIN bookings AS b ON tk.pnr = b.pnr JOIN trains AS t ON b.train_number = t.train_number WHERE t.train_type = 'Rajdhani' INTERSECT SELECT tk.passenger_id FROM tickets AS tk JOIN bookings AS b ON tk.pnr = b.pnr JOIN trains AS t ON b.train_number = t.train_number WHERE t.train_type = 'Shatabdi')"
+ },
+ {
+  "id": 96,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Saari bookings mein, cancelled bookings ko bhi milakar, booking average kitne din pehle ki gayi thi journey date se? 2 decimal places tak round karo.",
+  "draft": "Saari bookings mein, cancelled bookings ko bhi milakar, booking average kitne din pehle ki gayi thi journey date se? 2 decimal places tak round karo.",
+  "question_en": "Across all bookings, including cancelled ones, on average how many days before the journey date were bookings made? Round to 2 decimal places.",
+  "query": "SELECT round(avg(julianday(journey_date) - julianday(booking_date)), 2) FROM bookings"
+ },
+ {
+  "id": 97,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Kaunsi trains ke stops har train ke average stops se zyada hain? Unke train numbers batao.",
+  "draft": "Kaunsi trains ke stops har train ke average stops se zyada hain? Unke train numbers batao.",
+  "question_en": "Which trains have more stops than the average number of stops per train? Give their train numbers.",
+  "query": "SELECT train_number FROM train_stops GROUP BY train_number HAVING count(*) > (SELECT count(*) * 1.0 / (SELECT count(*) FROM trains) FROM train_stops)"
+ },
+ {
+  "id": 98,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Cancelled bookings ko chhodkar, kin passengers ne ticket fares mein total 25000 se zyada diye? Naam aur total batao.",
+  "draft": "Cancelled bookings ko chhodkar, kin passengers ne ticket fares mein total 25000 se zyada diye? Naam aur total batao.",
+  "question_en": "Not counting cancelled bookings, which passengers paid more than 25000 in ticket fares in total? Give the name and the total.",
+  "query": "SELECT p.full_name, sum(t.fare) FROM tickets AS t JOIN passengers AS p ON t.passenger_id = p.passenger_id WHERE t.pnr NOT IN (SELECT pnr FROM cancellations) GROUP BY t.passenger_id HAVING sum(t.fare) > 25000"
+ },
+ {
+  "id": 99,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Sabse zyada trains kis station par rukti hain? Station ka naam batao.",
+  "draft": "Sabse zyada trains kis station par rukti hain? Station ka naam batao.",
+  "question_en": "Which station is a stop for the largest number of trains? Give the station name.",
+  "query": "SELECT s.station_name FROM train_stops AS ts JOIN stations AS s ON ts.station_code = s.station_code GROUP BY ts.station_code ORDER BY count(*) DESC LIMIT 1"
+ },
+ {
+  "id": 100,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Kitne percent waitlisted tickets un bookings ke hain jo cancel ho gayi? 2 decimal places tak round karo.",
+  "draft": "Kitne percent waitlisted tickets un bookings ke hain jo cancel ho gayi? 2 decimal places tak round karo.",
+  "question_en": "What percentage of waitlisted tickets belong to bookings that were cancelled? Round to 2 decimal places.",
+  "query": "SELECT round(100.0 * sum(CASE WHEN pnr IN (SELECT pnr FROM cancellations) THEN 1 ELSE 0 END) / count(*), 2) FROM tickets WHERE status = 'Waitlisted'"
+ },
+ {
+  "id": 101,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Kitne tickets aise passenger ke hain jinki home city wahi shehar hai jahan booking ka departure station hai, cancelled bookings ko bhi ginkar?",
+  "draft": "Kitne tickets aise passenger ke hain jinki home city wahi shehar hai jahan booking ka departure station hai, cancelled bookings ko bhi ginkar?",
+  "question_en": "How many tickets, counting cancelled bookings too, belong to a passenger whose home city is the same city as the booking's departure station?",
+  "query": "SELECT count(*) FROM tickets AS t JOIN passengers AS p ON t.passenger_id = p.passenger_id JOIN bookings AS b ON t.pnr = b.pnr JOIN stations AS s ON b.from_station = s.station_code WHERE p.home_city = s.city"
+ },
+ {
+  "id": 102,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Kisi bhi booking ki sabse lambi journey kitne kilometres ki hai, cancelled bookings ko bhi milakar? Journey ki lambai matlab us train par departure aur arrival station ke beech ki doori.",
+  "draft": "Kisi bhi booking ki sabse lambi journey kitne kilometres ki hai, cancelled bookings ko bhi milakar? Journey ki lambai matlab us train par departure aur arrival station ke beech ki doori.",
+  "question_en": "What is the longest journey, in kilometres, of any booking, including cancelled ones? A journey's length is the distance between its departure and arrival stations on that train.",
+  "query": "SELECT max(abs(t2.distance_km - t1.distance_km)) FROM bookings AS b JOIN train_stops AS t1 ON b.train_number = t1.train_number AND b.from_station = t1.station_code JOIN train_stops AS t2 ON b.train_number = t2.train_number AND b.to_station = t2.station_code"
+ },
+ {
+  "id": 103,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Kin passengers ki bookings kam se kam 3 alag-alag reasons se cancel hui hain? Unke naam batao.",
+  "draft": "Kin passengers ki bookings kam se kam 3 alag-alag reasons se cancel hui hain? Unke naam batao.",
+  "question_en": "Which passengers have had bookings cancelled for at least 3 different reasons? Give their names.",
+  "query": "SELECT p.full_name FROM passengers AS p WHERE p.passenger_id IN (SELECT passenger_id FROM (SELECT t.passenger_id, c.reason FROM tickets AS t JOIN cancellations AS c ON t.pnr = c.pnr GROUP BY t.passenger_id, c.reason) GROUP BY passenger_id HAVING count(*) >= 3)"
+ },
+ {
+  "id": 301,
+  "db_id": "train_bookings",
+  "difficulty": "easy",
+  "question": "Train reschedule hone ki wajah se cancel hui bookings ka total refund kitna diya gaya?",
+  "draft": "Train reschedule hone ki wajah se cancel hui bookings ka total refund kitna diya gaya?",
+  "question_en": "What is the total refund paid for bookings cancelled because the train was rescheduled?",
+  "query": "SELECT sum(refund_amount) FROM cancellations WHERE reason = 'Train rescheduled'"
+ },
+ {
+  "id": 302,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Travel class 3A ki bookings mein kitne waitlisted tickets hain, cancelled bookings ke tickets ko bhi ginkar?",
+  "draft": "Travel class 3A ki bookings mein kitne waitlisted tickets hain, cancelled bookings ke tickets ko bhi ginkar?",
+  "question_en": "How many waitlisted tickets, counting those on cancelled bookings too, are on bookings in travel class 3A?",
+  "query": "SELECT count(*) FROM tickets AS t JOIN bookings AS b ON t.pnr = b.pnr WHERE t.status = 'Waitlisted' AND b.travel_class = '3A'"
+ },
+ {
+  "id": 303,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "UPI se pay ki gayi jo bookings cancel nahi hui, unka total fare kitna hai?",
+  "draft": "UPI se pay ki gayi jo bookings cancel nahi hui, unka total fare kitna hai?",
+  "question_en": "What is the total fare of the bookings paid with UPI that were not cancelled?",
+  "query": "SELECT sum(total_fare) FROM bookings WHERE payment_mode = 'UPI' AND pnr NOT IN (SELECT pnr FROM cancellations)"
+ },
+ {
+  "id": 304,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "Konkan Express (dono directions) ki kitni bookings ki journey date April 2026 mein hai, cancelled bookings ko chhodkar?",
+  "draft": "Konkan Express (dono directions) ki kitni bookings ki journey date April 2026 mein hai, cancelled bookings ko chhodkar?",
+  "question_en": "How many bookings on the Konkan Express (both directions) have a journey date in April 2026, not counting cancelled ones?",
+  "query": "SELECT count(*) FROM bookings AS b JOIN trains AS t ON b.train_number = t.train_number WHERE t.train_name = 'Konkan Express' AND b.journey_date LIKE '2026-04%' AND b.pnr NOT IN (SELECT pnr FROM cancellations)"
+ },
+ {
+  "id": 305,
+  "db_id": "train_bookings",
+  "difficulty": "medium",
+  "question": "60 saal ya usse zyada umar ke kitne passengers ke paas waitlisted ticket hai, cancelled bookings ko bhi ginkar?",
+  "draft": "60 saal ya usse zyada umar ke kitne passengers ke paas waitlisted ticket hai, cancelled bookings ko bhi ginkar?",
+  "question_en": "How many passengers aged 60 or older have a waitlisted ticket, counting cancelled bookings too?",
+  "query": "SELECT count(*) FROM passengers WHERE age >= 60 AND passenger_id IN (SELECT passenger_id FROM tickets WHERE status = 'Waitlisted')"
+ },
+ {
+  "id": 306,
+  "db_id": "train_bookings",
+  "difficulty": "hard",
+  "question": "Cancelled bookings ko chhodkar, kis train ka average total fare per booking sabse zyada hai? Uska number aur naam batao.",
+  "draft": "Cancelled bookings ko chhodkar, kis train ka average total fare per booking sabse zyada hai? Uska number aur naam batao.",
+  "question_en": "Not counting cancelled bookings, which train has the highest average total fare per booking? Give its number and name.",
+  "query": "SELECT t.train_number, t.train_name FROM bookings AS b JOIN trains AS t ON b.train_number = t.train_number WHERE b.pnr NOT IN (SELECT pnr FROM cancellations) GROUP BY t.train_number ORDER BY avg(b.total_fare) DESC LIMIT 1"
+ }
+]

@@ -16,7 +16,7 @@ import os
 import random
 
 from src.prompts import build_prompt, spider_db_path
-from src.rewards import REWARDS, CORRECT, FAILED, execution_reward
+from src.rewards import CORRECT, FAILED, REWARDS, execution_reward
 from src.train_sft import SEED, TARGET_MODULES, split_by_database
 
 MAX_PROMPT_TOKENS = 1500  # as in SFT and the baselines
@@ -28,11 +28,16 @@ def completion_text(completion) -> str:
     return completion if isinstance(completion, str) else completion[0]["content"]
 
 
-def make_reward_functions(db_root: str, num_generations: int, samples_path: str | None = None):
+def make_reward_functions(
+    db_root: str, num_generations: int, samples_path: str | None = None, runs_bonus: bool = True
+):
     """(functions, weights) for GRPOTrainer. Only the first one trains the model.
 
     The others have weight 0: they are there so that W&B shows the share of correct answers,
     the share that runs, and the share of groups that teach nothing (all 8 rewards equal).
+
+    ``runs_bonus=False`` trains on 1 for correct and 0 for everything else (step 29). The saved samples keep
+    the normal scores, so that ``check_samples`` can still tell wrong rows from failed queries.
     """
     # Cached, so that the extra functions don't run the queries again.
     score = functools.lru_cache(maxsize=1024)(execution_reward)
@@ -43,6 +48,9 @@ def make_reward_functions(db_root: str, num_generations: int, samples_path: str 
             for c, gold, db in zip(completions, gold_sql, db_id)
         ]
 
+    def trained_on(rewards):
+        return rewards if runs_bonus else [float(r == REWARDS[CORRECT]) for r in rewards]
+
     def execution(completions, gold_sql, db_id, trainer_state=None, **kwargs):
         rewards = scores(completions, gold_sql, db_id)
         if samples_path:  # every answer is kept, to look for reward hacking later
@@ -51,7 +59,7 @@ def make_reward_functions(db_root: str, num_generations: int, samples_path: str 
                 for c, gold, db, reward in zip(completions, gold_sql, db_id, rewards):
                     row = {"step": step, "db_id": db, "gold_sql": gold, "reward": reward, "answer": completion_text(c)}
                     f.write(json.dumps(row, ensure_ascii=False) + "\n")
-        return rewards
+        return trained_on(rewards)
 
     def correct(completions, gold_sql, db_id, **kwargs):
         return [float(r == REWARDS[CORRECT]) for r in scores(completions, gold_sql, db_id)]
@@ -60,7 +68,7 @@ def make_reward_functions(db_root: str, num_generations: int, samples_path: str 
         return [float(r > REWARDS[FAILED]) for r in scores(completions, gold_sql, db_id)]
 
     def no_signal(completions, gold_sql, db_id, **kwargs):
-        rewards = scores(completions, gold_sql, db_id)
+        rewards = trained_on(scores(completions, gold_sql, db_id))
         groups = [rewards[i : i + num_generations] for i in range(0, len(rewards), num_generations)]
         return [float(len(set(group)) == 1) for group in groups for _ in group]
 
@@ -96,6 +104,7 @@ def main():
     parser.add_argument("--lr", type=float, default=5e-6)
     parser.add_argument("--rank", type=int, default=32)
     parser.add_argument("--num-generations", type=int, default=8)
+    parser.add_argument("--no-runs-bonus", action="store_true", help="no 0.1 for queries that run but are wrong (step 29)")
     parser.add_argument("--save-steps", type=int, default=50)
     parser.add_argument("--val-dbs", type=int, default=8)
     parser.add_argument("--run-name", default="qwen1.5b-grpo")
@@ -143,7 +152,9 @@ def main():
         rows = longest_prompts(rows, args.longest)
 
     os.makedirs(args.out, exist_ok=True)
-    reward_funcs, reward_weights = make_reward_functions(db_root, args.num_generations, f"{args.out}/samples.jsonl")
+    reward_funcs, reward_weights = make_reward_functions(
+        db_root, args.num_generations, f"{args.out}/samples.jsonl", runs_bonus=not args.no_runs_bonus
+    )
     trainer = GRPOTrainer(
         model=model,
         processing_class=tokenizer,

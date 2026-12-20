@@ -48,3 +48,10 @@ def test_by_block_splits_on_steps():
     table = by_block(rows, 50)
     assert list(table) == ["0-49", "50-99", "100-110"]
     assert [t["n"] for t in table.values()] == [5, 5, 2]
+
+
+def test_group_size_of_four():
+    same = [row(0, "SELECT name FROM singer", 0.1) for _ in range(4)]
+    mixed = [row(0, f"SELECT name FROM singer WHERE age > {i}", 0.1) for i in range(4)]
+    assert block_stats(same + mixed, 4)["same"] == 50.0
+    assert block_stats(same + mixed)["same"] == 0.0  # with the wrong group size it is missed

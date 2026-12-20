@@ -6,7 +6,7 @@ Each run changes one thing in the 1,200-step GRPO run from the base model (`resu
 |---|---|---|---|
 | | The normal run | done | 76.3% |
 | 1 | No 0.1 reward for queries that run but return wrong rows | done | 75.7% |
-| 2 | 4 answers per question instead of 8 | not started | |
+| 2 | 4 answers per question instead of 8 | done | 74.6% |
 | 3 | With and without `<think>` | not started | |
 
 ## 1. No 0.1 bonus
@@ -34,3 +34,30 @@ Took 3.2 hours. Full numbers: `ablation_no_bonus_result.json`.
 - In the late answers printed, the `<think>` text is only a copy of the query. That makes ablation 3 worth running.
 
 **Limits:** one run of each, scored on Spider dev only. The comparison uses totals, not a question-by-question test.
+
+## 2. 4 answers per question instead of 8
+
+**4 answers score a little lower, but the gap could be chance.** The model gets 771 of 1,034 questions right, against 789 with 8
+answers: 1.7 points lower. The standard error of a difference between two such scores is about 1.9 points, and there is only
+one run of each. Training took 40% less time per step. We keep 8 answers.
+
+`notebooks/05_grpo.ipynb` with `NUM_ANSWERS = 4`, commit `78cd58f`, 20 December 2026, Kaggle
+`clarkfernandes/05-grpo-4answers` version 1, W&B [u6jl14q7](https://wandb.ai/dalalyashvi8706-personal-use/text2sql-rl/runs/u6jl14q7).
+Took 2.3 hours. Full numbers: `ablation_4answers_result.json`.
+
+| | 8 answers | 4 answers |
+|---|---|---|
+| Spider dev, right | 789 (76.3%) | 771 (74.6%) |
+| Spider dev, wrong rows | 175 | 179 |
+| Spider dev, failed | 70 | 84 |
+| Training answers right, first → last fifth | 56.1% → 80.9% | 57.6% → 80.4% |
+| Training answers that run, first → last fifth | 74.1% → 93.0% | 75.1% → 90.9% |
+| Groups with no signal, whole run | 43.7% | 57.7% |
+| Seconds per step | 10.1 | 6.1 |
+
+- More groups gave no signal, as expected: 4 answers are more likely to all score the same than 8.
+- Reward-hacking check: no sign of it. In any 50 steps, trivial queries are at most 2.0% of answers, `SELECT *` at most 2.2%, and
+  `LIMIT 1` where the correct query has none at most 3.0%.
+
+**Limits:** one run of each, scored on Spider dev only. Both runs took 1,200 steps on 2 questions each, so this run trained on
+half as many answers. It doesn't say how 4 answers would do with the same total number of answers (2,400 steps).

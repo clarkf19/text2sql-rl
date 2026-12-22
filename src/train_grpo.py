@@ -75,6 +75,15 @@ def make_reward_functions(
     return [execution, correct, runs, no_signal], [1.0, 0.0, 0.0, 0.0]
 
 
+def load_examples(*paths: str) -> list[dict]:
+    """The questions of all the files, one file after the other. The trainer shuffles them."""
+    examples = []
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            examples += json.load(f)
+    return examples
+
+
 def build_rows(
     examples: list[dict], db_root: str, count_tokens, max_prompt_tokens: int = MAX_PROMPT_TOKENS, think: bool = True
 ):
@@ -99,6 +108,7 @@ def main():
     parser.add_argument("--spider", required=True, help="folder with train_spider.json and database/")
     parser.add_argument("--out", required=True, help="checkpoints go here, the final adapter in <out>/lora")
     parser.add_argument("--train-file", help="question list to use instead of train_spider.json (step 18)")
+    parser.add_argument("--extra-train-file", help="more questions to add, e.g. train_hinglish.json (step 28)")
     parser.add_argument("--model", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
     parser.add_argument("--max-steps", type=int, default=250)
     parser.add_argument("--limit", type=int, help="use only this many questions")
@@ -143,10 +153,13 @@ def main():
         random_state=SEED,
     )
 
-    with open(args.train_file or f"{args.spider}/train_spider.json", encoding="utf-8") as f:
-        examples = json.load(f)
+    examples = load_examples(args.train_file or f"{args.spider}/train_spider.json")
     if not args.train_file:
         examples, _ = split_by_database(examples, args.val_dbs)
+    if args.extra_train_file:
+        extra = load_examples(args.extra_train_file)
+        print(f"adding {len(extra)} questions to {len(examples)}", flush=True)
+        examples += extra
     if args.limit:
         examples = random.Random(SEED).sample(examples, min(args.limit, len(examples)))
     db_root = f"{args.spider}/database"

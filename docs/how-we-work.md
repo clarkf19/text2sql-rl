@@ -27,6 +27,7 @@ the how-to.
   | `05-grpo` version 4 | GRPO from the base model, 1,200 steps (76.3%) |
   | `05-grpo-sft` version 1 | SFT → GRPO (78.7%) |
   | `05-grpo-nobonus`, `05-grpo-4answers`, `05-grpo-nothink` version 1 | the three step 29 ablations |
+  | `05-grpo-hinglish` version 1 | GRPO with Hinglish questions added, step 28 (75.0%) |
 
   `04-sft`, `05-grpo` and `05-grpo-sft` are shared with Yashvi.
 

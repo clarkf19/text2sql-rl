@@ -65,5 +65,6 @@ def make_table(outcomes: dict[str, dict[str, list[str]]], examples: dict[str, li
             "- Greedy decoding, one query per question, at most 512 new tokens, prompts up to 1,500 tokens.",
             "- Our scorer, which follows Spider's official script.",
             "- Only the question is in Hinglish. The schema, the instructions and the correct SQL are the same as in English.",
+            "- To compare models in English, use all of Spider dev in results/table.md, not this subset of 500.",
             "- One training run per model, so small gaps between models may not repeat."]
     return "\n".join(out) + "\n"

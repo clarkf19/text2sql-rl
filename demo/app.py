@@ -82,7 +82,7 @@ def build_app(generate, count_tokens=None):
     with gr.Blocks(title="Ask a database in English or Hinglish") as app:
         gr.Markdown(
             "# Ask a database in English or Hinglish\n"
-            "A 1.5B model trained with reinforcement learning (GRPO) writes the SQL. **It is often wrong:** it got 56% of our "
+            "A 1.5B model trained with reinforcement learning (GRPO) writes the SQL. **It is often wrong:** it got about 60% of our "
             "unseen English test questions right, so read the query before you trust the answer."
         )
         database = gr.Radio(list(DATABASES), value="IPL cricket", label="Database")

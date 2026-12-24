@@ -88,16 +88,20 @@ def build_app(generate, count_tokens=None):
         database = gr.Radio(list(DATABASES), value="IPL cricket", label="Database")
         question = gr.Textbox(label="Question", placeholder="V Kohli ne total kitne runs banaye hain?", max_length=MAX_QUESTION_CHARS)
         ask = gr.Button("Ask", variant="primary")
-        sql = gr.Code(label="SQL written by the model", language="sql")
-        message = gr.Markdown()
-        table = gr.Dataframe(label="Answer", interactive=False)
         gr.Examples(EXAMPLES, [database, question])
+        sql = gr.Code(label="SQL written by the model", language="sql", lines=3, wrap_lines=True)
+        message = gr.Markdown()
+        table = gr.Dataframe(label="Answer", interactive=False, visible=False)
         gr.Markdown(
             "The train bookings are made up. The cricket data comes from [Cricsheet](https://cricsheet.org), added up per player "
             "and innings, under the [Open Data Commons Attribution License](http://opendatacommons.org/licenses/by/1.0/)."
         )
-        for event in (ask.click, question.submit):
-            event(lambda d, q: answer(d, q, generate, count_tokens), [database, question], [sql, message, table], concurrency_limit=1)
+
+        def show(name, text):
+            query, note, result = answer(name, text, generate, count_tokens)
+            return query, note, gr.update(value=result, visible=bool(result["headers"]))
+
+        gr.on([ask.click, question.submit], show, [database, question], [sql, message, table], concurrency_limit=1)
     return app
 
 

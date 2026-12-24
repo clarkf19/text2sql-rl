@@ -147,7 +147,7 @@
   "id": 17,
   "db_id": "ipl_cricket",
   "difficulty": "easy",
-  "question": "Database mein kitne alag-alag shehron mein venue hai?",
+  "question": "Kitne alag-alag shehron ke venues database mein hain?",
   "draft": "Database mein kitne alag-alag shehron mein venue hai?",
   "question_en": "How many different cities have a venue in the database?",
   "query": "SELECT count(*) FROM (SELECT city FROM venues GROUP BY city)"
@@ -192,7 +192,7 @@
   "id": 22,
   "db_id": "ipl_cricket",
   "difficulty": "medium",
-  "question": "2023 season ka final kis team ne jeeta?",
+  "question": "Kaunsi team ne 2023 season ka final match jeeta?",
   "draft": "2023 season ka final kis team ne jeeta?",
   "question_en": "Which team won the final of the 2023 season?",
   "query": "SELECT t.team_name FROM matches AS m JOIN teams AS t ON m.winner_id = t.team_id WHERE m.season = 2023 AND m.stage = 'Final'"
@@ -858,7 +858,7 @@
   "id": 86,
   "db_id": "train_bookings",
   "difficulty": "medium",
-  "question": "UPI se pay ki gayi bookings mein se, har reason ki wajah se kitni cancel hui? Reason aur ginti batao.",
+  "question": "UPI se pay ki gayi bookings mein se kitni cancel hui har ek reason ki wajah se? Reason aur ginti batao.",
   "draft": "UPI se pay ki gayi bookings mein se, har reason ki wajah se kitni cancel hui? Reason aur ginti batao.",
   "question_en": "For bookings paid with UPI, how many were cancelled for each reason? Give the reason and the number.",
   "query": "SELECT c.reason, count(*) FROM cancellations AS c JOIN bookings AS b ON c.pnr = b.pnr WHERE b.payment_mode = 'UPI' GROUP BY c.reason"
@@ -948,7 +948,7 @@
   "id": 96,
   "db_id": "train_bookings",
   "difficulty": "hard",
-  "question": "Saari bookings mein, cancelled bookings ko bhi milakar, booking average kitne din pehle ki gayi thi journey date se? 2 decimal places tak round karo.",
+  "question": "Saari bookings mein, cancelled bookings ko bhi milakar, average lekar bookings kitne din pehle ki gayi thi journey date se? 2 decimal places tak round karo.",
   "draft": "Saari bookings mein, cancelled bookings ko bhi milakar, booking average kitne din pehle ki gayi thi journey date se? 2 decimal places tak round karo.",
   "question_en": "Across all bookings, including cancelled ones, on average how many days before the journey date were bookings made? Round to 2 decimal places.",
   "query": "SELECT round(avg(julianday(journey_date) - julianday(booking_date)), 2) FROM bookings"

@@ -5,8 +5,9 @@
 | `fresh.json` | 119 | `fresh_eval/questions.json`, same ids |
 | `spider_dev_500.json` | 500 | Spider 1.0 `dev.json`; `id` is the position in that file, counted from 0 |
 
-The databases and SQL are the same as in English. An LLM (Claude) drafted both files. **No person has checked them yet**, and
-they are not frozen. The 500 were picked with `sorted(random.Random(26).sample(range(1034), 500))`.
+The databases and SQL are the same as in English. An LLM (Claude) drafted both files. Clark and Yashvi read all 119
+questions in `fresh.json` on 24 December 2026 and changed 4 (ids 17, 22, 86 and 96). **No person has checked
+`spider_dev_500.json` yet**, and neither file is frozen. The 500 were picked with `sorted(random.Random(26).sample(range(1034), 500))`.
 
 Each question has `question` (the Hinglish text the models will see), `draft` (the first version, kept to count fixes) and
 `question_en` (the English original).

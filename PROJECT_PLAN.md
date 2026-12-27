@@ -3,7 +3,7 @@
 **Goal:** train a small open LLM (~1.5B parameters) to turn questions, in English and Hinglish, into correct SQL. We use reinforcement learning (GRPO) with rewards computed by actually running the queries, and we measure honestly whether RL beats plain fine-tuning, especially on databases the model has never seen.
 
 **Team:** Partner A: Yashvi (environment & evaluation) · Partner B: Clark Fernandes (training)
-**Start date:** ______ · **Length:** 6 weeks (+2 optional weeks for a paper)
+**Start date:** 7 December 2026 · **Length:** 6 weeks (+2 optional weeks for a paper)
 
 **Where to start:** follow "Exact order of steps" in §10, step by step.
 
@@ -201,7 +201,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 
 **Week 0: get set up**
 
-- [ ] **1.** **Both:** fill in names and start date at the top of this plan; Partner B accepts the GitHub invite.
+- [x] **1.** **Both:** fill in names and start date at the top of this plan; Partner B accepts the GitHub invite.
 - [ ] **2.** **Both:** create Kaggle accounts and verify phone numbers; create Hugging Face accounts; create one shared W&B project.
 - [x] **3.** **A:** prior-work search for Hinglish text-to-SQL (§4). Write findings in `docs/prior-work.md`.
 - [x] **4.** ⟂ **B:** run Unsloth's GRPO example notebook on Kaggle (GPU T4 x2) without changes. Done when it trains for a few steps without errors.

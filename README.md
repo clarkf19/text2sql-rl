@@ -22,7 +22,7 @@ statistically significant. Each model was trained once.
 | GRPO | 75.0% → 52.0% | 55.5% → 34.5% |
 | **GRPO + Hinglish questions** | 74.6% → **57.4%** | 57.1% → **40.3%** |
 
-- **Read more:** [write-up (draft)](docs/write-up.md) · [English results](results/table.md) · [Hinglish results](results/table_hinglish.md) · [the model](https://huggingface.co/clarkfern/text2sql-grpo-hinglish-1.5b-GGUF) · [our test questions](https://huggingface.co/datasets/clarkfern/text2sql-hinglish-eval) · [ablations](results/ablations.md)
+- **Read more:** [write-up](docs/write-up.md) · [English results](results/table.md) · [Hinglish results](results/table_hinglish.md) · [the model](https://huggingface.co/clarkfern/text2sql-grpo-hinglish-1.5b-GGUF) · [our test questions](https://huggingface.co/datasets/clarkfern/text2sql-hinglish-eval) · [ablations](results/ablations.md)
 - **Our test set:** 119 questions on IPL cricket and train bookings, in [English](fresh_eval/README.md) and [Hinglish](hinglish_eval/README.md)
 - **Plan and progress:** [PROJECT_PLAN.md](PROJECT_PLAN.md)
 - **Run it:** [how we work](docs/how-we-work.md). Tests: `python -m pytest`

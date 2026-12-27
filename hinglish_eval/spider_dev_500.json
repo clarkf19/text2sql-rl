@@ -1474,7 +1474,7 @@
  {
   "id": 397,
   "db_id": "course_teach",
-  "question": "Wo hometowns dikhao jo kam se kam do teachers ke common hain.",
+  "question": "Wo hometowns dikhao jo kam se kam do teachers ke hain.",
   "draft": "Wo hometowns dikhao jo kam se kam do teachers ke common hain.",
   "question_en": "Show the hometowns shared by at least two teachers.",
   "query": "SELECT Hometown FROM teacher GROUP BY Hometown HAVING COUNT(*)  >=  2"
@@ -2058,7 +2058,7 @@
  {
   "id": 537,
   "db_id": "student_transcripts_tracking",
-  "question": "Wo kaunsa program hai jismein sabse zyada students enrolled hain?",
+  "question": "Wo kis tarah ka program hai jismein sabse zyada students enrolled hain?",
   "draft": "Wo kaunsa program hai jismein sabse zyada students enrolled hain?",
   "question_en": "Find the kind of program which most number of students are enrolled in?",
   "query": "SELECT T1.degree_summary_name FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id  =  T2.degree_program_id GROUP BY T1.degree_summary_name ORDER BY count(*) DESC LIMIT 1"
@@ -3626,7 +3626,7 @@
  {
   "id": 947,
   "db_id": "dog_kennels",
-  "question": "Har treatment ki date aur use karne wale professional ka first name kya hai?",
+  "question": "Har treatment ki date aur treatment karne wale professional ka first name kya hai?",
   "draft": "Har treatment ki date aur use karne wale professional ka first name kya hai?",
   "question_en": "What are the date and the operating professional's first name of each treatment?",
   "query": "SELECT T1.date_of_treatment ,  T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id  =  T2.professional_id"
@@ -3914,7 +3914,7 @@
  {
   "id": 1011,
   "db_id": "singer",
-  "question": "Sabse ameer singer ka naam kya hai, net worth ke hisaab se?",
+  "question": "Jis singer ki worth sabse zyada hai uska naam kya hai?",
   "draft": "Sabse ameer singer ka naam kya hai, net worth ke hisaab se?",
   "question_en": "What is the name of the singer who is worth the most?",
   "query": "SELECT Name FROM singer ORDER BY Net_Worth_Millions DESC LIMIT 1"
@@ -3978,7 +3978,7 @@
  {
   "id": 1027,
   "db_id": "singer",
-  "question": "Jis singer ka koi song nahi hai uska sname kya hai?",
+  "question": "Jin singers ka koi song nahi hai un sabke sname kya hain?",
   "draft": "Jis singer ka koi song nahi hai uska sname kya hai?",
   "question_en": "What is the sname of every sing that does not have any song?",
   "query": "SELECT Name FROM singer WHERE Singer_ID NOT IN (SELECT Singer_ID FROM song)"

@@ -1,6 +1,6 @@
 # Teaching a small model to write SQL by running its queries
 
-**Draft.** Clark and Yashvi still have to read the whole text, and Yashvi has to check the error labels.
+**Draft.** Clark and Yashvi still have to read the whole text.
 
 We trained Qwen2.5-Coder-1.5B-Instruct to turn questions into SQL with reinforcement learning (GRPO). The reward comes from running each
 query on the real database. We compared it with ordinary fine-tuning (SFT) on Spider, on BIRD, and on 119 questions of our own about
@@ -90,8 +90,9 @@ are unchanged.
 
 ## Where it still fails
 
-*These labels are a draft until Yashvi checks them (step 32).* Of 100 GRPO failures, 59 are about finding the right data: tables not joined
-or joined wrongly, or the wrong column. GRPO and SFT fail in much the same way on our databases. In 7 of the 100, the model's answer is
+An LLM labelled 100 GRPO failures. A second one labelled them again without seeing the first labels, and they agreed on 87. No person has
+checked the labels. Of the 100, 55 are about finding the right data: tables not joined
+or joined wrongly, or the wrong column. GRPO and SFT fail in much the same way on our databases. In 8 of the 100, the model's answer is
 defensible: the question is ambiguous, or the official scoring rule is too strict.
 
 ## Limits

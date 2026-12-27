@@ -202,7 +202,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 **Week 0: get set up**
 
 - [x] **1.** **Both:** fill in names and start date at the top of this plan; Partner B accepts the GitHub invite.
-- [ ] **2.** **Both:** create Kaggle accounts and verify phone numbers; create Hugging Face accounts; create one shared W&B project.
+- [x] **2.** **Both:** create Kaggle accounts and verify phone numbers; create Hugging Face accounts; create one shared W&B project.
 - [x] **3.** **A:** prior-work search for Hinglish text-to-SQL (§4). Write findings in `docs/prior-work.md`.
 - [x] **4.** ⟂ **B:** run Unsloth's GRPO example notebook on Kaggle (GPU T4 x2) without changes. Done when it trains for a few steps without errors.
 - [x] **5.** **Both:** 30-minute kickoff: settle the open decisions (§16), agree on the interfaces (§6), and confirm or sharpen RQ3 based on step 3.
@@ -237,7 +237,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 - [x] **22.** **Both:** finish and cross-check the fresh test set, then freeze it with the git tag `fresh-eval-v1`.
 - [x] **23.** **B:** main GRPO run and the SFT → GRPO run at the same time, one per Kaggle account.
 - [x] **24.** **A:** score every run on Spider dev, BIRD dev and fresh EN; fill in `results/table.md`.
-- [ ] **25.** **Both:** ✅ checkpoint: does GRPO beat the base model on Spider dev? If not, debug before moving on.
+- [x] **25.** **Both:** ✅ checkpoint: does GRPO beat the base model on Spider dev? If not, debug before moving on. **Yes:** 76.5% against 53.1% (p < 0.001).
 
 **Week 5: Hinglish**
 
@@ -253,7 +253,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 - [ ] **31.** **A:** final scoring of every run on every set; **B** re-runs the headline numbers to confirm them.
 - [x] **32.** **A:** error analysis on 100 failures.
 - [x] **33.** ⟂ **B:** publish the model and test set on Hugging Face with cards.
-- [ ] **34.** **B:** Gradio demo on HF Spaces.
+- [x] **34.** **B:** Gradio demo on HF Spaces. **Changed (27 Dec 2026):** a recorded video, [`demo/demo.mp4`](demo/demo.mp4), because hosting a Gradio Space needs a paid plan. `demo/app.py` runs it locally.
 - [ ] **35.** **Both:** write-up; results in the README; fill in the resume line.
 
 **Weeks 7–8 (optional):** second training seed, then write and submit the arXiv preprint.
@@ -315,20 +315,20 @@ text2sql-rl/
 ## 15. Deliverables
 
 - [ ] Clean, reproducible repo
-- [ ] Model on Hugging Face with a model card
-- [ ] Fresh test set (EN + Hinglish) on Hugging Face with a dataset card
-- [ ] Live demo: Gradio on HF Spaces (4-bit model on CPU), or a recorded video if that's too slow
+- [x] Model on Hugging Face with a model card
+- [x] Fresh test set (EN + Hinglish) on Hugging Face with a dataset card
+- [x] Live demo: Gradio on HF Spaces (4-bit model on CPU), or a recorded video if that's too slow (we made the video)
 - [ ] Write-up: blog post or arXiv preprint
-- [ ] Resume line, filled in after results:
+- [ ] Resume line, filled in after results (draft, for both of us to check):
 
-> Trained a 1.5B LLM to write SQL using GRPO with execution-based rewards; raised execution accuracy from X% to Y% on BIRD dev and beat SFT by Z points on unseen databases, including Hinglish questions; released the model, a new Hinglish text-to-SQL test set and a live demo.
+> Trained a 1.5B LLM to write SQL using GRPO with execution-based rewards; raised execution accuracy from 53.1% to 76.5% on Spider dev and from 25.2% to 33.8% on BIRD dev, on par with supervised fine-tuning; 1,500 Hinglish training questions raised accuracy on Hinglish questions from 52.0% to 57.4%; released the model and a new Hinglish text-to-SQL test set.
 
 ## 16. Decisions (kickoff, 8 Dec 2026)
 
 - [x] Hinglish script: **Romanized only.** It's how people type, and it halves the test-set work.
 - [x] Base model: **Qwen2.5-Coder-1.5B-Instruct**, final (step 11, 15 Dec 2026). Zero-shot on Spider dev: 0.5B 34.5%, 1.5B 52.8%, 7B-AWQ 80.8%. 0.5B stays for debugging, 7B as a reference only.
 - [x] Paid API model as a reference: **not for now**; maybe one cheap run at the end.
-- [ ] Aim for an arXiv preprint? **Decide at the Week 4 checkpoint**, once we see the results.
+- [x] Aim for an arXiv preprint? **No** (27 Dec 2026). We finish with the write-up.
 - [x] Interfaces in §6 accepted as written (`run_sql`, `extract_sql`, `execution_reward`, `execution_accuracy`).
 - [x] RQ3 (Hinglish) stays: the prior-work check found no RL work on Hinglish text-to-SQL.
 - [x] Weekly sync: **Sunday evening, 30 minutes.**

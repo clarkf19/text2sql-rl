@@ -18,14 +18,14 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 
 ## Current status (updated 27 December 2026)
 
-Steps 1–24 and 26–29 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth. **How to run things (WSL, Kaggle, W&B):** `docs/how-we-work.md`.
+Steps 1–24 and 26–30 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth. **How to run things (WSL, Kaggle, W&B):** `docs/how-we-work.md`.
 
 **What to do next, in order:**
 1. **Step 26 (done):** 119 fresh and 500 Spider dev questions in Hinglish, read by Clark and Yashvi and frozen on 27 December 2026 with the tag `hinglish-eval-v1`. **Never edit `hinglish_eval/fresh.json` or `hinglish_eval/spider_dev_500.json` again.** See `hinglish_eval/README.md`.
 2. **Step 27b (A):** HinglishDB's test split and IndicDBBench's Hinglish split as extra test sets. HinglishDB needs BIRD's *training* databases (part of a ~33 GB download), so check what is feasible first.
-3. **Step 30 (A):** score every run on the Hinglish sets, once step 26 is frozen. `notebooks/08_score_hinglish.ipynb` is ready for this: it scores five models, including the step 28 one, on both Hinglish sets and their English originals. A full run stops unless the tag `hinglish-eval-v1` exists. Its test mode runs on the unfrozen drafts; never report those scores.
+3. **Step 30 (done):** five models scored on both Hinglish sets; see `results/table_hinglish.md`. Hinglish costs GRPO 23.0 points on the 500 Spider questions and 21.0 on the fresh set. Adding 1,500 Hinglish training questions wins back 5.4 (p < 0.001) and 5.9 (p = 0.016), with no measurable loss in English.
 4. **Step 25 (both):** GRPO beats the base model (76.5% vs 53.1% on Spider dev in step 24). Tick it once both partners agree.
-5. **Step 2:** Clark still needs a Hugging Face account, for steps 33–34.
+5. **Step 2:** Clark's Hugging Face account is `clarkfern`.
 
 **Next steps:**
 - **Base model (step 11, decided):** **Qwen2.5-Coder-1.5B-Instruct**. See §16 of the plan.
@@ -40,7 +40,7 @@ Steps 1–24 and 26–29 are done, except step 2 (both accounts and the shared W
 - **Step 23 (done):** with 1,200 steps, GRPO from the base model scores **76.3%** on Spider dev and SFT → GRPO scores **78.7%** (SFT alone: 78.3%, so the gain is within noise). No reward hacking. See `results/grpo_long_runs.md`. SFT → GRPO had little to learn from: 84% of its groups gave no signal. Both adapters are in the outputs of the private Kaggle notebooks `clarkfernandes/05-grpo` version 4 and `clarkfernandes/05-grpo-sft` version 1; step 24 needs them.
 - **Step 24 (done):** four models scored on three sets; see `results/table.md`. GRPO from the base model gets 76.5% on Spider dev, 33.8% on BIRD dev and 56.3% on the fresh set; SFT gets 78.3%, 32.1% and 55.5%; zero-shot gets 53.1%, 25.2% and 34.5%. GRPO clearly beats zero-shot on all three, but no gap between GRPO and SFT, or between SFT → GRPO and SFT, is significant. **Don’t claim that RL beats SFT.** Run with `notebooks/07_score_all.ipynb`; predictions are in `results/predictions/step24/`.
 - **Step 27 (done):** 1,500 Hinglish training questions, translated from our own Spider training questions (HinglishDB needs BIRD training databases we don't have). Yashvi spot-checked 150 and fixed 11. They are in the private Kaggle dataset `yashviiidalal/spider-train-hinglish` (version 2, `train_hinglish.json`). Claude checked that all 1,500 come from `train_filtered.json` with unchanged SQL and that none use a test database. See `results/hinglish_train.md`; the script is `hinglish_eval/make_train.py`.
-- **Step 28 (done):** GRPO with the 1,500 Hinglish questions added scores 75.0% on Spider dev against 76.3% without them, which is within noise. Whether it helps on Hinglish is not known until step 30. See `results/hinglish_run.md`.
+- **Step 28 (done):** GRPO with the 1,500 Hinglish questions added scores 75.0% on Spider dev against 76.3% without them, which is within noise. It does help on Hinglish (step 30). See `results/hinglish_run.md`.
 - **Step 29 (done):** without the 0.1 bonus for queries that run, GRPO scores 75.7% on Spider dev against 76.3% with it, which is within noise. With 4 answers per question instead of 8 it scores 74.6%, lower but also not a significant gap; we keep 8. Without `<think>` it scores 74.4%, again lower but not a significant gap; we keep `<think>`. See `results/ablations.md`.
 
 **Where things are:**

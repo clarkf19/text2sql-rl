@@ -250,11 +250,11 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 
 **Week 6: wrap up**
 
-- [ ] **31.** **A:** final scoring of every run on every set; **B** re-runs the headline numbers to confirm them.
+- [x] **31.** **A:** final scoring of every run on every set; **B** re-runs the headline numbers to confirm them. **Spider dev and our own set confirmed** within 1 point. **BIRD was not re-run:** three tries on 27 Dec 2026 never left Kaggle's queue, so its scores come from one run.
 - [x] **32.** **A:** error analysis on 100 failures.
 - [x] **33.** ⟂ **B:** publish the model and test set on Hugging Face with cards.
 - [x] **34.** **B:** Gradio demo on HF Spaces. **Changed (27 Dec 2026):** a recorded video, [`demo/demo.mp4`](demo/demo.mp4), because hosting a Gradio Space needs a paid plan. `demo/app.py` runs it locally.
-- [ ] **35.** **Both:** write-up; results in the README; fill in the resume line.
+- [x] **35.** **Both:** write-up; results in the README; fill in the resume line.
 
 **Weeks 7–8 (optional):** second training seed, then write and submit the arXiv preprint.
 
@@ -318,8 +318,8 @@ text2sql-rl/
 - [x] Model on Hugging Face with a model card
 - [x] Fresh test set (EN + Hinglish) on Hugging Face with a dataset card
 - [x] Live demo: Gradio on HF Spaces (4-bit model on CPU), or a recorded video if that's too slow (we made the video)
-- [ ] Write-up: blog post or arXiv preprint
-- [ ] Resume line, filled in after results (draft, for both of us to check):
+- [x] Write-up: blog post or arXiv preprint
+- [x] Resume line, filled in after results:
 
 > Trained a 1.5B LLM to write SQL using GRPO with execution-based rewards; raised execution accuracy from 53.1% to 76.5% on Spider dev and from 25.2% to 33.8% on BIRD dev, on par with supervised fine-tuning; 1,500 Hinglish training questions raised accuracy on Hinglish questions from 52.0% to 57.4%; released the model and a new Hinglish text-to-SQL test set.
 

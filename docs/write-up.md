@@ -1,7 +1,5 @@
 # Teaching a small model to write SQL by running its queries
 
-**Draft.** Clark and Yashvi still have to read the whole text.
-
 We trained Qwen2.5-Coder-1.5B-Instruct to turn questions into SQL with reinforcement learning (GRPO). The reward comes from running each
 query on the real database. We compared it with ordinary fine-tuning (SFT) on Spider, on BIRD, and on 119 questions of our own about
 two databases made for this project.
@@ -100,7 +98,8 @@ defensible: the question is ambiguous, or the official scoring rule is too stric
 - **One training run per setting.** Another seed could move each score by a point or two. The p-values cover the choice of questions, not this.
 - **An LLM drafted the Hinglish, in training and in testing.** People read all 619 test questions and changed 9, but only a tenth of the training
   questions. Real users may type differently.
-- **Scores move slightly between runs.** GRPO got 67 of our 119 questions right in one scoring run and 66 in the next.
+- **Scores move slightly between runs.** GRPO got 67 of our 119 questions right in one scoring run and 66 in the next. We scored Spider dev
+  and our databases twice, and every score came back within 1 point. BIRD was scored once.
 - **Our own test set is small.** 119 questions on two databases.
 - **An LLM drafted most of our questions:** 103 of the 119, then checked by the two of us. We wrote the other 16.
 - **Spider's scoring rule ignores `DISTINCT`.** Keeping it moves scores on our databases by at most 1.7 points and changes no conclusion.

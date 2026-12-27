@@ -29,7 +29,7 @@ Use the prompt format from `src/prompts.py` in our repo, with temperature 0. Oth
 
 - It gets more than 4 in 10 questions wrong on databases it has not seen. Read each query, and run it with read-only access.
 - Its most common mistakes are missing or wrong joins and wrong columns.
-- Hinglish has not been scored yet.
+- It is much weaker in Hinglish: 34.5% on our 119 questions, against 55.5% for the same questions in English.
 - SQLite only.
 
 ## Training

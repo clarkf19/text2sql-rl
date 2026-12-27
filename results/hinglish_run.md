@@ -2,7 +2,7 @@
 
 **Adding Hinglish questions makes no measurable difference on English.** The model gets 776 of 1,034 Spider dev questions
 right (75.0%), against 789 (76.3%) for the normal run: 1.3 points lower. The standard error of a difference between two such
-scores is about 1.9 points, and there is only one run of each. Whether it helps on Hinglish is not known yet: that is step 30.
+scores is about 1.9 points, and there is only one run of each. It does help on Hinglish: see `table_hinglish.md` (step 30).
 
 `notebooks/05_grpo.ipynb` with `HINGLISH = True`, commit `52ad56b`, 22 December 2026, Kaggle
 `clarkfernandes/05-grpo-hinglish` version 1, W&B [nm3mydm6](https://wandb.ai/dalalyashvi8706-personal-use/text2sql-rl/runs/nm3mydm6).

@@ -1,6 +1,6 @@
 # Teaching a small model to write SQL by running its queries
 
-**Draft.** The Hinglish section is waiting for step 30. Clark and Yashvi still have to read the whole text.
+**Draft.** Clark and Yashvi still have to read the whole text, and Yashvi has to check the error labels.
 
 We trained Qwen2.5-Coder-1.5B-Instruct to turn questions into SQL with reinforcement learning (GRPO). The reward comes from running each
 query on the real database. We compared it with ordinary fine-tuning (SFT) on Spider, on BIRD, and on 119 questions of our own about
@@ -12,7 +12,8 @@ two databases made for this project.
 - **It does not beat fine-tuning.** No gap between GRPO and SFT is statistically significant on any of the three English test sets.
 - **RL after fine-tuning adds nothing we can measure.** The fine-tuned model already got most training questions right, so 84% of
   its groups of answers gave GRPO nothing to learn from.
-- **Hinglish:** *to be filled in after step 30.*
+- **Hinglish costs a lot of accuracy, and a few Hinglish training questions win some of it back.** GRPO drops from 75.0% to 52.0% when the
+  same 500 Spider questions are asked in Hinglish. With 1,500 Hinglish questions in the training data it gets 57.4%, with no measurable loss in English.
 
 ## Method
 
@@ -42,6 +43,8 @@ Share of questions whose query returns the right rows:
 - **GRPO against the untrained model:** better on all three sets (p < 0.001 on each).
 - **GRPO against SFT:** p = 0.15 on Spider, 0.15 on BIRD and 1.00 on our databases. We expected RL to cope better with unseen databases, and
   did not find that. With 119 questions we could only have seen a large difference.
+- On the 500 Spider questions we also translated, SFT is ahead of GRPO by 4.4 points in English (p = 0.01). On all 1,034 the gap is 1.8, and we
+  go by the full set.
 - For scale, the 7B version of the same model gets 80.8% on Spider dev without training.
 
 Our databases cover IPL cricket (62 questions) and invented train bookings (57). They were built for this project, so the exact
@@ -67,7 +70,23 @@ All are slightly lower, but none is clearly more than chance with one run each.
 
 ## Results in Hinglish
 
-*Waiting for step 30. No scores from the test run on unfrozen questions may be used here.*
+The same questions, asked in English and in Romanized Hinglish ("10 se zyada weight wale kitne pets hain?"). The databases and the correct SQL
+are unchanged.
+
+| Model | Spider (500), English | Spider (500), Hinglish | Our databases (119), English | Our databases (119), Hinglish |
+|---|---|---|---|---|
+| Before training | 53.0% | 35.2% | 34.5% | 23.5% |
+| SFT | 79.4% | 52.2% | 55.5% | 31.9% |
+| GRPO | 75.0% | 52.0% | 55.5% | 34.5% |
+| SFT → GRPO | 79.8% | 51.4% | 55.5% | 34.5% |
+| **GRPO + Hinglish questions** | 74.6% | **57.4%** | 57.1% | **40.3%** |
+
+- **Every model does worse in Hinglish:** by 17 to 28 points on Spider and 11 to 24 on our databases.
+- **English training carries over in part.** GRPO trained only on English still beats the untrained model in Hinglish, by 16.8 points on Spider
+  (p < 0.001) and 10.9 on ours (p = 0.02). It is level with SFT.
+- **Hinglish training questions help.** They add 5.4 points on Spider (p < 0.001) and 5.9 on our databases (p = 0.02) over the same GRPO run
+  without them. On ours that is 7 questions gained and none lost. In English the two are level.
+- **A large gap remains:** that model still loses about 17 points when the question is in Hinglish.
 
 ## Where it still fails
 
@@ -77,7 +96,10 @@ defensible: the question is ambiguous, or the official scoring rule is too stric
 
 ## Limits
 
-- **One training run per setting.** Another seed could move each score by a point or two.
+- **One training run per setting.** Another seed could move each score by a point or two. The p-values cover the choice of questions, not this.
+- **An LLM drafted the Hinglish, in training and in testing.** People read all 619 test questions and changed 9, but only a tenth of the training
+  questions. Real users may type differently.
+- **Scores move slightly between runs.** GRPO got 67 of our 119 questions right in one scoring run and 66 in the next.
 - **Our own test set is small.** 119 questions on two databases.
 - **An LLM drafted most of our questions:** 103 of the 119, then checked by the two of us. We wrote the other 16.
 - **Spider's scoring rule ignores `DISTINCT`.** Keeping it moves scores on our databases by at most 1.7 points and changes no conclusion.

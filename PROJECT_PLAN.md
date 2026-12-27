@@ -246,7 +246,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 - [ ] **27b.** **A:** download HinglishDB's test split and IndicDBBench's Hinglish split as extra test sets (§5).
 - [x] **28.** **B:** Hinglish-augmented GRPO run.
 - [x] **29.** **B:** ablations, in the order listed in §6.
-- [ ] **30.** **A:** score every run on the Hinglish sets.
+- [x] **30.** **A:** score every run on the Hinglish sets.
 
 **Week 6: wrap up**
 

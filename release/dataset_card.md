@@ -26,4 +26,11 @@ size_categories: [n<1K]
 
 ## Scores
 
-Share of the 119 English questions answered correctly: Qwen2.5-Coder-1.5B 34.5%, fine-tuned 55.5%, GRPO 56.3%.
+Share of the 119 questions answered correctly, from one scoring run:
+
+| Model | English | Hinglish |
+|---|---|---|
+| Qwen2.5-Coder-1.5B, before training | 34.5% | 23.5% |
+| Fine-tuned (SFT) | 55.5% | 31.9% |
+| GRPO | 55.5% | 34.5% |
+| GRPO + Hinglish training questions | 57.1% | 40.3% |

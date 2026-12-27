@@ -14,10 +14,16 @@ Teaching a 1.5B open model to turn questions into SQL, with reinforcement learni
 **GRPO clearly beats the untrained model on all three sets. It is level with fine-tuning, not better:** none of those gaps is
 statistically significant. Each model was trained once.
 
-Hinglish test sets are being checked; those results come next.
+**In Hinglish every model gets worse**, and 1,500 Hinglish training questions win some of that back. The same questions, in both languages:
 
-- **Read more:** [write-up (draft)](docs/write-up.md) · [all results](results/table.md) · [ablations](results/ablations.md)
-- **Our test set:** 119 questions on IPL cricket and train bookings, in [`fresh_eval/`](fresh_eval/README.md)
+| Model | Spider (500), English → Hinglish | Our own (119), English → Hinglish |
+|---|---|---|
+| Before training | 53.0% → 35.2% | 34.5% → 23.5% |
+| GRPO | 75.0% → 52.0% | 55.5% → 34.5% |
+| **GRPO + Hinglish questions** | 74.6% → **57.4%** | 57.1% → **40.3%** |
+
+- **Read more:** [write-up (draft)](docs/write-up.md) · [English results](results/table.md) · [Hinglish results](results/table_hinglish.md) · [ablations](results/ablations.md)
+- **Our test set:** 119 questions on IPL cricket and train bookings, in [English](fresh_eval/README.md) and [Hinglish](hinglish_eval/README.md)
 - **Plan and progress:** [PROJECT_PLAN.md](PROJECT_PLAN.md)
 - **Run it:** [how we work](docs/how-we-work.md). Tests: `python -m pytest`
 

@@ -2,6 +2,8 @@
 
     python release/publish.py --model-file <model>.gguf            # lists what would be uploaded
     python release/publish.py --model-file <model>.gguf --publish  # uploads it, publicly
+
+Hugging Face only hosts Gradio demos for PRO accounts (27 December 2026), so the demo is left out unless you add --space.
 """
 
 import argparse
@@ -24,7 +26,7 @@ def uploads(model_file: Path) -> dict[tuple[str, str], dict[str, Path | bytes]]:
     """(repo, type) -> {path in the repo: local file or content}. Only files named here are ever uploaded."""
     release = ROOT / "release"
     return {
-        (MODEL_REPO, "model"): {"README.md": release / "model_card.md", MODEL_NAME: model_file},
+        (MODEL_REPO, "model"): {"README.md": release / "model_card.md", "prompts.py": ROOT / "src" / "prompts.py", MODEL_NAME: model_file},
         ("clarkfern/text2sql-hinglish-eval", "dataset"): {
             "README.md": release / "dataset_card.md",
             "english.json": ROOT / "fresh_eval" / "questions.json",
@@ -44,9 +46,10 @@ def main():
     parser = argparse.ArgumentParser(description="Publish on Hugging Face")
     parser.add_argument("--model-file", type=Path, required=True)
     parser.add_argument("--publish", action="store_true", help="really upload; everything becomes public")
+    parser.add_argument("--space", action="store_true", help="also the Gradio demo; needs a PRO account")
     args = parser.parse_args()
 
-    plan = uploads(args.model_file)
+    plan = {key: files for key, files in uploads(args.model_file).items() if args.space or key[1] != "space"}
     for (repo, kind), files in plan.items():
         print(f"{kind} {repo}")
         for name, source in files.items():

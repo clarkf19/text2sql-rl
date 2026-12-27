@@ -5,7 +5,6 @@ base_model_relation: quantized
 language: [en, hi]
 pipeline_tag: text-generation
 tags: [text-to-sql, hinglish, grpo, reinforcement-learning, sqlite, gguf]
-datasets: [clarkfern/text2sql-hinglish-eval]
 ---
 
 # Text-to-SQL in English and Hinglish: Qwen2.5-Coder-1.5B trained with GRPO
@@ -13,7 +12,7 @@ datasets: [clarkfern/text2sql-hinglish-eval]
 Turns a question and a SQLite schema into one query. It was trained with reinforcement learning (GRPO), where the reward came from running
 each query, on English questions and Hinglish ones (Hindi in Roman script).
 
-[Try the demo](https://huggingface.co/spaces/clarkfern/text2sql-demo) · [Our test questions](https://huggingface.co/datasets/clarkfern/text2sql-hinglish-eval)
+[Our test questions](https://huggingface.co/datasets/clarkfern/text2sql-hinglish-eval)
 
 Share of questions answered correctly by the full-size model, with 500 of Spider's dev questions and 119 of our own in both languages:
 
@@ -39,8 +38,7 @@ differences could easily be chance (p = 0.23 and 1.0).
 
 ## Use
 
-Use the prompt format from [`src/prompts.py`](https://huggingface.co/spaces/clarkfern/text2sql-demo/blob/main/src/prompts.py) in the demo,
-with temperature 0. Other formats were not tested.
+Build the prompt with `build_prompt` from [`prompts.py`](prompts.py) in this repo, with temperature 0. Other formats were not tested.
 
 ## Limits
 

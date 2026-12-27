@@ -1,10 +1,13 @@
 # Hugging Face pages (step 33)
 
-Drafts of the two pages; nothing is published. Before publishing:
+Public since 27 December 2026, under Clark's account; both partners agreed:
 
-- [x] Clark has a Hugging Face account.
-- [ ] Both partners agree on the repo names and on making them public.
-- [x] `hinglish-eval-v1` is tagged, and the Hinglish scores are in both cards.
-- [ ] Yashvi agrees with the claim about common mistakes (step 32).
-- [ ] Both have checked the licences: Apache 2.0 for the base model, ODC-BY for the Cricsheet data.
-- [ ] The 500 Hinglish Spider questions are left out, or shared separately under Spider's own licence (CC BY-SA 4.0).
+- [The model](https://huggingface.co/clarkfern/text2sql-grpo-hinglish-1.5b-GGUF): GRPO with Hinglish training questions, 4 bits
+- [Our 119 test questions](https://huggingface.co/datasets/clarkfern/text2sql-hinglish-eval), in English and Hinglish, with both databases
+
+To change a page, edit `model_card.md` or `dataset_card.md` and run `publish.py`.
+
+- **The demo is not hosted yet** (step 34). Hugging Face only hosts Gradio demos for PRO accounts. `space_card.md` and
+  `publish.py --space` are ready for that.
+- The 500 Hinglish Spider questions are left out: Spider has its own licence (CC BY-SA 4.0).
+- Don't list the test questions under `datasets:` in the model card. Hugging Face would show the model as trained on them.

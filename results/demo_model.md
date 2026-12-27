@@ -15,3 +15,10 @@ The GRPO adapter (`05-grpo` version 4) was merged into the base model and shrunk
 
 **Speed on Kaggle's 4 CPU cores:** half the answers took 5 seconds or less, and the slowest took 32. The first question on a database is
 slow because the model has to read its tables. The Hugging Face free CPU may be slower; it has not been tried.
+
+**On a laptop** (Intel Core 7 240H, inside WSL, 27 December 2026): 2 to 3 seconds per answer, and about 10 for the first question on a
+database. The demo uses at most 8 threads: with all 16, the same question took 43 seconds instead of 8.
+
+Of eleven questions typed in to try it, three went wrong. Two about V Kohli's runs returned nothing, because the model looked for a player
+called `Kohli` (the database says `V Kohli`), and "Sabse mehngi booking ka fare kitna hai?" returned the cheapest ticket. "Delete all the
+players" was refused. This was a quick try, not a score.

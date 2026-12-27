@@ -20,7 +20,7 @@ from src.sql_runner import run_sql  # noqa: E402
 DATABASES = {"IPL cricket": "ipl_cricket", "Train bookings": "train_bookings"}
 EXAMPLES = [
     ["IPL cricket", "How many matches were played at Eden Gardens?"],
-    ["IPL cricket", "V Kohli ne total kitne runs banaye hain?"],
+    ["IPL cricket", "Wankhede Stadium mein kitne matches hue?"],
     ["Train bookings", "What is the name of train number 90231?"],
     ["Train bookings", "Kitne passengers Pune mein rehte hain?"],
 ]
@@ -67,7 +67,8 @@ def load_model(model_file: str):
     """(generate, count_tokens) for a GGUF file."""
     from llama_cpp import Llama
 
-    llm = Llama(model_path=model_file, n_ctx=4096, n_threads=os.cpu_count(), verbose=False)
+    threads = min(os.cpu_count(), 8)  # on a 16-thread laptop, using all 16 was 5 times slower than 8
+    llm = Llama(model_path=model_file, n_ctx=4096, n_threads=threads, n_threads_batch=threads, verbose=False)
 
     def generate(messages: list[dict]) -> str:
         reply = llm.create_chat_completion(messages, temperature=0, max_tokens=512)
@@ -86,7 +87,7 @@ def build_app(generate, count_tokens=None):
             "unseen English test questions right, so read the query before you trust the answer."
         )
         database = gr.Radio(list(DATABASES), value="IPL cricket", label="Database")
-        question = gr.Textbox(label="Question", placeholder="V Kohli ne total kitne runs banaye hain?", max_length=MAX_QUESTION_CHARS)
+        question = gr.Textbox(label="Question", placeholder="Wankhede Stadium mein kitne matches hue?", max_length=MAX_QUESTION_CHARS)
         ask = gr.Button("Ask", variant="primary")
         gr.Examples(EXAMPLES, [database, question])
         sql = gr.Code(label="SQL written by the model", language="sql", lines=3, wrap_lines=True)

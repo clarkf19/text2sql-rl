@@ -1,0 +1,29 @@
+---
+license: odc-by
+language: [en, hi]
+task_categories: [text-generation]
+tags: [text-to-sql, hinglish, sqlite]
+size_categories: [n<1K]
+---
+
+# Fresh text-to-SQL test set, English and Hinglish
+
+119 questions with correct SQL on two SQLite databases made for this project: `ipl_cricket` (62) and `train_bookings` (57).
+43 are easy, 50 medium and 26 hard.
+
+**Only for testing. Please don't train on it.**
+
+- **English:** an LLM drafted 103 questions and two people checked them; those two people wrote the other 16.
+- **Hinglish (Roman script):** an LLM drafted all 119. The same two people read every one and changed 4.
+- **`ipl_cricket`** comes from [Cricsheet](https://cricsheet.org) data, under the
+  [Open Data Commons Attribution License 1.0](http://opendatacommons.org/licenses/by/1.0/). We added up its ball-by-ball records per
+  player and innings. Player names are real.
+- **`train_bookings`** is generated. Stations are real; trains, people and fares are invented.
+
+## Fields
+
+`id`, `db_id`, `question`, `query`, `difficulty`; the Hinglish file also has `question_en` and `draft` (the text before the check).
+
+## Scores
+
+Share of the 119 English questions answered correctly: Qwen2.5-Coder-1.5B 34.5%, fine-tuned 55.5%, GRPO 56.3%.

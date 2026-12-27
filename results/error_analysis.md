@@ -1,6 +1,9 @@
 # Error analysis (step 32)
 
-**Draft: Claude gave these labels, and no person has checked them yet.** Yashvi checks them, then step 32 can be ticked.
+**Claude gave these labels. No person has checked them yet.** A second Claude agent then labelled every failure without seeing the first
+labels, and ran both queries for the fresh ones. The two agreed on 87 of the 100 GRPO failures (Cohen's kappa 0.84) and on 134 of all 153.
+The first Claude went through the 19 differences and changed 13 labels. Two models of the same kind can share the same mistakes, so this
+does not replace a check by a person.
 
 100 failures of GRPO from the base model, using the predictions of step 24: all 52 on the fresh set, and 48 of its 243 on Spider dev,
 picked with `random.Random(32).sample`. SFT's 53 failures on the fresh set are labelled too, so the two models can be
@@ -8,24 +11,24 @@ compared on the same questions. Each failure gets one label, for its main proble
 
 | Error | GRPO, fresh (52) | GRPO, Spider (48) | SFT, fresh (53) |
 |---|---|---|---|
-| Needed table not joined, or joined wrongly | 20 | 13 | 20 |
-| Wrong or made-up column or table | 8 | 18 | 6 |
-| Aggregation or GROUP BY | 7 | 2 | 8 |
-| Condition missing, extra or wrong | 7 | 1 | 10 |
-| Nested query, set logic or negation | 4 | 6 | 1 |
+| Needed table not joined, or joined wrongly | 22 | 14 | 21 |
+| Wrong or made-up column or table | 5 | 14 | 5 |
+| Aggregation or GROUP BY | 8 | 4 | 9 |
+| Condition missing, extra or wrong | 8 | 1 | 9 |
+| Nested query, set logic or negation | 3 | 6 | 1 |
 | Wrong value, such as a guessed id | 1 | 1 | 3 |
-| Right idea, wrong output columns or no rounding | 2 | 0 | 1 |
-| Syntax, or a function SQLite does not have | 2 | 1 | 2 |
-| Defensible answer marked wrong | 1 | 6 | 2 |
+| Right idea, wrong output columns or no rounding | 2 | 1 | 1 |
+| Syntax, or a function SQLite does not have | 2 | 0 | 2 |
+| Defensible answer marked wrong | 1 | 7 | 2 |
 
 ## What it shows
 
-- **Finding the right table is still the main problem.** Joins and wrong columns make up 59 of GRPO's 100 failures. A typical one
+- **Finding the right table is still the main problem.** Joins and wrong columns make up 55 of GRPO's 100 failures. A typical one
   is `WHERE player_name = 'CH Gayle'` on `batting`, which only has `player_id` (fresh 25).
-- **GRPO and SFT fail in much the same way on the fresh set.** Joins are 20 against 20. The other differences are a few questions
+- **GRPO and SFT fail in much the same way on the fresh set.** Joins are 22 against 21. The other differences are a few questions
   each, too few to say that one model is better at something.
-- **Some failures are not the model's fault.** In 7 of the 100, the answer is defensible: the question is ambiguous (Spider 16,
-  772, 908), Spider's own query looks wrong (961 takes the oldest dog as the youngest), or the scorer's `DISTINCT` rule rejects a
+- **Some failures are not the model's fault.** In 8 of the 100, the answer is defensible: the question is ambiguous (Spider 16,
+  580, 772, 908), Spider's own query looks wrong (961 takes the oldest dog as the youngest), or the scorer's `DISTINCT` rule rejects a
   right answer (fresh 17; Spider 969, 1021).
 
 ## The DISTINCT rule

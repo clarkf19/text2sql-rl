@@ -114,4 +114,5 @@ search found, nobody had trained with RL on Hinglish questions. Details: [`prior
 ## Reproducing it
 
 Every number links to a notebook, a commit and a Kaggle version in [`results/`](../results/). Start with
-[`results/table.md`](../results/table.md) and [`how-we-work.md`](how-we-work.md).
+[`results/table.md`](../results/table.md) and [`how-we-work.md`](how-we-work.md). The Kaggle and W&B pages themselves are private; the
+notebooks' code is in [`notebooks/`](../notebooks/).

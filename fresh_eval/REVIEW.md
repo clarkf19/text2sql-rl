@@ -1,8 +1,8 @@
 # Checking the fresh test questions (step 20)
 
 `questions.json` holds 103 draft questions: 52 for `ipl_cricket` and 51 for `train_bookings`, each with its correct SQL.
-An LLM (Claude) drafted them, and every query passes `check_questions.py`. **No person has checked them yet.** A
-wrong answer in a frozen test set quietly spoils every score after it, so this check is the step that matters.
+An LLM (Claude) drafted them, and every query passes `check_questions.py`. **Both partners have since checked them** and added 16 more,
+and the set was frozen on 19 December 2026 (see `README.md`). This page is the guide we used. A wrong answer in a frozen test set quietly spoils every score after it, so this check is the step that matters.
 
 Split the work: one partner checks `ipl_cricket` (ids 1–52), the other checks `train_bookings` (ids 53–103).
 Write down who checked which database in the pull request.

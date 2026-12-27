@@ -18,16 +18,15 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 
 ## Current status (updated 27 December 2026)
 
-Steps 1–24 and 26–30 are done, except step 2 (both accounts and the shared W&B project still need confirming). The ticks in `PROJECT_PLAN.md` §10 are the source of truth. **How to run things (WSL, Kaggle, W&B):** `docs/how-we-work.md`.
+**All 35 steps are done**, except the optional 27b (extra Hinglish test sets), which we skipped. The ticks in `PROJECT_PLAN.md` §10 are the source of truth. **How to run things (WSL, Kaggle, W&B):** `docs/how-we-work.md`.
 
-**What to do next, in order:**
-1. **Step 26 (done):** 119 fresh and 500 Spider dev questions in Hinglish, read by Clark and Yashvi and frozen on 27 December 2026 with the tag `hinglish-eval-v1`. **Never edit `hinglish_eval/fresh.json` or `hinglish_eval/spider_dev_500.json` again.** See `hinglish_eval/README.md`.
-2. **Step 27b (A):** HinglishDB's test split and IndicDBBench's Hinglish split as extra test sets. HinglishDB needs BIRD's *training* databases (part of a ~33 GB download), so check what is feasible first.
-3. **Step 30 (done):** five models scored on both Hinglish sets; see `results/table_hinglish.md`. Hinglish costs GRPO 23.0 points on the 500 Spider questions and 21.0 on the fresh set. Adding 1,500 Hinglish training questions wins back 5.4 (p < 0.001) and 5.9 (p = 0.016), with no measurable loss in English.
-4. **Step 25 (both):** GRPO beats the base model (76.5% vs 53.1% on Spider dev in step 24). Tick it once both partners agree.
-5. **Step 2:** Clark's Hugging Face account is `clarkfern`.
+- **Write-up:** `docs/write-up.md`, read by both partners.
+- **Published:** the Hinglish-trained model and our 119 questions are on Hugging Face under `clarkfern`; see `release/README.md`. The demo is a recorded video, `demo/demo.mp4`, and is not on Hugging Face.
+- **Not done:** BIRD dev was scored once, not twice (step 31).
+- **Step 26 (done):** 119 fresh and 500 Spider dev questions in Hinglish, frozen with the tag `hinglish-eval-v1`. **Never edit `hinglish_eval/fresh.json` or `hinglish_eval/spider_dev_500.json` again.**
+- **Step 30 (done):** five models scored on both Hinglish sets; see `results/table_hinglish.md`. Hinglish costs GRPO 23.0 points on the 500 Spider questions and 21.0 on the fresh set. Adding 1,500 Hinglish training questions wins back 5.4 (p < 0.001) and 5.9 (p = 0.016), with no measurable loss in English.
 
-**Next steps:**
+**What each earlier step found:**
 - **Base model (step 11, decided):** **Qwen2.5-Coder-1.5B-Instruct**. See §16 of the plan.
 - **Step 15 (done):** the SFT baseline scores **78.3%** on Spider dev (zero-shot: 52.8%). GRPO has to beat this. See `results/sft_run.md`. The adapter is in the output of the private Kaggle notebook `clarkfernandes/04-sft`, version 2; step 23 needs it.
 - **Step 16 (done):** GRPO runs end to end on 0.5B with the execution reward and logs to W&B. See `results/grpo_test_run.md`.

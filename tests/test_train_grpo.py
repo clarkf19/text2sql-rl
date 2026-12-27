@@ -3,7 +3,7 @@ import os
 
 import pytest
 
-from src.train_grpo import build_rows, longest_prompts, make_reward_functions
+from src.train_grpo import build_rows, load_examples, longest_prompts, make_reward_functions
 
 GOLD = "SELECT name FROM singer WHERE country = 'France'"
 
@@ -89,3 +89,16 @@ def test_rows_without_think_differ_only_in_the_answer_format(singer_db):
     assert normal[0] == short[0]
     assert normal[1]["content"].rsplit("\n\n", 1)[0] == short[1]["content"].rsplit("\n\n", 1)[0]
     assert "```sql" in short[1]["content"]
+
+
+def test_extra_questions_are_added(db_root, tmp_path):
+    english = [{"db_id": "singer", "question": "Who is French?", "query": GOLD}]
+    hinglish = [{**english[0], "question": "Kaun French hai?", "question_en": "Who is French?"}]
+    for name, examples in (("en.json", english), ("hi.json", hinglish)):
+        (tmp_path / name).write_text(json.dumps(examples), encoding="utf-8")
+    examples = load_examples(str(tmp_path / "en.json"), str(tmp_path / "hi.json"))
+    assert examples == english + hinglish
+    rows = build_rows(examples, db_root, count_tokens=len, max_prompt_tokens=5000)
+    assert "Kaun French hai?" in rows[1]["prompt"][1]["content"]
+    assert "Who is French?" not in rows[1]["prompt"][1]["content"]  # the model sees only the Hinglish
+    assert rows[0]["gold_sql"] == rows[1]["gold_sql"]

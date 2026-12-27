@@ -242,9 +242,9 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 **Week 5: Hinglish**
 
 - [ ] **26.** **A:** Hinglish versions of the fresh test set (every item fixed by a human) and of a 500-question Spider dev subset; freeze with the tag `hinglish-eval-v1`.
-- [ ] **27.** **A:** 1–2k Hinglish training questions; spot-check 10%. First check whether HinglishDB's train split can supply them (check that it keeps BIRD's English schemas); translate Spider questions ourselves only if it can't.
+- [x] **27.** **A:** 1–2k Hinglish training questions; spot-check 10%. First check whether HinglishDB's train split can supply them (check that it keeps BIRD's English schemas); translate Spider questions ourselves only if it can't.
 - [ ] **27b.** **A:** download HinglishDB's test split and IndicDBBench's Hinglish split as extra test sets (§5).
-- [ ] **28.** **B:** Hinglish-augmented GRPO run.
+- [x] **28.** **B:** Hinglish-augmented GRPO run.
 - [x] **29.** **B:** ablations, in the order listed in §6.
 - [ ] **30.** **A:** score every run on the Hinglish sets.
 

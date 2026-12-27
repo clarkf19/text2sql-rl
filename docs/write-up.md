@@ -90,9 +90,9 @@ are unchanged.
 
 ## Where it still fails
 
-An LLM labelled 100 GRPO failures. A second one labelled them again without seeing the first labels, and they agreed on 87. No person has
-checked the labels. Of the 100, 55 are about finding the right data: tables not joined
-or joined wrongly, or the wrong column. GRPO and SFT fail in much the same way on our databases. In 8 of the 100, the model's answer is
+An LLM labelled 100 GRPO failures. A second one labelled them again without seeing the first labels, and they agreed on 87. A person
+checked only four of the labels. Of the 100, 56 are about finding the right data: tables not joined
+or joined wrongly, or the wrong column. GRPO and SFT fail in much the same way on our databases. In 7 of the 100, the model's answer is
 defensible: the question is ambiguous, or the official scoring rule is too strict.
 
 ## Limits

@@ -8,12 +8,13 @@
 The databases and SQL are the same as in English. An LLM (Claude) drafted both files. Clark and Yashvi read all 119
 questions in `fresh.json` on 24 December 2026 and changed 4 (ids 17, 22, 86 and 96). In
 `spider_dev_500.json`, 5 drafts were changed on 27 December 2026 (ids 397, 537, 947, 1011 and 1027): Claude suggested the new wording and
-Clark agreed. **No person has read all 500 yet**, and neither file is frozen. The 500 were picked with `sorted(random.Random(26).sample(range(1034), 500))`.
+Clark agreed. On the same day Clark confirmed that both had read the other 495 and
+found nothing to change. **Frozen since 27 December 2026** (tag `hinglish-eval-v1`): never edit either file, and never train or tune on them. The 500 were picked with `sorted(random.Random(26).sample(range(1034), 500))`.
 
 Each question has `question` (the Hinglish text the models will see), `draft` (the first version, kept to count fixes) and
 `question_en` (the English original).
 
-## How to check
+## How they were checked
 
 Every question needs a person to read it.
 
@@ -41,4 +42,5 @@ to that code"). Keep them odd: fixing the meaning would make the Hinglish score 
 
 ## Freezing
 
-After both files are checked and merged, freeze them with the tag `hinglish-eval-v1`. Nobody edits them after that.
+Both files are frozen with the tag `hinglish-eval-v1`. To check that nothing changed, run
+`git diff hinglish-eval-v1 -- hinglish_eval/fresh.json hinglish_eval/spider_dev_500.json`; it should print nothing.

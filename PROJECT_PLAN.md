@@ -251,7 +251,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 **Week 6: wrap up**
 
 - [ ] **31.** **A:** final scoring of every run on every set; **B** re-runs the headline numbers to confirm them.
-- [ ] **32.** **A:** error analysis on 100 failures.
+- [x] **32.** **A:** error analysis on 100 failures.
 - [ ] **33.** ⟂ **B:** publish the model and test set on Hugging Face with cards.
 - [ ] **34.** **B:** Gradio demo on HF Spaces.
 - [ ] **35.** **Both:** write-up; results in the README; fill in the resume line.

@@ -12,7 +12,7 @@ tags: [text-to-sql, hinglish, grpo, reinforcement-learning, sqlite, gguf]
 Turns a question and a SQLite schema into one query. It was trained with reinforcement learning (GRPO), where the reward came from running
 each query, on English questions and Hinglish ones (Hindi in Roman script).
 
-[Our test questions](https://huggingface.co/datasets/clarkfern/text2sql-hinglish-eval)
+[Our test questions](https://huggingface.co/datasets/clarkfern/text2sql-hinglish-eval) · [Code and results](https://github.com/clarkf19/text2sql-rl) · [Write-up](https://github.com/clarkf19/text2sql-rl/blob/main/docs/write-up.md)
 
 Share of questions answered correctly by the full-size model, with 500 of Spider's dev questions and 119 of our own in both languages:
 

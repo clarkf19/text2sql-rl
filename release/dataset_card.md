@@ -18,7 +18,7 @@ configs:
 
 **Only for testing. Please don't train on it.**
 
-[The model](https://huggingface.co/clarkfern/text2sql-grpo-hinglish-1.5b-GGUF)
+[The model](https://huggingface.co/clarkfern/text2sql-grpo-hinglish-1.5b-GGUF) · [Code and results](https://github.com/clarkf19/text2sql-rl) · [Write-up](https://github.com/clarkf19/text2sql-rl/blob/main/docs/write-up.md)
 
 - **English:** an LLM drafted 103 questions and two people checked them; those two people wrote the other 16.
 - **Hinglish (Roman script):** an LLM drafted all 119. The same two people read every one and changed 4.

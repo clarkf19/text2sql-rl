@@ -22,7 +22,7 @@ Read `PROJECT_PLAN.md` first: it holds the goal, method, roles and the 35-step o
 
 - **Write-up:** `docs/write-up.md`, read by both partners.
 - **Published:** the Hinglish-trained model and our 119 questions are on Hugging Face under `clarkfern`; see `release/README.md`. The demo is a recorded video, `demo/demo.mp4`, and is not on Hugging Face.
-- **Not done:** BIRD dev was scored once, not twice (step 31).
+- **Step 31 (done):** a second BIRD dev run gave each model exactly the same number of right answers; see `results/bird_recheck.md`.
 - **Step 26 (done):** 119 fresh and 500 Spider dev questions in Hinglish, frozen with the tag `hinglish-eval-v1`. **Never edit `hinglish_eval/fresh.json` or `hinglish_eval/spider_dev_500.json` again.**
 - **Step 30 (done):** five models scored on both Hinglish sets; see `results/table_hinglish.md`. Hinglish costs GRPO 23.0 points on the 500 Spider questions and 21.0 on the fresh set. Adding 1,500 Hinglish training questions wins back 5.4 (p < 0.001) and 5.9 (p = 0.016), with no measurable loss in English.
 

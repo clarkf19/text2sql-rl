@@ -83,7 +83,7 @@ are unchanged.
 - **English training carries over in part.** GRPO trained only on English still beats the untrained model in Hinglish, by 16.8 points on Spider
   (p < 0.001) and 10.9 on ours (p = 0.02). It is level with SFT.
 - **Hinglish training questions help.** They add 5.4 points on Spider (p < 0.001) and 5.9 on our databases (p = 0.02) over the same GRPO run
-  without them. On ours that is 7 questions gained and none lost. In English the two are level.
+  without them. On ours that is 7 questions gained and none lost. In English the two are level, on BIRD dev too (34.7% and 33.8%, p = 0.17).
 - **A large gap remains:** that model still loses about 17 points when the question is in Hinglish.
 
 ## Where it still fails
@@ -98,8 +98,8 @@ defensible: the question is ambiguous, or the official scoring rule is too stric
 - **One training run per setting.** Another seed could move each score by a point or two. The p-values cover the choice of questions, not this.
 - **An LLM drafted the Hinglish, in training and in testing.** People read all 619 test questions and changed 9, but only a tenth of the training
   questions. Real users may type differently.
-- **Scores move slightly between runs.** GRPO got 67 of our 119 questions right in one scoring run and 66 in the next. We scored Spider dev
-  and our databases twice, and every score came back within 1 point. BIRD was scored once.
+- **Scores move slightly between runs.** GRPO got 67 of our 119 questions right in one scoring run and 66 in the next. We scored Spider dev,
+  BIRD dev and our databases twice, and every score came back within 1 point.
 - **Our own test set is small.** 119 questions on two databases.
 - **An LLM drafted most of our questions:** 103 of the 119, then checked by the two of us. We wrote the other 16.
 - **Spider's scoring rule ignores `DISTINCT`.** Keeping it moves scores on our databases by at most 1.7 points and changes no conclusion.

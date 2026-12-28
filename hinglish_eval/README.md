@@ -5,6 +5,9 @@
 | `fresh.json` | 119 | `fresh_eval/questions.json`, same ids |
 | `spider_dev_500.json` | 500 | Spider 1.0 `dev.json`; `id` is the position in that file, counted from 0 |
 
+**Source and licence:** `spider_dev_500.json` comes from [Spider](https://yale-lily.github.io/spider) (Yu et al., 2018), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We changed it: 500
+of its dev questions are translated into Hinglish. The file is shared under the same licence; keep this notice with it.
+
 The databases and SQL are the same as in English. An LLM (Claude) drafted both files. Clark and Yashvi read all 119
 questions in `fresh.json` on 24 December 2026 and changed 4 (ids 17, 22, 86 and 96). In
 `spider_dev_500.json`, 5 drafts were changed on 27 December 2026 (ids 397, 537, 947, 1011 and 1027): Claude suggested the new wording and

@@ -250,7 +250,7 @@ Do these in order and tick each box when it is done. **A** = Yashvi, **B** = Cla
 
 **Week 6: wrap up**
 
-- [x] **31.** **A:** final scoring of every run on every set; **B** re-runs the headline numbers to confirm them. **Spider dev and our own set confirmed** within 1 point. **BIRD was not re-run:** three tries on 27 Dec 2026 never left Kaggle's queue, so its scores come from one run.
+- [x] **31.** **A:** final scoring of every run on every set; **B** re-runs the headline numbers to confirm them. **All confirmed:** Spider dev and our own set within 1 point, BIRD dev with the same number of right answers ([`results/bird_recheck.md`](results/bird_recheck.md)).
 - [x] **32.** **A:** error analysis on 100 failures.
 - [x] **33.** ⟂ **B:** publish the model and test set on Hugging Face with cards.
 - [x] **34.** **B:** Gradio demo on HF Spaces. **Changed (27 Dec 2026):** a recorded video, [`demo/demo.mp4`](demo/demo.mp4), because hosting a Gradio Space needs a paid plan. `demo/app.py` runs it locally.
